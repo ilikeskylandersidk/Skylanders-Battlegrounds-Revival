@@ -21,9 +21,12 @@
 /BattlegroundsManager/settings.json
 !/BattlegroundsManager/portal_default.ico
 !/BattlegroundsManager/web/
+!/BattlegroundsManager/figures/
 /BattlegroundsManager/web/portal_icon.png
 !/packaging/
 /packaging/build/
 /packaging/dist/
 __pycache__/
 *.log
+/BattlegroundsManager/figures/*
+!/BattlegroundsManager/figures/README.txt
