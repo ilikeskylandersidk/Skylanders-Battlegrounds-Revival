@@ -122,6 +122,14 @@ aside .slot span { flex: 1; font-weight: 700; font-size: 14px; }
 aside .slot button { background: #c94a3a; color: #fff; border: 0; border-radius: 10px; font: 700 12px Noto, sans-serif;
                      padding: 4px 10px; cursor: pointer; }
 aside .none { color: #8d97bd; font-size: 13px; }
+aside .folder { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 14px; }
+aside .folder span { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+aside .folder button { background: #283264; color: #fff; border: 0; border-radius: 8px; font: 700 12px Noto, sans-serif;
+                       padding: 3px 9px; cursor: pointer; }
+aside .folder button.x { background: #5a2a3a; }
+body.dropping::after { content: "Drop figure dumps to add them"; position: fixed; inset: 12px; border: 4px dashed var(--gold);
+  border-radius: 18px; background: rgba(10, 14, 40, .85); color: var(--gold); font: 700 28px Noto, sans-serif;
+  display: flex; align-items: center; justify-content: center; z-index: 50; pointer-events: none; }
 aside .actions { display: flex; gap: 8px; margin-top: 8px; }
 aside .actions button { flex: 1; white-space: nowrap; background: #283264; color: #fff; border: 0; border-radius: 10px; font: 700 12px Noto, sans-serif;
                         padding: 6px; cursor: pointer; }
@@ -288,8 +296,8 @@ function drawGrid() {
       const idx = shown.indexOf(c), on = onPortal(c), pick = choice[c.key] || (on ? on.name : c.versions[0].name);
       const ver = c.versions.length > 1
         ? `<div class="versions"><select data-key="${esc(c.key)}" title="Choose a version">${c.versions.map(v =>
-            `<option ${v.name === pick ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)}${v.saved ? ' ★' : ''}</option>`).join('')}</select></div>`
-        : `<div class="versions one">1 version</div>`;
+            `<option ${v.name === pick ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)}${v.saved ? ' ★' : ''}${v.create ? ' (new)' : ''}</option>`).join('')}</select></div>`
+        : `<div class="versions one">${c.versions[0].create ? 'New figure' : '1 version'}</div>`;
       const yours = c.versions.some(v => v.saved);
       html += `<div class="card ${idx === sel ? 'sel' : ''} ${on ? 'onp' : ''}" data-i="${idx}" style="--el:var(--${c.element || 'gold'})">
         <div class="badges">${on ? '<span class="badge on">On portal</span>' : ''}${yours ? '<span class="badge" title="The game has saved progress to this figure">Yours</span>' : ''}</div>
@@ -343,8 +351,10 @@ function wireBuilder() {
         await api('/api/remove', {name: onPortal(t).name}); await api('/api/remove', {name: onPortal(b).name});
         toast(t.half + ' ' + b.half + ' taken off');
       } else {
+        const made = [t, b].some(c => (c.versions.find(v => v.name === pickedVersion(c)) || {}).create);
         await api('/api/place_swapper', {top: pickedVersion(t), bottom: pickedVersion(b)});
         toast(t.half + ' ' + b.half + ' put on the portal');
+        if (made) await reloadFigures();
       }
     } catch (e) { toast(e.message); }
     update();
@@ -372,7 +382,18 @@ function drawPortal() {
           : (p.length ? p.map(f => `<div class="slot"><img src="icons/${f.gid}.png" alt=""><span>${esc(f.name)}</span><button data-off="${esc(f.name)}">Take off</button></div>`).join('')
                       : `<div class="none">The portal is empty. Click a figure to put it on.</div>`)) +
     `<div class="actions"><button id="startgame">Start game</button>${real ? '' : '<button id="clear">Clear portal</button>'}</div>
-     <label><input type="checkbox" id="autostart" ${state.start_game ? 'checked' : ''}> Start the game when this opens</label>`;
+     <label><input type="checkbox" id="autostart" ${state.start_game ? 'checked' : ''}> Start the game when this opens</label>
+    <h3>Figure folders</h3>
+    <div class="folder"><span title="${esc(folders.figures)}">figures</span><button data-open="${esc(folders.figures)}">Open</button></div>
+    ${folders.extra.map(d => `<div class="folder"><span title="${esc(d)}">${esc(d.split(/[\\/]/).pop() || d)}</span><button data-open="${esc(d)}">Open</button><button class="x" data-unlink="${esc(d)}" title="Stop using this folder">✕</button></div>`).join('')}
+    <div class="actions"><button id="addfolder">Add a folder…</button></div>
+    <div class="none">Drop dump files (.bin, .dump, .sky) on this window, or into the figures folder. No dump? Pick a figure: a new one is made.</div>`;
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => api('/api/folders', {open: b.dataset.open}));
+  document.querySelectorAll('[data-unlink]').forEach(b => b.onclick = async () => {
+    await api('/api/folders', {remove: b.dataset.unlink}); await reloadFigures(); });
+  document.getElementById('addfolder').onclick = async () => {
+    toast('Choose a folder in the window that opens');
+    await api('/api/folders', {pick: true}); await reloadFigures(); };
   const clr = document.getElementById('clear');
   if (clr) clr.onclick = () => api('/api/clear', {}).then(update);
   document.getElementById('startgame').onclick = () => api('/api/start_game', {}).then(() => toast('Starting the game…'));
@@ -391,14 +412,22 @@ function drawStatus() {
     : 'Waiting for the game' + (state.launcher ? ' · ' + state.launcher : '');
 }
 
+let folders = {figures: '', extra: []};
+async function loadFigures() {
+  const r = await api('/api/figures'); cards = r.cards; folders = r.folders;
+}
+async function reloadFigures() { await loadFigures(); drawTabs(); drawGrid(); drawPortal(); }
+
 async function toggle(c) {
   if (usingReal()) { toast('The game is using your real portal. Choose Virtual to use these figures.'); return; }
   const on = onPortal(c);
   try {
     if (on) { await api('/api/remove', {name: on.name}); toast(on.name + ' taken off'); }
     else {
-      const name = choice[c.key] || c.versions[0].name;
-      await api('/api/place', {name}); toast(name + ' put on the portal');
+      const name = choice[c.key] || c.versions[0].name, v = c.versions.find(x => x.name === name);
+      await api('/api/place', {name});
+      toast(v && v.create ? `New ${name} figure made and put on the portal` : name + ' put on the portal');
+      if (v && v.create) await reloadFigures();
     }
   } catch (e) { toast(e.message); }
   update();
@@ -555,13 +584,31 @@ document.addEventListener('keydown', e => {
 document.addEventListener('contextmenu', e => e.preventDefault());
 
 (async () => {
-  cards = (await api('/api/figures')).cards;
+  await loadFigures();
   drawTabs();
   await update();
   drawGrid(); drawPortal();
   if (['ach', 'cheats'].includes(START.get('page'))) showPage(START.get('page'));
   setInterval(update, 700);
 })();
+
+// drag-and-drop dump files onto the window
+let dragDepth = 0;
+document.addEventListener('dragenter', e => { if (e.dataTransfer.types.includes('Files')) { dragDepth++; document.body.classList.add('dropping'); } });
+document.addEventListener('dragleave', () => { if (--dragDepth <= 0) { dragDepth = 0; document.body.classList.remove('dropping'); } });
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', async e => {
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove('dropping');
+  const msgs = [];
+  for (const f of e.dataTransfer.files) {
+    if (f.size > 4096) { msgs.push(f.name + ' is too big for a figure dump'); continue; }
+    const bytes = new Uint8Array(await f.arrayBuffer());
+    let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+    try { msgs.push((await api('/api/import', {name: f.name, data: btoa(bin)})).message); } catch (err) { msgs.push(err.message); }
+  }
+  if (msgs.length) toast(msgs.join(' · '));
+  await reloadFigures();
+});
 </script>
 </body>
 </html>

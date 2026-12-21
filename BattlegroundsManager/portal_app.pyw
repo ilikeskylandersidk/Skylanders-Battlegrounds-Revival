@@ -36,9 +36,13 @@ import threading
 import time
 import traceback
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+if getattr(sys, 'frozen', False):        # Battlegrounds Manager.exe: the app's files sit next to it
+    HERE = os.path.join(os.path.dirname(sys.executable), 'BattlegroundsManager')
+else:
+    HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)          # -I leaves this folder out
 import virtual_portal as vp       # noqa: E402
+import skyfigure                  # noqa: E402
 try:
     import real_portal as rp      # noqa: E402
 except OSError:                   # not Windows
@@ -51,13 +55,15 @@ BLUESTACKS = r'C:\Program Files\BlueStacks_nxt'
 PLAYER = os.path.join(BLUESTACKS, 'HD-Player.exe')
 ADB = os.path.join(BLUESTACKS, 'HD-Adb.exe')
 CONFIG = r'C:\ProgramData\BlueStacks_nxt\bluestacks.conf'
-ANALYSIS = os.path.dirname(HERE)
-APK = os.path.join(ANALYSIS, 'patched', 'bg_v22.apk')
-OBB_SRC = os.path.join(ANALYSIS, 'xapk', 'Android', 'obb', 'com.activision.skylanders.battlegrounds',
-                       'main.29.com.activision.skylanders.battlegrounds.obb')
+GAME = os.path.join(HERE, 'game')            # made by build.py from your own copy of the game
+APK = os.path.join(GAME, 'Battlegrounds.apk')
+OBB_SRC = os.path.join(GAME, 'main.29.com.activision.skylanders.battlegrounds.obb')
 OBB_DST = '/sdcard/Android/obb/%s/main.29.%s.obb' % (PACKAGE, PACKAGE)
-DUMPS = os.path.normpath(os.path.join(ANALYSIS, '..', 'dumps'))
-STATE = os.path.join(ANALYSIS, 'figures', 'portal_state.json')
+FIGURES = os.path.join(HERE, 'figures')       # drop your figure dumps here (any subfolder)
+CREATED = os.path.join(FIGURES, 'created')     # figures made by the Manager
+SAVED = os.path.join(FIGURES, 'saved')         # progress for figures from read-only extra folders
+CORE_OF_LIGHT = os.path.join(os.path.expanduser('~'), 'Documents', 'Skylanders', 'Figures')
+STATE = os.path.join(HERE, 'settings.json')
 TABLE = os.path.join(HERE, 'game_figures.json')
 ACHIEVEMENTS = os.path.join(HERE, 'achievements.json')
 QUIET = getattr(subprocess, 'CREATE_NO_WINDOW', 0)
@@ -108,8 +114,8 @@ def crown(e):
 class Entry:
     """One figure file as the window shows it."""
 
-    def __init__(self, name, path, game, table):
-        self.name, self.path, self.game = name, path, game
+    def __init__(self, name, path, table):
+        self.name, self.path = name, path
         with open(path, 'rb') as fh:
             head = fh.read(0x20)
         toy, sub = (struct.unpack_from('<H', head, 0x10)[0], struct.unpack_from('<H', head, 0x1C)[0]) \
@@ -117,35 +123,30 @@ class Entry:
         self.toy, self.sub = toy, sub
         self.gid = game_id(toy, sub)
         self.base = base_toy(toy)
-        self.chase = 'chase' in os.path.relpath(path, DUMPS).lower()
         info = table.get(str(self.gid))
+        known = [v for v in (info or {}).get('variants', []) if v['name'].lower() == name.lower()]
+        self.chase = known[0]['chase'] if known else 'chase' in path.lower()
+        self.game = info.get('game', 'Other') if info else 'Other'
         self.supported = info is not None
         self.kind = info['kind'] if info else ''
         self.element = info['element'] if info else ''
         self.game_name = info['name'] if info else ''
 
 
+def figure_dirs(extra=()):
+    """Where figures are looked for, in order (the first file of a name wins):
+    saved copies, the Manager's own figures folder (drop-in, any subfolder; written in place),
+    Core of Light's folder, then the extra folders from the settings (read-only: what the game
+    writes goes to a copy in figures\\saved, so your own dumps are never changed)."""
+    return ([(SAVED, True, False), (FIGURES, True, True), (CORE_OF_LIGHT, True, False)] +
+            [(d, False, True) for d in extra if d])
+
+
 def load_entries():
     with open(TABLE, encoding='utf-8') as fh:
         table = json.load(fh)['figures']
-    found = vp.find_figures()                  # name -> (path, writable), saved copies first
-    entries, seen = [], set()
-    if os.path.isdir(DUMPS):
-        for root, dirs, files in os.walk(DUMPS):
-            dirs.sort()
-            rel = os.path.relpath(root, DUMPS).split(os.sep)
-            game = rel[0].split('. ', 1)[-1] if rel[0] != '.' else 'Other'
-            for f in sorted(files):
-                stem, ext = os.path.splitext(f)
-                if ext.lower() in ('.dump', '.sky', '.bin') and stem.lower() not in seen:
-                    seen.add(stem.lower())
-                    path = found.get(stem.lower(), (os.path.join(root, f), False))[0]
-                    entries.append(Entry(stem, path, game, table))
-    for key, (path, _) in found.items():            # figures that are only in the other folders
-        if key not in seen:
-            seen.add(key)
-            entries.append(Entry(os.path.splitext(os.path.basename(path))[0], path, 'Other', table))
-    return entries
+    return [Entry(os.path.splitext(os.path.basename(path))[0], path, table)
+            for path, _ in vp.find_figures().values()]
 
 
 # ----------------------------------------------------------------- BlueStacks
@@ -248,11 +249,12 @@ def load_state():
         return {}
 
 
-def save_state(backend, launch_game, mode='auto', achievements=None, cheats=False):
+def save_state(backend, launch_game, mode='auto', achievements=None, cheats=False, extra_folders=()):
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
     with open(STATE, 'w', encoding='utf-8') as fh:
         json.dump({'on_portal': [f.name for f in backend.slots if f], 'start_game': launch_game,
-                   'portal_mode': mode, 'cheats': bool(cheats), 'achievements': achievements or {}}, fh, indent=1)
+                   'portal_mode': mode, 'cheats': bool(cheats), 'extra_folders': list(extra_folders),
+                   'achievements': achievements or {}}, fh, indent=1)
 
 
 # ----------------------------------------------------------------- cheats
@@ -285,35 +287,45 @@ TYPES = {'.html': 'text/html; charset=utf-8', '.png': 'image/png', '.ttf': 'font
          '.ico': 'image/x-icon', '.json': 'application/json'}
 
 
-def make_cards(entries, table=None):
-    """One card per character as the game counts it (GlobalHelper.getSkylanderId): every dump that
-    maps to that character, from any series or game, is a version in its drop-down. Versions the game
-    counts as their own character (Legendary, Dark Spyro, Ninja Stealth Elf, Royal Double Trouble)
-    get their own card."""
-    by_base = {}
+def make_cards(entries, table):
+    """One card per character as the game counts it (GlobalHelper.getSkylanderId), shown whether or
+    not you have a dump of it. Its drop-down holds every figure file that maps to that character,
+    from any series or game, and the character's other known figures, which the Manager creates
+    when you pick one. Versions the game counts as their own character (Legendary, Dark Spyro,
+    Ninja Stealth Elf, Royal Double Trouble) get their own card."""
+    files = {}
     for e in entries:
         if e.supported:
-            by_base.setdefault(e.gid, []).append(e)
+            files.setdefault(e.gid, []).append(e)
     cards = []
-    for base, versions in by_base.items():
-        plain = [v for v in versions if v.gid == base] or versions
-        first = min(plain, key=lambda v: (v.chase, v.sub != 0, len(v.name)))
-        gid = first.gid
-        if first.kind.startswith('swap'):
-            title = min((v.name for v in versions), key=len)      # e.g. "Boom Jet Top"
+    for key, info in table.items():
+        gid = int(key)
+        have = files.get(gid, [])
+        names = {e.name.lower() for e in have}
+        versions = [{'name': e.name, 'saved': os.path.dirname(e.path) == SAVED, 'create': False,
+                     'chase': e.chase, 'sub': e.sub, 'toy': e.toy, 'note': version_note(e, gid)} for e in have]
+        for v in info.get('variants', []):
+            if v['name'].lower() not in names:
+                versions.append({'name': v['name'], 'saved': False, 'create': True, 'chase': v['chase'],
+                                 'sub': v['sub'], 'toy': v['toy'], 'note': 'new figure'})
+        if not versions:
+            continue
+        kind = info['kind']
+        if kind.startswith('swap'):
+            title = min((v['name'] for v in versions), key=len)      # e.g. "Boom Jet Top"
         else:
-            title = first.game_name
-        # the plain figure first, then by series, then the others by name
-        versions.sort(key=lambda v: (v.name.lower() != title.lower(), v.gid != gid, v.chase, v.sub & 0x3000, v.name))
-        # Hidden Treasure / Platinum Treasure Chest (toy 201): the one magic item Battlegrounds uses,
-        # a coin bonus in battles while it is on the portal (ProgressionState._treasureChestActive)
+            title = info['name']
+        # your own files first, then the plain figure, then by series, then the others by name
+        versions.sort(key=lambda v: (v['create'], v['name'].lower() != title.lower(), v['chase'],
+                                     v['sub'] & 0x3000, v['name']))
+        for v in versions:
+            for k in ('chase', 'sub', 'toy'):
+                v.pop(k)
         # Swap Force tops and bottoms get their own tab, Swappers; the Swap Force tab keeps the whole figures
-        game = 'Magic items' if first.kind == 'magic item' else 'Swappers' if first.kind.startswith('swap') else first.game
-        cards.append({'key': str(gid), 'gid': gid, 'title': title, 'game': game,
-                      'element': first.element, 'kind': first.kind,
-                      'half': first.game_name if first.kind.startswith('swap') else '',   # "Boom" (top), "Jet" (bottom)
-                      'versions': [{'name': v.name, 'saved': os.path.dirname(v.path) == vp.SAVED_DIR,
-                                    'note': version_note(v, gid)} for v in versions]})
+        game = 'Magic items' if kind == 'magic item' else 'Swappers' if kind.startswith('swap') else info.get('game', 'Other')
+        cards.append({'key': key, 'gid': gid, 'title': title, 'game': game, 'element': info['element'],
+                      'kind': kind, 'half': info['name'] if kind.startswith('swap') else '',
+                      'versions': versions})
     order = {g: i for i, g in enumerate(["Spyro's Adventure", 'Giants', 'Swap Force', 'Swappers', 'Magic items'])}
     cards.sort(key=lambda c: (order.get(c['game'], 9), c['kind'] == 'swap bottom', c['title'].lower()))
     return cards
@@ -336,9 +348,9 @@ class Portal:
 
     def __init__(self, backend):
         self.backend = backend
-        self.entries = load_entries()
-        self.by_name = {e.name.lower(): e for e in self.entries}
         self.state = load_state()
+        self.extra = [d for d in self.state.get('extra_folders', []) if isinstance(d, str)]
+        self.rescan()
         self.launch_game = self.state.get('start_game', True)
         self.launcher = Launcher()
         self.token = os.urandom(16).hex()
@@ -365,7 +377,56 @@ class Portal:
         self.lock = threading.Lock()
 
     def save(self):
-        save_state(self.backend, self.launch_game, self.mode, self.ach, self.cheats)
+        save_state(self.backend, self.launch_game, self.mode, self.ach, self.cheats, self.extra)
+
+    # ----- figure files -----
+    def rescan(self):
+        vp.SAVED_DIR = SAVED
+        vp.FIGURE_DIRS = figure_dirs(self.extra)
+        os.makedirs(FIGURES, exist_ok=True)
+        self.entries = load_entries()
+        self.by_name = {e.name.lower(): e for e in self.entries}
+
+    def cards(self):
+        return make_cards(self.entries, self.table)
+
+    def create(self, name):
+        """Make a new blank figure for a known version you have no file of (figures\\created)."""
+        for info in self.table.values():
+            for v in info.get('variants', []):
+                if v['name'].lower() == name.lower():
+                    safe = ''.join(c for c in v['name'] if c not in '<>:"/\\|?*').strip() or 'Figure'
+                    path = skyfigure.create(os.path.join(CREATED, safe + '.bin'), v['toy'], v['sub'])
+                    vp.log('created', path)
+                    self.rescan()
+                    return os.path.splitext(os.path.basename(path))[0]
+        raise ValueError('No figure called %s' % name)
+
+    def import_file(self, name, data):
+        """A dump dropped on the window: keep a copy in the figures folder."""
+        stem = ''.join(c for c in os.path.splitext(os.path.basename(name))[0] if c not in '<>:"/\\|?*').strip()
+        if len(data) not in (1024, 2048) and not 1024 <= len(data) <= 1100:
+            raise ValueError('%s is not a figure dump (1 KB expected)' % name)
+        data = data[:1024]
+        toy = struct.unpack_from('<H', data, 0x10)[0]
+        if not skyfigure.check(data):
+            vp.log('note: %s has unusual checksums or keys' % name)
+        path = os.path.join(FIGURES, (stem or 'Figure %d' % toy) + '.bin')
+        base, n = path[:-4], 2
+        while os.path.exists(path):
+            path = '%s (%d).bin' % (base, n); n += 1
+        with open(path, 'xb') as fh:
+            fh.write(data)
+        self.rescan()
+        e = self.by_name.get(os.path.splitext(os.path.basename(path))[0].lower())
+        if not (e and e.supported):
+            return '%s added (Battlegrounds does not use this figure)' % os.path.basename(path)
+        return '%s added' % e.name
+
+    def set_extra(self, folders):
+        self.extra = [os.path.normpath(d) for d in folders if isinstance(d, str) and os.path.isdir(d)]
+        self.rescan()
+        self.save()
 
     # ----- achievements (frames from the game's bridge) -----
     def on_game_msg(self, rep):
@@ -480,7 +541,8 @@ class Portal:
     def place(self, name):
         e = self.by_name.get(name.lower())
         if e is None:
-            raise ValueError('No figure called %s' % name)
+            name = self.create(name)          # a known figure you have no file of: make one
+            e = self.by_name.get(name.lower())
         if not e.supported:
             raise ValueError('%s is not used by Battlegrounds' % e.name)
         placed = self.on_portal()
@@ -506,6 +568,10 @@ class Portal:
     def place_swapper(self, top, bottom):
         """Put a top and a bottom on together. The game reads them as one Skylander, so any other
         halves come off first."""
+        if top.lower() not in self.by_name:
+            top = self.create(top)
+        if bottom.lower() not in self.by_name:
+            bottom = self.create(bottom)
         t, b = self.by_name.get(top.lower()), self.by_name.get(bottom.lower())
         if not (t and t.kind == 'swap top' and b and b.kind == 'swap bottom'):
             raise ValueError('Pick a top and a bottom')
@@ -549,12 +615,25 @@ class Portal:
                                'gid': getattr(self.by_name.get(f.name.lower()), 'gid', 0)}
                               for i, f in enumerate(b.slots) if f]}
 
+    def folders(self):
+        return {'figures': FIGURES, 'extra': self.extra}
+
     def restore(self):
         for n in self.state.get('on_portal', []):
             try:
                 self.place(n)
             except (OSError, ValueError) as err:
                 vp.log('could not put back', n, err)
+
+
+def pick_folder():
+    """Windows folder picker (PowerShell, no extra modules). Returns a path or ''."""
+    ps = ('Add-Type -AssemblyName System.Windows.Forms; $d = New-Object System.Windows.Forms.FolderBrowserDialog; '
+          '$d.Description = "Choose a folder with your figure dumps"; $d.ShowNewFolderButton = $false; '
+          'if ($d.ShowDialog((New-Object System.Windows.Forms.Form -Property @{TopMost=$true})) -eq "OK") { $d.SelectedPath }')
+    r = subprocess.run(['powershell', '-NoProfile', '-STA', '-Command', ps], capture_output=True, text=True,
+                       creationflags=QUIET)
+    return r.stdout.strip()
 
 
 def serve_page(portal):
@@ -590,7 +669,8 @@ def serve_page(portal):
                 if self.headers.get('X-Portal') != portal.token:
                     return self.send(403, 'no')
                 if path == '/api/figures':
-                    return self.send(200, {'cards': make_cards(portal.entries)})
+                    portal.rescan()
+                    return self.send(200, {'cards': portal.cards(), 'folders': portal.folders()})
                 if path == '/api/achievements':
                     return self.send(200, {'achievements': portal.achievements()})
                 if path == '/api/cheats':
@@ -605,10 +685,14 @@ def serve_page(portal):
                 file = os.path.join(ICONS, os.path.basename(path))
             elif path.startswith('/fonts/'):
                 file = os.path.join(WEB, 'fonts', os.path.basename(path))
-            elif path == '/portal_icon.png':
+            elif path == '/portal_icon.png':       # your own picture if you put one there, else the plain one
                 file = os.path.join(WEB, 'portal_icon.png')
+                if not os.path.exists(file):
+                    file = os.path.join(WEB, 'portal_icon_default.png')
             elif path == '/favicon.ico':
                 file = os.path.join(HERE, 'battlegrounds_portal.ico')
+                if not os.path.exists(file):
+                    file = os.path.join(HERE, 'portal_default.ico')
             else:
                 return self.send(404, 'not found', 'text/plain')
             try:
@@ -639,6 +723,21 @@ def serve_page(portal):
                     portal.set_cheats(bool(body.get('on')))
                 elif path == '/api/cheat':
                     portal.run_cheat(int(body['n']))
+                elif path == '/api/import':
+                    import base64
+                    msg = portal.import_file(str(body['name']), base64.b64decode(body['data']))
+                    return self.send(200, {'message': msg})
+                elif path == '/api/folders':
+                    if body.get('pick'):
+                        d = pick_folder()
+                        if d:
+                            portal.set_extra(portal.extra + [d])
+                    elif 'remove' in body:
+                        portal.set_extra([x for x in portal.extra if x != body['remove']])
+                    elif body.get('open'):
+                        os.makedirs(FIGURES, exist_ok=True)
+                        os.startfile(body['open'] if body['open'] in [FIGURES] + portal.extra else FIGURES)
+                    return self.send(200, {'folders': portal.folders()})
                 elif path == '/api/settings':
                     if 'start_game' in body:
                         portal.launch_game = bool(body.get('start_game'))

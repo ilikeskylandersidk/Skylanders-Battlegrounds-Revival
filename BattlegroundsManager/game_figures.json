@@ -1,0 +1,2481 @@
+{
+ "note": "Battlegrounds figure IDs (from loosedata/SkylanderData.igz and ShapeShifterData.igz). Keys are the game ID after GlobalHelper.getSkylanderId. \"game\" and \"variants\" (name, toy ID, variant ID, chase) list the known figures of each character; the Manager offers them to create when you have no dump.",
+ "figures": {
+  "0": {
+   "name": "Whirlwind",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Whirlwind",
+     "toy": 0,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Horn Blast Whirlwind (Series 3)",
+     "toy": 0,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Polar Whirlwind",
+     "toy": 0,
+     "sub": 7170,
+     "chase": false
+    },
+    {
+     "name": "Whirlwind (Series 2)",
+     "toy": 0,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Crystal Clear Whirlwind",
+     "toy": 0,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Stone Whirlwind",
+     "toy": 0,
+     "sub": 6162,
+     "chase": true
+    }
+   ]
+  },
+  "1": {
+   "name": "Sonic Boom",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Sonic Boom",
+     "toy": 1,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Sonic Boom (Series 2)",
+     "toy": 1,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Glow-in-the-Dark Sonic Boom",
+     "toy": 1,
+     "sub": 6161,
+     "chase": true
+    },
+    {
+     "name": "Sparkle Sonic Boom",
+     "toy": 1,
+     "sub": 6163,
+     "chase": true
+    }
+   ]
+  },
+  "2": {
+   "name": "Warnado",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Warnado",
+     "toy": 2,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Warnado LightCore",
+     "toy": 2,
+     "sub": 8710,
+     "chase": false
+    },
+    {
+     "name": "Glow-in-the-Dark Warnado",
+     "toy": 2,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "3": {
+   "name": "Lightning Rod",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Lightning Rod",
+     "toy": 3,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Lightning Rod (Series 2)",
+     "toy": 3,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Metallic Purple Lightning Rod",
+     "toy": 3,
+     "sub": 6164,
+     "chase": true
+    }
+   ]
+  },
+  "4": {
+   "name": "Bash",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Bash",
+     "toy": 4,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Bash (Series 2)",
+     "toy": 4,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Blue Bash",
+     "toy": 4,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "5": {
+   "name": "Terrafin",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Terrafin",
+     "toy": 5,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Knockout Terrafin (Series 3)",
+     "toy": 5,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Terrafin (Series 2)",
+     "toy": 5,
+     "sub": 6145,
+     "chase": false
+    }
+   ]
+  },
+  "6": {
+   "name": "Dino-Rang",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Dino-Rang",
+     "toy": 6,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Silver Dino-Rang",
+     "toy": 6,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "7": {
+   "name": "Prism Break",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Prism Break",
+     "toy": 7,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Hyper Beam Prism Break (Series 3)",
+     "toy": 7,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Prism Break (Series 2)",
+     "toy": 7,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Prism Break LightCore",
+     "toy": 7,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Employee Edition LightCore Prism Break",
+     "toy": 7,
+     "sub": 4614,
+     "chase": true
+    },
+    {
+     "name": "White Flocked Prism Break",
+     "toy": 7,
+     "sub": 4628,
+     "chase": true
+    }
+   ]
+  },
+  "8": {
+   "name": "Sunburn",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Sunburn",
+     "toy": 8,
+     "sub": 0,
+     "chase": false
+    }
+   ]
+  },
+  "9": {
+   "name": "Eruptor",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Eruptor",
+     "toy": 9,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Eruptor (Series 2)",
+     "toy": 9,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Eruptor LightCore",
+     "toy": 9,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Lava Barf Eruptor (Series 3)",
+     "toy": 9,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Volcanic Eruptor",
+     "toy": 9,
+     "sub": 11266,
+     "chase": false
+    },
+    {
+     "name": "Silver Eruptor",
+     "toy": 9,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "White Flocked Eruptor",
+     "toy": 9,
+     "sub": 6164,
+     "chase": true
+    }
+   ]
+  },
+  "10": {
+   "name": "Ignitor",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Ignitor",
+     "toy": 10,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Ignitor (Series 2)",
+     "toy": 10,
+     "sub": 6145,
+     "chase": false
+    }
+   ]
+  },
+  "11": {
+   "name": "Flameslinger",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Flameslinger",
+     "toy": 11,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Flameslinger (Series 2)",
+     "toy": 11,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Gold Flameslinger",
+     "toy": 11,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Golden Flameslinger",
+     "toy": 11,
+     "sub": 6146,
+     "chase": true
+    }
+   ]
+  },
+  "12": {
+   "name": "Zap",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Zap",
+     "toy": 12,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Zap (Series 2)",
+     "toy": 12,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Glow-in-the-Dark Zap",
+     "toy": 12,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "13": {
+   "name": "Wham-Shell",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Wham-Shell",
+     "toy": 13,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Wham-Shell LightCore",
+     "toy": 13,
+     "sub": 8710,
+     "chase": false
+    },
+    {
+     "name": "Crystal Clear Wham-Shell",
+     "toy": 13,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "14": {
+   "name": "Gill Grunt",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Gill Grunt",
+     "toy": 14,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Anchors Away Gill Grunt (Series 3)",
+     "toy": 14,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Gill Grunt (Series 2)",
+     "toy": 14,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Green Gill Grunt",
+     "toy": 14,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Metallic Gill Grunt",
+     "toy": 14,
+     "sub": 6167,
+     "chase": true
+    }
+   ]
+  },
+  "15": {
+   "name": "Slam Bam",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Slam Bam",
+     "toy": 15,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Slam Bam (Series 2)",
+     "toy": 15,
+     "sub": 6145,
+     "chase": false
+    }
+   ]
+  },
+  "16": {
+   "name": "Spyro",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Spyro",
+     "toy": 16,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Mega Ram Spyro (Series 3)",
+     "toy": 16,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Spyro (Series 2)",
+     "toy": 16,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Chrome Spyro",
+     "toy": 16,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "17": {
+   "name": "Voodood",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Voodood",
+     "toy": 17,
+     "sub": 0,
+     "chase": false
+    }
+   ]
+  },
+  "18": {
+   "name": "Double Trouble",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Double Trouble",
+     "toy": 18,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Double Trouble (Series 2)",
+     "toy": 18,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Double Trouble 1.5",
+     "toy": 18,
+     "sub": 6145,
+     "chase": true
+    }
+   ]
+  },
+  "19": {
+   "name": "Trigger Happy",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Trigger Happy",
+     "toy": 19,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Big Bang Trigger Happy (Series 3)",
+     "toy": 19,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Springtime Trigger Happy",
+     "toy": 19,
+     "sub": 11266,
+     "chase": false
+    },
+    {
+     "name": "Trigger Happy (Series 2)",
+     "toy": 19,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Flocked Springtime Trigger Happy",
+     "toy": 19,
+     "sub": 11266,
+     "chase": true
+    }
+   ]
+  },
+  "20": {
+   "name": "Drobot",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Drobot",
+     "toy": 20,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Drobot (Series 2)",
+     "toy": 20,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Drobot LightCore",
+     "toy": 20,
+     "sub": 4614,
+     "chase": false
+    }
+   ]
+  },
+  "21": {
+   "name": "Drill Sergeant",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Drill Sergeant",
+     "toy": 21,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Drill Sergeant (Series 2)",
+     "toy": 21,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Gold Drill Sergeant",
+     "toy": 21,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Red Drill Sergeant",
+     "toy": 21,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "22": {
+   "name": "Boomer",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Boomer",
+     "toy": 22,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Silver Boomer",
+     "toy": 22,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "23": {
+   "name": "Wrecking Ball",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Wrecking Ball",
+     "toy": 23,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Wrecking Ball (Series 2)",
+     "toy": 23,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Glow-in-the-Dark Wrecking Ball",
+     "toy": 23,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Metallic Purple Wrecking Ball",
+     "toy": 23,
+     "sub": 6164,
+     "chase": true
+    }
+   ]
+  },
+  "24": {
+   "name": "Camo",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Camo",
+     "toy": 24,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Thorn Horn Camo (Series 2)",
+     "toy": 24,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Red Camo",
+     "toy": 24,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "25": {
+   "name": "Zook",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Zook",
+     "toy": 25,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Zook (Series 2)",
+     "toy": 25,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Stone Zook",
+     "toy": 25,
+     "sub": 6162,
+     "chase": true
+    }
+   ]
+  },
+  "26": {
+   "name": "Stealth Elf",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Stealth Elf",
+     "toy": 26,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Stealth Elf (Series 2)",
+     "toy": 26,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Crystal Clear Stealth Elf",
+     "toy": 26,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "27": {
+   "name": "Stump Smash",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Stump Smash",
+     "toy": 27,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Stump Smash (Series 2)",
+     "toy": 27,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Flocked Stump Smash",
+     "toy": 27,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "White Flocked Stump Smash",
+     "toy": 27,
+     "sub": 6164,
+     "chase": true
+    }
+   ]
+  },
+  "28": {
+   "name": "Dark Spyro",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Dark Spyro",
+     "toy": 28,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Mega Ram Dark Spyro",
+     "toy": 16,
+     "sub": 11266,
+     "chase": false
+    }
+   ]
+  },
+  "29": {
+   "name": "Hex",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Hex",
+     "toy": 29,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Hex (Series 2)",
+     "toy": 29,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Hex LightCore",
+     "toy": 29,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Pearl Hex",
+     "toy": 29,
+     "sub": 0,
+     "chase": true
+    }
+   ]
+  },
+  "30": {
+   "name": "Chop Chop",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Chop Chop",
+     "toy": 30,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Chop Chop (Series 2)",
+     "toy": 30,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Twin Blade Chop Chop (Series 3)",
+     "toy": 30,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Gold Chop Chop",
+     "toy": 30,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Green Chop Chop",
+     "toy": 30,
+     "sub": 10262,
+     "chase": true
+    },
+    {
+     "name": "Metallic Blue Chop Chop",
+     "toy": 30,
+     "sub": 6148,
+     "chase": true
+    }
+   ]
+  },
+  "31": {
+   "name": "Ghost Roaster",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Ghost Roaster",
+     "toy": 31,
+     "sub": 0,
+     "chase": false
+    }
+   ]
+  },
+  "32": {
+   "name": "Cynder",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Cynder",
+     "toy": 32,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Cynder (Series 2)",
+     "toy": 32,
+     "sub": 6145,
+     "chase": false
+    },
+    {
+     "name": "Phantom Cynder (Series 3)",
+     "toy": 32,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Crystal Clear Cynder",
+     "toy": 32,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Metallic Purple Cynder",
+     "toy": 32,
+     "sub": 0,
+     "chase": true
+    },
+    {
+     "name": "Glow-in-the-Dark Cynder",
+     "toy": 32,
+     "sub": 6161,
+     "chase": true
+    }
+   ]
+  },
+  "100": {
+   "name": "Jet-Vac",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Jet-Vac",
+     "toy": 100,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Jet-Vac LightCore",
+     "toy": 100,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Turbo Jet-Vac (Series 2)",
+     "toy": 100,
+     "sub": 10245,
+     "chase": false
+    }
+   ]
+  },
+  "101": {
+   "name": "Swarm",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Swarm",
+     "toy": 101,
+     "sub": 4614,
+     "chase": false
+    }
+   ]
+  },
+  "102": {
+   "name": "Crusher",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Crusher",
+     "toy": 102,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Granite Crusher",
+     "toy": 102,
+     "sub": 5634,
+     "chase": false
+    }
+   ]
+  },
+  "103": {
+   "name": "Flashwing",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Flashwing",
+     "toy": 103,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Flashwing LightCore",
+     "toy": 103,
+     "sub": 8710,
+     "chase": false
+    },
+    {
+     "name": "Jade Flashwing",
+     "toy": 103,
+     "sub": 5122,
+     "chase": false
+    }
+   ]
+  },
+  "104": {
+   "name": "Hot Head",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Hot Head",
+     "toy": 104,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Sparkle Hot Head",
+     "toy": 104,
+     "sub": 4627,
+     "chase": true
+    }
+   ]
+  },
+  "105": {
+   "name": "Hot Dog",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Fire Bone Hot Dog (Series 2)",
+     "toy": 105,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Hot Dog",
+     "toy": 105,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Molten Hot Dog",
+     "toy": 105,
+     "sub": 5122,
+     "chase": false
+    },
+    {
+     "name": "Bronze Hot Dog",
+     "toy": 105,
+     "sub": 4117,
+     "chase": true
+    },
+    {
+     "name": "Green Flame Frito-Lay Fire Bone Hot Dog",
+     "toy": 105,
+     "sub": 10267,
+     "chase": true
+    },
+    {
+     "name": "Purple Flame Frito-Lay Fire Bone Hot Dog",
+     "toy": 105,
+     "sub": 10268,
+     "chase": true
+    },
+    {
+     "name": "Red Flame Frito-Lay Fire Bone Hot Dog",
+     "toy": 105,
+     "sub": 10266,
+     "chase": true
+    }
+   ]
+  },
+  "106": {
+   "name": "Chill",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Blizzard Chill (Series 2)",
+     "toy": 106,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Chill",
+     "toy": 106,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Chill LightCore",
+     "toy": 106,
+     "sub": 4614,
+     "chase": false
+    }
+   ]
+  },
+  "107": {
+   "name": "Thumpback",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Thumpback",
+     "toy": 107,
+     "sub": 4614,
+     "chase": false
+    }
+   ]
+  },
+  "108": {
+   "name": "Pop Fizz",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Pop Fizz",
+     "toy": 108,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Pop Fizz LightCore",
+     "toy": 108,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Punch Pop Fizz",
+     "toy": 108,
+     "sub": 5122,
+     "chase": false
+    },
+    {
+     "name": "Super Gulp Pop Fizz (Series 2)",
+     "toy": 108,
+     "sub": 10245,
+     "chase": false
+    }
+   ]
+  },
+  "109": {
+   "name": "Ninjini",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Ninjini",
+     "toy": 109,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Scarlet Ninjini",
+     "toy": 109,
+     "sub": 5634,
+     "chase": false
+    }
+   ]
+  },
+  "110": {
+   "name": "Bouncer",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Bouncer",
+     "toy": 110,
+     "sub": 4614,
+     "chase": false
+    }
+   ]
+  },
+  "111": {
+   "name": "Sprocket",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Heavy Duty Sprocket (Series 2)",
+     "toy": 111,
+     "sub": 10245,
+     "chase": false
+    },
+    {
+     "name": "Sprocket",
+     "toy": 111,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Heavy Metal Sprocket",
+     "toy": 111,
+     "sub": 10265,
+     "chase": true
+    },
+    {
+     "name": "Pearl Sprocket",
+     "toy": 111,
+     "sub": 4115,
+     "chase": true
+    }
+   ]
+  },
+  "112": {
+   "name": "Tree Rex",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Gnarly Tree Rex",
+     "toy": 112,
+     "sub": 5634,
+     "chase": false
+    },
+    {
+     "name": "Tree Rex",
+     "toy": 112,
+     "sub": 4614,
+     "chase": false
+    }
+   ]
+  },
+  "113": {
+   "name": "Shroomboom",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Shroomboom",
+     "toy": 113,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Shroomboom LightCore",
+     "toy": 113,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Metallic Green Shroomboom",
+     "toy": 113,
+     "sub": 4119,
+     "chase": true
+    }
+   ]
+  },
+  "114": {
+   "name": "Eye-Brawl",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Eye Brawl",
+     "toy": 114,
+     "sub": 4614,
+     "chase": false
+    },
+    {
+     "name": "Metallic Purple Eye-Brawl",
+     "toy": 114,
+     "sub": 4628,
+     "chase": true
+    },
+    {
+     "name": "Pumpkin Eye-Brawl",
+     "toy": 114,
+     "sub": 4629,
+     "chase": true
+    }
+   ]
+  },
+  "115": {
+   "name": "Fright Rider",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Fright Rider",
+     "toy": 115,
+     "sub": 4096,
+     "chase": false
+    },
+    {
+     "name": "Glow-in-the-Dark Fright Rider",
+     "toy": 115,
+     "sub": 4113,
+     "chase": true
+    },
+    {
+     "name": "Halloween Fright Rider",
+     "toy": 115,
+     "sub": 4117,
+     "chase": true
+    }
+   ]
+  },
+  "404": {
+   "name": "Legendary Bash",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Legendary Bash",
+     "toy": 404,
+     "sub": 0,
+     "chase": false
+    }
+   ]
+  },
+  "416": {
+   "name": "Legendary Spyro",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Legendary Spyro",
+     "toy": 416,
+     "sub": 0,
+     "chase": false
+    }
+   ]
+  },
+  "419": {
+   "name": "Legendary Trigger Happy",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Legendary Trigger Happy",
+     "toy": 419,
+     "sub": 0,
+     "chase": false
+    }
+   ]
+  },
+  "430": {
+   "name": "Legendary Chop Chop",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Spyro's Adventure",
+   "variants": [
+    {
+     "name": "Legendary Chop Chop",
+     "toy": 430,
+     "sub": 0,
+     "chase": false
+    }
+   ]
+  },
+  "1000": {
+   "name": "Jet",
+   "kind": "swap bottom",
+   "element": "Air",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Boom Jet Bottom",
+     "toy": 1000,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "1001": {
+   "name": "Ranger",
+   "kind": "swap bottom",
+   "element": "Air",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Free Ranger Bottom",
+     "toy": 1001,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Legendary Free Ranger Bottom",
+     "toy": 1001,
+     "sub": 9219,
+     "chase": false
+    }
+   ]
+  },
+  "1002": {
+   "name": "Rouser",
+   "kind": "swap bottom",
+   "element": "Earth",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Rubble Rouser Bottom",
+     "toy": 1002,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "1003": {
+   "name": "Stone",
+   "kind": "swap bottom",
+   "element": "Earth",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Doom Stone Bottom",
+     "toy": 1003,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Gold & Bronze Doom Stone Bottom",
+     "toy": 1003,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "1004": {
+   "name": "Zone",
+   "kind": "swap bottom",
+   "element": "Fire",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Blast Zone Bottom",
+     "toy": 1004,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Dark Blast Zone Bottom",
+     "toy": 1004,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "1005": {
+   "name": "Kraken",
+   "kind": "swap bottom",
+   "element": "Fire",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Fire Kraken Bottom",
+     "toy": 1005,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Jade Fire Kraken Bottom",
+     "toy": 1005,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Gold Fire Kraken Bottom",
+     "toy": 1005,
+     "sub": 8196,
+     "chase": true
+    }
+   ]
+  },
+  "1006": {
+   "name": "Bomb",
+   "kind": "swap bottom",
+   "element": "Life",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Stink Bomb Bottom",
+     "toy": 1006,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Silver & Gold Stink Bomb Bottom",
+     "toy": 1006,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "1007": {
+   "name": "Drilla",
+   "kind": "swap bottom",
+   "element": "Life",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Grilla Drilla Bottom",
+     "toy": 1007,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "1008": {
+   "name": "Loop",
+   "kind": "swap bottom",
+   "element": "Magic",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Enchanted Hoot Loop Bottom",
+     "toy": 1008,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Hoot Loop Bottom",
+     "toy": 1008,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "1009": {
+   "name": "Shadow",
+   "kind": "swap bottom",
+   "element": "Magic",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Trap Shadow Bottom",
+     "toy": 1009,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Bronze & Silver Trap Shadow Bottom",
+     "toy": 1009,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "1010": {
+   "name": "Charge",
+   "kind": "swap bottom",
+   "element": "Tech",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Magna Charge Bottom",
+     "toy": 1010,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Nitro Magna Charge Bottom",
+     "toy": 1010,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "1011": {
+   "name": "Rise",
+   "kind": "swap bottom",
+   "element": "Tech",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Spy Rise Bottom",
+     "toy": 1011,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "1012": {
+   "name": "Shift",
+   "kind": "swap bottom",
+   "element": "Undead",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Legendary Night Shift Bottom",
+     "toy": 1012,
+     "sub": 9219,
+     "chase": false
+    },
+    {
+     "name": "Night Shift Bottom",
+     "toy": 1012,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "1013": {
+   "name": "Shake",
+   "kind": "swap bottom",
+   "element": "Undead",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Quick Draw Rattle Shake Bottom",
+     "toy": 1013,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Rattle Shake Bottom",
+     "toy": 1013,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "1014": {
+   "name": "Blade",
+   "kind": "swap bottom",
+   "element": "Water",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Freeze Blade Bottom",
+     "toy": 1014,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Nitro Freeze Blade Bottom",
+     "toy": 1014,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "1015": {
+   "name": "Buckler",
+   "kind": "swap bottom",
+   "element": "Water",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Dark Wash Buckler Bottom",
+     "toy": 1015,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Wash Buckler Bottom",
+     "toy": 1015,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Gold Wash Buckler Bottom",
+     "toy": 1015,
+     "sub": 8216,
+     "chase": true
+    }
+   ]
+  },
+  "2000": {
+   "name": "Boom",
+   "kind": "swap top",
+   "element": "Air",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Boom Jet Top",
+     "toy": 2000,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "2001": {
+   "name": "Free",
+   "kind": "swap top",
+   "element": "Air",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Free Ranger Top",
+     "toy": 2001,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Legendary Free Ranger Top",
+     "toy": 2001,
+     "sub": 9219,
+     "chase": false
+    }
+   ]
+  },
+  "2002": {
+   "name": "Rubble",
+   "kind": "swap top",
+   "element": "Earth",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Rubble Rouser Top",
+     "toy": 2002,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "2003": {
+   "name": "Doom",
+   "kind": "swap top",
+   "element": "Earth",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Doom Stone Top",
+     "toy": 2003,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Gold & Bronze Doom Stone Top",
+     "toy": 2003,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "2004": {
+   "name": "Blast",
+   "kind": "swap top",
+   "element": "Fire",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Blast Zone Top",
+     "toy": 2004,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Dark Blast Zone Top",
+     "toy": 2004,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "2005": {
+   "name": "Fire",
+   "kind": "swap top",
+   "element": "Fire",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Fire Kraken Top",
+     "toy": 2005,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Jade Fire Kraken Top",
+     "toy": 2005,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Gold Fire Kraken Top",
+     "toy": 2005,
+     "sub": 8196,
+     "chase": true
+    }
+   ]
+  },
+  "2006": {
+   "name": "Stink",
+   "kind": "swap top",
+   "element": "Life",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Stink Bomb Top",
+     "toy": 2006,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Silver & Gold Stink Bomb Top",
+     "toy": 2006,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "2007": {
+   "name": "Grilla",
+   "kind": "swap top",
+   "element": "Life",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Grilla Drilla Top",
+     "toy": 2007,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "2008": {
+   "name": "Hoot",
+   "kind": "swap top",
+   "element": "Magic",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Enchanted Hoot Loop Top",
+     "toy": 2008,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Hoot Loop Top",
+     "toy": 2008,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "2009": {
+   "name": "Trap",
+   "kind": "swap top",
+   "element": "Magic",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Trap Shadow Top",
+     "toy": 2009,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Bronze & Silver Trap Shadow Top",
+     "toy": 2009,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "2010": {
+   "name": "Magna",
+   "kind": "swap top",
+   "element": "Tech",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Magna Charge Top",
+     "toy": 2010,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Nitro Magna Charge Top",
+     "toy": 2010,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "2011": {
+   "name": "Spy",
+   "kind": "swap top",
+   "element": "Tech",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Spy Rise Top",
+     "toy": 2011,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "2012": {
+   "name": "Night",
+   "kind": "swap top",
+   "element": "Undead",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Legendary Night Shift Top",
+     "toy": 2012,
+     "sub": 9219,
+     "chase": false
+    },
+    {
+     "name": "Night Shift Top",
+     "toy": 2012,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "2013": {
+   "name": "Rattle",
+   "kind": "swap top",
+   "element": "Undead",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Quick Draw Rattle Shake Top",
+     "toy": 2013,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Rattle Shake Top",
+     "toy": 2013,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "2014": {
+   "name": "Freeze",
+   "kind": "swap top",
+   "element": "Water",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Freeze Blade Top",
+     "toy": 2014,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Nitro Freeze Blade Top",
+     "toy": 2014,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "2015": {
+   "name": "Wash",
+   "kind": "swap top",
+   "element": "Water",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Dark Wash Buckler Top",
+     "toy": 2015,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Wash Buckler Top",
+     "toy": 2015,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Gold Wash Buckler Top",
+     "toy": 2015,
+     "sub": 8216,
+     "chase": true
+    }
+   ]
+  },
+  "3000": {
+   "name": "Scratch",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Scratch",
+     "toy": 3000,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3001": {
+   "name": "Pop Thorn",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Pop Thorn",
+     "toy": 3001,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3002": {
+   "name": "Slobber Tooth",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Dark Slobber Tooth",
+     "toy": 3002,
+     "sub": 9218,
+     "chase": false
+    },
+    {
+     "name": "Slobber Tooth",
+     "toy": 3002,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3003": {
+   "name": "Scorp",
+   "kind": "skylander",
+   "element": "Earth",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Scorp",
+     "toy": 3003,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Green Scorp",
+     "toy": 3003,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "3004": {
+   "name": "Fryno",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Fryno",
+     "toy": 3004,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3005": {
+   "name": "Smolderdash",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Smolderdash",
+     "toy": 3005,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Smolderdash LightCore",
+     "toy": 3005,
+     "sub": 8710,
+     "chase": false
+    },
+    {
+     "name": "Employee Edition LightCore Smolderdash",
+     "toy": 3005,
+     "sub": 8729,
+     "chase": true
+    }
+   ]
+  },
+  "3006": {
+   "name": "Bumble Blast",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Bumble Blast",
+     "toy": 3006,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Bumble Blast LightCore",
+     "toy": 3006,
+     "sub": 8710,
+     "chase": false
+    },
+    {
+     "name": "Jolly Bumble Blast",
+     "toy": 3006,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "3007": {
+   "name": "Zoo Lou",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Legendary Zoo Lou",
+     "toy": 3007,
+     "sub": 9219,
+     "chase": false
+    },
+    {
+     "name": "Zoo Lou",
+     "toy": 3007,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3008": {
+   "name": "Dune Bug",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Dune Bug",
+     "toy": 3008,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Metallic Red Dune Bug",
+     "toy": 3008,
+     "sub": 8196,
+     "chase": true
+    }
+   ]
+  },
+  "3009": {
+   "name": "Star Strike",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Enchanted LightCore Star Strike",
+     "toy": 3009,
+     "sub": 9730,
+     "chase": false
+    },
+    {
+     "name": "Star Strike",
+     "toy": 3009,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Star Strike LightCore",
+     "toy": 3009,
+     "sub": 8710,
+     "chase": false
+    }
+   ]
+  },
+  "3010": {
+   "name": "Countdown",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Countdown",
+     "toy": 3010,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Countdown LightCore",
+     "toy": 3010,
+     "sub": 8710,
+     "chase": false
+    },
+    {
+     "name": "Kickoff Countdown",
+     "toy": 3010,
+     "sub": 9218,
+     "chase": false
+    }
+   ]
+  },
+  "3011": {
+   "name": "Wind-Up",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "VVind-Up",
+     "toy": 3011,
+     "sub": 9220,
+     "chase": false
+    },
+    {
+     "name": "Wind-Up",
+     "toy": 3011,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3012": {
+   "name": "Roller Brawl",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Roller Brawl",
+     "toy": 3012,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3013": {
+   "name": "Grim Creeper",
+   "kind": "skylander",
+   "element": "Undead",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Grim Creeper",
+     "toy": 3013,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Grim Creeper LightCore",
+     "toy": 3013,
+     "sub": 8710,
+     "chase": false
+    },
+    {
+     "name": "Legendary LightCore Grim Creeper",
+     "toy": 3013,
+     "sub": 9731,
+     "chase": false
+    }
+   ]
+  },
+  "3014": {
+   "name": "Rip Tide",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Rip Tide",
+     "toy": 3014,
+     "sub": 8192,
+     "chase": false
+    },
+    {
+     "name": "Green Rip Tide",
+     "toy": 3014,
+     "sub": 8214,
+     "chase": true
+    }
+   ]
+  },
+  "3015": {
+   "name": "Punk Shock",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Punk Shock",
+     "toy": 3015,
+     "sub": 8192,
+     "chase": false
+    }
+   ]
+  },
+  "3018": {
+   "name": "Royal Double Trouble",
+   "kind": "skylander",
+   "element": "Magic",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Royal Double Trouble",
+     "toy": 18,
+     "sub": 7170,
+     "chase": false
+    }
+   ]
+  },
+  "3019": {
+   "name": "Ninja Stealth Elf",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Swap Force",
+   "variants": [
+    {
+     "name": "Dark Stealth Elf",
+     "toy": 26,
+     "sub": 11266,
+     "chase": false
+    },
+    {
+     "name": "Ninja Stealth Elf (Series 3)",
+     "toy": 26,
+     "sub": 10245,
+     "chase": false
+    }
+   ]
+  },
+  "4010": {
+   "name": "Legendary Ignitor",
+   "kind": "skylander",
+   "element": "Fire",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Legendary Ignitor",
+     "toy": 10,
+     "sub": 7171,
+     "chase": false
+    }
+   ]
+  },
+  "4015": {
+   "name": "Legendary Slam Bam",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Legendary Slam Bam",
+     "toy": 15,
+     "sub": 7171,
+     "chase": false
+    }
+   ]
+  },
+  "4026": {
+   "name": "Legendary Stealth Elf",
+   "kind": "skylander",
+   "element": "Life",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Legendary Stealth Elf",
+     "toy": 26,
+     "sub": 7171,
+     "chase": false
+    }
+   ]
+  },
+  "4100": {
+   "name": "Legendary Jet-Vac",
+   "kind": "skylander",
+   "element": "Air",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Legendary Jet-Vac",
+     "toy": 100,
+     "sub": 5123,
+     "chase": false
+    }
+   ]
+  },
+  "4106": {
+   "name": "Legendary Chill",
+   "kind": "skylander",
+   "element": "Water",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Legendary LightCore Chill",
+     "toy": 106,
+     "sub": 5635,
+     "chase": false
+    }
+   ]
+  },
+  "4110": {
+   "name": "Legendary Bouncer",
+   "kind": "skylander",
+   "element": "Tech",
+   "game": "Giants",
+   "variants": [
+    {
+     "name": "Legendary Bouncer",
+     "toy": 110,
+     "sub": 5635,
+     "chase": false
+    }
+   ]
+  },
+  "201": {
+   "name": "Treasure Chest",
+   "kind": "magic item",
+   "element": "",
+   "game": "Magic items",
+   "variants": [
+    {
+     "name": "Hidden Treasure",
+     "toy": 201,
+     "sub": 0,
+     "chase": false
+    },
+    {
+     "name": "Platinum Treasure Chest",
+     "toy": 201,
+     "sub": 2,
+     "chase": false
+    }
+   ]
+  }
+ }
+}

@@ -14,15 +14,15 @@ Console commands (type and press Enter):
     quit
 
 Figure files are 1024-byte dumps (64 blocks of 16 bytes, as read from the toy).
-They are looked up, first match wins, in:
-    ../figures/saved                 copies the game has written to
-    ../figures                       working dumps (writable)
+They are looked up, first match wins, in FIGURE_DIRS (the Manager sets it):
+    figures/saved                    copies the game has written to
+    figures (all subfolders)         drop-in dumps and figures/created (writable)
     Documents\\Skylanders\\Figures     (writable)
-    ../../dumps (all subfolders)     your dump collection, READ-ONLY
+    extra folders from the settings  your own dump collection, READ-ONLY
 When the game writes a block ('W') to a writable file, the file is updated and
 the first write makes a one-time backup NAME.dump.orig next to it. A figure from
 a read-only folder is never changed: its first write copies it to
-../figures/saved/NAME.dump and that copy is updated (and used from then on).
+figures/saved/NAME.dump and that copy is updated (and used from then on).
 
 The Backend class is the only part that knows about figures. A future
 RealPortalBackend (hidapi, USB portal) can replace it and pass reports through.
@@ -39,13 +39,12 @@ import time
 REPORT = 32
 SLOTS = 16
 HERE = os.path.dirname(os.path.abspath(__file__))
-SAVED_DIR = os.path.normpath(os.path.join(HERE, '..', 'figures', 'saved'))
-# (folder, writable, search subfolders)
+SAVED_DIR = os.path.join(HERE, 'figures', 'saved')
+# (folder, writable, search subfolders); the Manager sets this from its settings
 FIGURE_DIRS = [
     (SAVED_DIR, True, False),
-    (os.path.normpath(os.path.join(HERE, '..', 'figures')), True, False),
+    (os.path.join(HERE, 'figures'), True, True),
     (os.path.join(os.path.expanduser('~'), 'Documents', 'Skylanders', 'Figures'), True, False),
-    (os.path.normpath(os.path.join(HERE, '..', '..', 'dumps')), False, True),
 ]
 
 
