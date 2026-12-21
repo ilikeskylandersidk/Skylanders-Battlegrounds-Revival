@@ -59,7 +59,8 @@ The Manager window has three tabs:
   the Swap Force tops and bottoms: pick a top and a bottom, see the combined Skylander (Wash Jet,
   Doom Hoot...), and put both on together. A top and a bottom count as one Skylander, as in the
   game. The switch on the right picks **Auto** (a real USB portal when one is plugged in),
-  **Real portal** or **Virtual**.
+  **Real portal** or **Virtual**. The real portal was tested with a SuperChargers portal; other USB
+  portals (Spyro's Adventure to Imaginators) use the same commands and should work too.
 - **Achievements**: all 31 of the game's achievements, with what each needs, your progress and the
   date you earned it. A pop-up shows each one as you earn it.
 - **Cheats**: off at first. See below.
