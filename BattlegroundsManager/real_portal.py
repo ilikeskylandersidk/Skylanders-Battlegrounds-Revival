@@ -224,15 +224,35 @@ class RealPortal:
         if not self.alive:
             return False
         data = (b'\0' + bytes(rep[:REPORT])).ljust(self.out_len, b'\0')
-        n = W.DWORD()
-        if not _k32.WriteFile(self.wh, data, len(data), ctypes.byref(n), None):
-            if not _hid.HidD_SetOutputReport(self.wh, data, len(data)):    # control-pipe fallback
-                self.log('real portal: write failed', ctypes.get_last_error())
-                self.alive = False
-                return False
+        # Output report on the control pipe first: every portal takes it. A plain WriteFile can
+        # wait forever on some portals (a SuperChargers portal does), so it is only the fallback,
+        # and it may take at most half a second.
+        if not _hid.HidD_SetOutputReport(self.wh, data, len(data)) and not self._write_timed(data):
+            self.log('real portal: write failed', ctypes.get_last_error())
+            self.alive = False
+            return False
         if rep[0] == 0x57:
             self.writes += 1
         return True
+
+    def _write_timed(self, data, ms=500):
+        """WriteFile on the overlapped handle; gives up (and cancels) after ms."""
+        ev = _k32.CreateEventW(None, True, False, None)
+        try:
+            ov = OVERLAPPED(hEvent=ev)
+            n = W.DWORD()
+            buf = ctypes.create_string_buffer(data, len(data))
+            if _k32.WriteFile(self.rh, buf, len(data), ctypes.byref(n), ctypes.byref(ov)):
+                return True
+            if ctypes.get_last_error() != 997:                       # ERROR_IO_PENDING
+                return False
+            if _k32.WaitForSingleObject(ev, ms) != 0:
+                _k32.CancelIoEx(self.rh, ctypes.byref(ov))
+                _k32.GetOverlappedResult(self.rh, ctypes.byref(ov), ctypes.byref(n), True)
+                return False
+            return bool(_k32.GetOverlappedResult(self.rh, ctypes.byref(ov), ctypes.byref(n), False))
+        finally:
+            _k32.CloseHandle(ev)
 
     def close(self):
         if self.alive:
