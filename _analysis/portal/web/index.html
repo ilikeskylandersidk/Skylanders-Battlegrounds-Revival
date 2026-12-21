@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Battlegrounds Manager</title>
+<link rel="icon" type="image/png" sizes="256x256" href="/portal_icon.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<style>
+@font-face { font-family: Noto; src: url(fonts/NotoSans-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Noto; src: url(fonts/NotoSans-Bold.ttf); font-weight: 700; }
+:root {
+  --bg: #141a3a; --panel: #1b2350; --card: #18204a; --card-hi: #3c468c; --edge: #5a6496;
+  --gold: #ffcc40; --gold-dark: #3c2300; --dim: #b4bed7; --text: #fff;
+  --Magic: #a050dc; --Earth: #966432; --Water: #286edc; --Fire: #dc4628; --Tech: #f0961e;
+  --Undead: #6e7882; --Life: #46aa3c; --Air: #78c8f0;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: Noto, "Segoe UI", sans-serif; color: var(--text); overflow: hidden;
+  background: radial-gradient(ellipse at 50% -10%, #26306a 0%, var(--bg) 55%, #0b0f26 100%);
+  display: flex; flex-direction: column; user-select: none;
+}
+header, .bar { flex: none; }
+header { display: flex; align-items: flex-end; gap: 8px 24px; padding: 18px 32px 4px; flex-wrap: wrap; }
+.kicker { font-weight: 700; font-size: 15px; color: var(--dim); letter-spacing: .08em; }
+h1 { margin: 0; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; color: var(--gold); font-weight: 700;
+     text-shadow: 0 2px 0 #0008; }
+.status { margin-left: auto; text-align: right; color: var(--dim); font-size: 16px; padding-bottom: 6px; min-width: 0; max-width: 100%; }
+.status b { color: var(--text); }
+.light { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px;
+         vertical-align: 1px; background: #c94a3a; box-shadow: 0 0 8px #c94a3a; }
+.light.on { background: #46d264; box-shadow: 0 0 10px #46d264; }
+.light.idle { background: #e8b400; box-shadow: 0 0 8px #e8b400; }
+.status .sub { font-size: 13px; color: #8d97bd; margin-top: 2px; }
+
+.bar { display: flex; align-items: center; gap: 8px 10px; padding: 8px 32px 0; flex-wrap: wrap; }
+.tab { font: 700 17px Noto, sans-serif; color: var(--text); background: #283264e6; border: 0;
+       border-radius: 20px; padding: 8px 16px; cursor: pointer; }
+.tab .n { font-weight: 400; color: #aab4d7; margin-left: 6px; font-size: 14px; }
+.tab.on { background: var(--gold); color: var(--gold-dark); }
+.tab.on .n { color: #6e4b0a; }
+.search { margin-left: auto; display: flex; align-items: center; background: #0e1430; border: 2px solid #2c3670;
+          border-radius: 20px; padding: 4px 14px; flex: 0 1 300px; min-width: 180px; }
+.search:focus-within { border-color: var(--gold); }
+.search input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text);
+                font: 400 16px Noto, sans-serif; padding: 4px 6px; }
+.search svg { opacity: .7; }
+.chip { font: 700 14px Noto, sans-serif; color: #d2d7eb; background: #1e2655e6; border: 0; border-radius: 15px;
+        padding: 5px 12px 5px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.chip i { width: 13px; height: 13px; border-radius: 50%; display: inline-block; }
+.chip.on { background: #286edc; color: #fff; }
+.chip.on.el { background: var(--gold); color: var(--gold-dark); }
+
+main { flex: 1; min-width: 0; overflow-y: auto; padding: 4px 20px 20px 32px; scroll-behavior: smooth; }
+main::-webkit-scrollbar { width: 10px; } main::-webkit-scrollbar-thumb { background: #2c3670; border-radius: 5px; }
+h2 { color: var(--gold); font-size: 22px; margin: 18px 0 10px; font-weight: 700; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.card { position: relative; background: var(--card); border-radius: 14px; padding: 16px 10px 12px; cursor: pointer;
+        text-align: center; outline: 3px solid transparent; transition: background .12s, transform .12s;
+        overflow: hidden; }
+.card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--el); }
+.card::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+               background: linear-gradient(180deg, color-mix(in srgb, var(--el) 22%, transparent) 0%, transparent 55%); }
+.card:hover { background: #222c62; }
+.card.sel { outline-color: var(--gold); background: var(--card-hi); }
+.card.onp { background: #1f3a2e; }
+.card.onp.sel { background: #2b5040; }
+.pic { width: 104px; height: 104px; border-radius: 50%; margin: 2px auto 8px; position: relative; z-index: 1;
+       background: radial-gradient(circle at 50% 40%, #2e3a7a, #121838); border: 3px solid #0c1030;
+       overflow: hidden; box-shadow: 0 0 0 2px color-mix(in srgb, var(--el) 70%, transparent); }
+.pic img { width: 118%; height: 118%; margin: -9%; object-fit: cover; }
+.pic.top img, .pic.bottom img { width: 150%; height: 150%; margin: -2% -25% 0; }
+.pic.bottom img { margin-top: -48%; }
+.builder { display: flex; align-items: center; gap: 22px; background: var(--card); border-radius: 14px; padding: 16px 20px;
+           margin-bottom: 14px; flex-wrap: wrap; }
+.combo { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; position: relative; flex: none;
+         background: radial-gradient(circle at 50% 40%, #2e3a7a, #121838); border: 3px solid #0c1030; }
+.combo .h { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+.combo .h.t { top: 0; border-bottom: 2px solid var(--gold); } .combo .h.b { bottom: 0; }
+.combo img { position: absolute; left: -25%; width: 150%; height: 200%; object-fit: cover; }
+.combo .h.t img { top: -2%; } .combo .h.b img { bottom: -2%; }
+.bpick { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: center; }
+.bpick label { color: #9aa4cb; font-size: 13px; font-weight: 700; }
+.bpick select { background: #121838; color: #fff; border: 2px solid #2c3670; border-radius: 8px; font: 700 14px Noto, sans-serif;
+                padding: 5px 8px; min-width: 210px; cursor: pointer; }
+.bname { font-size: 24px; font-weight: 700; color: var(--gold); }
+.bside { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.bside .hint { font-size: 12px; color: #9aa4cb; max-width: 300px; }
+.bside button { background: var(--gold); color: var(--gold-dark); border: 0; border-radius: 10px; font: 700 15px Noto, sans-serif;
+                padding: 8px 16px; cursor: pointer; }
+.name { font-weight: 700; font-size: 15px; line-height: 1.2; position: relative; z-index: 1; min-height: 36px;
+        display: flex; align-items: center; justify-content: center; }
+.kind { font-size: 12px; color: #9aa4cb; position: relative; z-index: 1; }
+.versions { position: relative; z-index: 2; margin-top: 4px; }
+.versions select { appearance: none; background: transparent; border: 0; color: var(--gold); font: 700 13px Noto, sans-serif;
+                   text-align: center; text-align-last: center; cursor: pointer; max-width: 100%; padding: 2px 14px 2px 2px;
+                   background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+                   background-position: calc(100% - 7px) 9px, calc(100% - 3px) 9px; background-size: 4px 4px; background-repeat: no-repeat; }
+.versions select option { background: #1b2350; color: #fff; }
+.one { color: #7f89b0; font-size: 13px; }
+.badges { position: absolute; top: 12px; right: 8px; display: flex; flex-direction: column; gap: 4px; z-index: 3; align-items: flex-end; }
+.badge { background: #000c; color: #fff; font: 700 11px Noto, sans-serif; padding: 2px 7px; border-radius: 8px; }
+.badge.on { background: #46d264; color: #06260e; }
+.empty { color: var(--dim); font-size: 18px; padding: 30px 0; }
+
+.content { flex: 1; display: flex; min-height: 0; }
+aside { width: 250px; flex: none; align-self: flex-start; margin: 18px 32px 0 0; background: #0e1430f2;
+        border: 2px solid #2c3670; border-radius: 14px; padding: 12px 14px; max-height: calc(100% - 30px); overflow-y: auto; }
+@media (max-width: 1000px) {
+  .content { flex-direction: column; }
+  aside { width: auto; align-self: stretch; margin: 0 32px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; max-height: none; }
+  aside h3 { margin: 0; }
+  aside .actions { margin-top: 0; }
+  aside label { margin-top: 0; }
+}
+@media (max-height: 640px) { .kicker { display: none; } .chip { padding: 3px 10px 3px 8px; } }
+aside h3 { margin: 0 0 6px; font-size: 14px; color: var(--gold); }
+aside .slot { display: flex; align-items: center; gap: 8px; padding: 4px 0; }
+aside .slot img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: #1b2350; }
+aside .slot span { flex: 1; font-weight: 700; font-size: 14px; }
+aside .slot button { background: #c94a3a; color: #fff; border: 0; border-radius: 10px; font: 700 12px Noto, sans-serif;
+                     padding: 4px 10px; cursor: pointer; }
+aside .none { color: #8d97bd; font-size: 13px; }
+aside .actions { display: flex; gap: 8px; margin-top: 8px; }
+aside .actions button { flex: 1; white-space: nowrap; background: #283264; color: #fff; border: 0; border-radius: 10px; font: 700 12px Noto, sans-serif;
+                        padding: 6px; cursor: pointer; }
+aside label { display: block; font-size: 12px; color: #9aa4cb; margin-top: 8px; cursor: pointer; }
+
+footer { flex: none; padding: 8px 32px 10px; color: #8d97bd; font-size: 14px; border-top: 1px solid #ffffff10; background: #0b0f26aa; }
+footer kbd { font: 700 12px Noto, sans-serif; background: #283264; color: #fff; border-radius: 6px; padding: 2px 7px; margin-right: 4px; }
+footer .sep { margin: 0 10px; opacity: .5; }
+.toast { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); background: #000d; color: #fff;
+         padding: 10px 18px; border-radius: 12px; font-size: 15px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
+.toast.show { opacity: 1; }
+.mode { display: flex; gap: 4px; margin: 0 0 6px; }
+.mode button { flex: 1; padding: 6px 4px; white-space: nowrap; background: #283264; color: #c9d0ee; border: 0; border-radius: 10px;
+               font: 700 12px Noto, sans-serif; cursor: pointer; }
+.mode button:hover { background: #33407a; }
+.mode button.sel { outline: 2px solid var(--gold); outline-offset: -2px; color: var(--gold); }
+.realinfo { font-size: 13px; color: #8d97bd; margin: 0 0 12px; }
+.realinfo b { color: var(--text); }
+
+/* top-level pages */
+nav { flex: none; display: flex; gap: 6px; padding: 10px 32px 0; border-bottom: 2px solid #2c3670; }
+nav button { font: 700 18px Noto, sans-serif; color: #c9d0ee; background: transparent; border: 0; cursor: pointer;
+             padding: 10px 22px 12px; border-radius: 14px 14px 0 0; position: relative; top: 2px; border-bottom: 3px solid transparent; }
+nav button:hover { color: #fff; background: #1b2350; }
+nav button.on { color: var(--gold); background: #1b2350; border-bottom-color: var(--gold); }
+nav button .n { font-weight: 400; font-size: 14px; color: #aab4d7; margin-left: 6px; }
+.page { flex: 1; min-height: 0; display: none; flex-direction: column; }
+.page.on { display: flex; }
+.scroll { flex: 1; overflow-y: auto; padding: 10px 32px 24px; }
+.scroll::-webkit-scrollbar { width: 10px; } .scroll::-webkit-scrollbar-thumb { background: #2c3670; border-radius: 5px; }
+.intro { color: var(--dim); font-size: 15px; max-width: 900px; line-height: 1.45; margin: 6px 0 4px; }
+.intro b { color: #fff; }
+
+/* achievements */
+.achhead { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin: 8px 0 4px; }
+.achcount { font-size: 28px; font-weight: 700; color: var(--gold); }
+.achcount small { font-size: 16px; color: var(--dim); font-weight: 400; }
+.meter { flex: 1; min-width: 200px; max-width: 520px; height: 12px; background: #0e1430; border-radius: 6px; overflow: hidden; border: 1px solid #2c3670; }
+.meter i { display: block; height: 100%; background: linear-gradient(90deg, #e8a800, var(--gold)); }
+.switchline { display: flex; align-items: center; gap: 10px; color: var(--dim); font-size: 14px; cursor: pointer; }
+.achgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 10px; }
+.ach { display: flex; gap: 14px; align-items: center; background: var(--card); border-radius: 14px; padding: 12px 14px; }
+.ach .medal { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+              background: #0e1430; border: 3px solid #2c3670; color: #4a5488; }
+.ach.done { background: #1f2d55; }
+.ach.done .medal { background: radial-gradient(circle at 40% 35%, #ffe680, #e0a000); border-color: #fff3b0; color: #5a3a00; box-shadow: 0 0 14px #ffcc4066; }
+.ach .t { font-weight: 700; font-size: 16px; }
+.ach.done .t { color: var(--gold); }
+.ach .d { font-size: 13px; color: var(--dim); margin-top: 1px; }
+.ach .p { margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: #9aa4cb; }
+.ach .p .bar2 { flex: 1; height: 6px; background: #0e1430; border-radius: 3px; overflow: hidden; }
+.ach .p .bar2 i { display: block; height: 100%; background: #3c82dc; }
+.ach.done .p .bar2 i { background: var(--gold); }
+.ach .body { min-width: 0; flex: 1; }
+.paused { background: #3a1e14; border: 1px solid #8a3f22; color: #ffd3c0; border-radius: 12px; padding: 10px 14px;
+          font-size: 14px; max-width: 900px; margin: 6px 0 4px; line-height: 1.45; }
+.paused b { color: #fff; }
+.paused-list .achgrid { opacity: .6; }
+
+/* cheats */
+.master { display: flex; align-items: center; gap: 18px; background: #0e1430f2; border: 2px solid #2c3670; border-radius: 16px;
+          padding: 16px 20px; margin: 10px 0 14px; max-width: 900px; }
+.master.on { border-color: #e8743b; }
+.master .t { font-size: 20px; font-weight: 700; }
+.master .d { font-size: 14px; color: var(--dim); margin-top: 2px; }
+.toggle { flex: none; width: 64px; height: 34px; border-radius: 17px; background: #3a4170; position: relative; cursor: pointer; border: 0; }
+.toggle::after { content: ""; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .15s; }
+.toggle.on { background: #e8743b; }
+.toggle.on::after { left: 34px; }
+.small.toggle { width: 44px; height: 24px; } .small.toggle::after { width: 18px; height: 18px; top: 3px; left: 3px; } .small.toggle.on::after { left: 23px; }
+.small.toggle.on { background: var(--gold); }
+.warn { background: #3a1e14; border: 1px solid #8a3f22; color: #ffd3c0; border-radius: 12px; padding: 10px 14px; font-size: 14px; max-width: 900px; margin-bottom: 14px; line-height: 1.45; }
+.cheatgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; max-width: 1200px; }
+.cheat { background: var(--card); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.cheat .t { font-weight: 700; font-size: 16px; }
+.cheat .d { font-size: 13px; color: var(--dim); flex: 1; }
+.cheat button { align-self: flex-start; background: #e8743b; color: #fff; border: 0; border-radius: 10px; font: 700 13px Noto, sans-serif;
+                padding: 7px 16px; cursor: pointer; }
+.cheat button:disabled { background: #3a4170; color: #8d97bd; cursor: default; }
+.off .cheat { opacity: .55; }
+
+/* achievement pop-up */
+.pop { position: fixed; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; background: #10183c;
+       border: 2px solid var(--gold); border-radius: 16px; padding: 14px 20px 14px 14px; z-index: 30; box-shadow: 0 8px 30px #000a;
+       transform: translateY(140%); transition: transform .35s cubic-bezier(.2,1.4,.4,1); }
+.pop.show { transform: none; }
+.pop .medal { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center;
+              background: radial-gradient(circle at 40% 35%, #ffe680, #e0a000); color: #5a3a00; }
+.pop .k { font-size: 12px; color: var(--gold); font-weight: 700; letter-spacing: .08em; }
+.pop .t { font-size: 18px; font-weight: 700; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="kicker">SKYLANDERS BATTLEGROUNDS</div>
+    <h1>Battlegrounds Manager</h1>
+  </div>
+  <div class="status"><div><span id="light" class="light"></span><b id="status">Starting…</b></div><div class="sub" id="substatus"></div></div>
+</header>
+<nav id="pages">
+  <button data-page="portal" class="on">Portal</button>
+  <button data-page="ach">Achievements<span class="n" id="achn"></span></button>
+  <button data-page="cheats">Cheats<span class="n" id="cheatn"></span></button>
+</nav>
+<section class="page on" id="page-portal">
+<div class="bar" id="tabs"></div>
+<div class="bar" id="chips"></div>
+<div class="content"><main id="main"></main><aside id="portal"></aside></div>
+<footer>
+  <kbd>Arrows</kbd>choose<span class="sep">·</span><kbd>Enter</kbd>put on<span class="sep">·</span><kbd>Q</kbd><kbd>E</kbd>game<span class="sep">·</span><kbd>1</kbd><kbd>2</kbd>element<span class="sep">·</span><kbd>F5</kbd>take off<span class="sep">·</span><kbd>Esc</kbd>back<span class="sep">·</span>type to search
+</footer>
+</section>
+<section class="page" id="page-ach"><div class="scroll" id="achpage"></div></section>
+<section class="page" id="page-cheats"><div class="scroll" id="cheatpage"></div></section>
+<div class="pop" id="pop"><div class="medal"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 16.9 6.1 20.1l1.3-6.6L2.5 8.9l6.6-.8z"/></svg></div><div><div class="k">ACHIEVEMENT EARNED</div><div class="t" id="poptitle"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const TOKEN = new URLSearchParams(location.search).get('t') || '';
+const ELEMENTS = ['Magic', 'Earth', 'Water', 'Fire', 'Tech', 'Undead', 'Life', 'Air'];
+const GAMES = ["Spyro's Adventure", 'Giants', 'Swap Force', 'Swappers', 'Magic items'];
+const START = new URLSearchParams(location.search);
+let cards = [], state = {on_portal: []}, tab = GAMES.includes(START.get('tab')) ? START.get('tab') : 'All', element = 'All', query = START.get('q') || '', sel = 0, shown = [];
+const choice = {};   // card key -> chosen dump name
+const swapPick = {top: null, bottom: null};   // Swappers builder: card keys
+
+async function api(path, body) {
+  const r = await fetch(path, {method: body ? 'POST' : 'GET', headers: {'X-Portal': TOKEN, 'Content-Type': 'application/json'},
+                               body: body ? JSON.stringify(body) : undefined});
+  if (!r.ok) throw new Error(await r.text());
+  return r.json();
+}
+function toast(t) { const e = document.getElementById('toast'); e.textContent = t; e.classList.add('show');
+  clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 2600); }
+const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+function onPortal(c) { return c.versions.find(v => state.on_portal.some(p => p.name === v.name)); }
+
+function drawTabs() {
+  const counts = {All: cards.length}; GAMES.forEach(g => counts[g] = cards.filter(c => c.game === g).length);
+  document.getElementById('tabs').innerHTML = ['All', ...GAMES].map(t =>
+    `<button class="tab ${t === tab ? 'on' : ''}" data-tab="${esc(t)}">${esc(t)}<span class="n">${counts[t]}</span></button>`).join('') +
+    `<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5 21 21"/></svg>
+     <input id="q" placeholder="Search figures" value="${esc(query)}" spellcheck="false"></label>`;
+  document.getElementById('chips').innerHTML = ['All', ...ELEMENTS].map(e =>
+    `<button class="chip ${e === element ? 'on' : ''} ${e !== 'All' ? 'el' : ''}" data-el="${e}">${e === 'All' ? '' : `<i style="background:var(--${e})"></i>`}${e}</button>`).join('');
+  const q = document.getElementById('q');
+  q.oninput = () => { query = q.value; sel = 0; drawGrid(); };
+}
+
+function drawGrid() {
+  const q = query.trim().toLowerCase();
+  shown = cards.filter(c => (tab === 'All' || c.game === tab) && (element === 'All' || c.element === element) &&
+    (!q || c.title.toLowerCase().includes(q) || c.versions.some(v => v.name.toLowerCase().includes(q))));
+  const main = document.getElementById('main');
+  if (!shown.length) { main.innerHTML = `<div class="empty">No figures match “${esc(query)}”.</div>`; return; }
+  sel = Math.min(sel, shown.length - 1);
+  let html = '', i = 0;
+  for (const g of (tab === 'All' ? GAMES : [tab])) {
+    const list = shown.filter(c => c.game === g);
+    if (!list.length) continue;
+    html += `<h2>${esc(g)}</h2>` + (g === 'Swappers' ? builder() : '') + `<div class="grid">`;
+    for (const c of list) {
+      const idx = shown.indexOf(c), on = onPortal(c), pick = choice[c.key] || (on ? on.name : c.versions[0].name);
+      const ver = c.versions.length > 1
+        ? `<div class="versions"><select data-key="${esc(c.key)}" title="Choose a version">${c.versions.map(v =>
+            `<option ${v.name === pick ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)}${v.saved ? ' ★' : ''}</option>`).join('')}</select></div>`
+        : `<div class="versions one">1 version</div>`;
+      const yours = c.versions.some(v => v.saved);
+      html += `<div class="card ${idx === sel ? 'sel' : ''} ${on ? 'onp' : ''}" data-i="${idx}" style="--el:var(--${c.element || 'gold'})">
+        <div class="badges">${on ? '<span class="badge on">On portal</span>' : ''}${yours ? '<span class="badge" title="The game has saved progress to this figure">Yours</span>' : ''}</div>
+        <div class="pic ${c.kind === 'swap bottom' ? 'bottom' : c.kind === 'swap top' ? 'top' : ''}"><img src="icons/${c.gid}.png" loading="lazy" alt=""></div>
+        <div class="name">${esc(c.title)}</div>
+        <div class="kind">${c.kind === 'swap top' ? 'Swap Force top' : c.kind === 'swap bottom' ? 'Swap Force bottom' : c.kind === 'magic item' ? 'More coins in battles' : c.element}</div>
+        ${c.versions.length > 1 ? ver.replace('<select', `<div style="font-size:12px;color:var(--gold);font-weight:700">${c.versions.length} versions</div><select`) : ver}
+      </div>`;
+      i++;
+    }
+    html += '</div>';
+  }
+  main.innerHTML = html;
+  main.querySelectorAll('select[data-key]').forEach(s => {
+    s.onclick = e => e.stopPropagation();
+    s.onchange = () => { choice[s.dataset.key] = s.value; };
+  });
+  wireBuilder();
+}
+
+// Swappers: pick a top and a bottom, see the combined Skylander, put both on as one
+function pickedVersion(c) { const on = onPortal(c); return choice[c.key] || (on ? on.name : c.versions[0].name); }
+function builder() {
+  const tops = cards.filter(c => c.kind === 'swap top'), bottoms = cards.filter(c => c.kind === 'swap bottom');
+  if (!tops.length || !bottoms.length) return '';
+  const onTop = tops.find(onPortal), onBot = bottoms.find(onPortal);
+  swapPick.top = swapPick.top || (onTop || tops[0]).key;
+  swapPick.bottom = swapPick.bottom || (onBot || bottoms.find(b => b.title.replace(/ Bottom$/, '') === tops[0].title.replace(/ Top$/, '')) || bottoms[0]).key;
+  const t = tops.find(c => c.key === swapPick.top), b = bottoms.find(c => c.key === swapPick.bottom);
+  const opts = (list, key) => list.map(c => `<option value="${esc(c.key)}" ${c.key === key ? 'selected' : ''}>${esc(c.half)}  (${esc(c.title)}${onPortal(c) ? ', on portal' : ''})</option>`).join('');
+  const both = onPortal(t) && onPortal(b);
+  return `<div class="builder">
+    <div class="combo"><div class="h t"><img src="icons/${t.gid}.png" alt=""></div><div class="h b"><img src="icons/${b.gid}.png" alt=""></div></div>
+    <div class="bpick"><label for="btop">Top</label><select id="btop">${opts(tops, t.key)}</select>
+      <label for="bbot">Bottom</label><select id="bbot">${opts(bottoms, b.key)}</select></div>
+    <div class="bside"><div class="bname">${esc(t.half + ' ' + b.half)}</div>
+      <button id="bput">${both ? 'Take off' : 'Put on portal'}</button>
+      <div class="hint">A top and a bottom count as one Skylander, as in the game. Halves already on come off first.</div></div>
+  </div>`;
+}
+function wireBuilder() {
+  const top = document.getElementById('btop'), bot = document.getElementById('bbot'), put = document.getElementById('bput');
+  if (!top) return;
+  top.onchange = () => { swapPick.top = top.value; drawGrid(); };
+  bot.onchange = () => { swapPick.bottom = bot.value; drawGrid(); };
+  put.onclick = async () => {
+    if (usingReal()) { toast('The game is using your real portal. Choose Virtual to use these figures.'); return; }
+    const t = cards.find(c => c.key === swapPick.top), b = cards.find(c => c.key === swapPick.bottom);
+    try {
+      if (onPortal(t) && onPortal(b)) {
+        await api('/api/remove', {name: onPortal(t).name}); await api('/api/remove', {name: onPortal(b).name});
+        toast(t.half + ' ' + b.half + ' taken off');
+      } else {
+        await api('/api/place_swapper', {top: pickedVersion(t), bottom: pickedVersion(b)});
+        toast(t.half + ' ' + b.half + ' put on the portal');
+      }
+    } catch (e) { toast(e.message); }
+    update();
+  };
+}
+
+const MODES = [['auto', 'Auto'], ['real', 'Real portal'], ['virtual', 'Virtual']];
+function usingReal() { return state.using === 'real'; }
+function modeInfo() {
+  if (!state.real_supported) return 'Real portals need Windows.';
+  const found = state.real_found ? `<b>${esc(state.real_found)}</b> plugged in` : 'No real portal plugged in';
+  if (state.mode === 'virtual') return found + ' · using the virtual portal (figures below)';
+  if (usingReal()) return found + ' · the game is using it: put your toys on it';
+  if (state.mode === 'real') return found + (state.real_found ? ' · the game links to it in a moment' : ' · plug it in (USB)');
+  return found + (state.real_found ? ' · the game switches to it in a moment' : ' · using the virtual portal until you plug one in');
+}
+function drawPortal() {
+  const real = usingReal(), p = real ? state.real_figures : state.on_portal;
+  document.getElementById('portal').innerHTML = `<h3>Portal</h3>
+    <div class="mode">${MODES.map(([k, t]) => `<button data-mode="${k}" class="${state.mode === k ? 'sel' : ''}">${t}</button>`).join('')}</div>
+    <div class="realinfo">${modeInfo()}</div>
+    <h3>On the ${real ? 'real ' : ''}portal</h3>` +
+    (real ? (p.length ? p.map(f => `<div class="slot">${f.gid !== null ? `<img src="icons/${f.gid}.png" alt="">` : ''}<span>${esc(f.name)}</span></div>`).join('')
+                      : `<div class="none">Nothing the game has read yet. Put a toy on your portal.</div>`)
+          : (p.length ? p.map(f => `<div class="slot"><img src="icons/${f.gid}.png" alt=""><span>${esc(f.name)}</span><button data-off="${esc(f.name)}">Take off</button></div>`).join('')
+                      : `<div class="none">The portal is empty. Click a figure to put it on.</div>`)) +
+    `<div class="actions"><button id="startgame">Start game</button>${real ? '' : '<button id="clear">Clear portal</button>'}</div>
+     <label><input type="checkbox" id="autostart" ${state.start_game ? 'checked' : ''}> Start the game when this opens</label>`;
+  const clr = document.getElementById('clear');
+  if (clr) clr.onclick = () => api('/api/clear', {}).then(update);
+  document.getElementById('startgame').onclick = () => api('/api/start_game', {}).then(() => toast('Starting the game…'));
+  document.getElementById('autostart').onchange = e => api('/api/settings', {start_game: e.target.checked});
+  document.querySelectorAll('.mode button').forEach(b => b.onclick = () =>
+    api('/api/settings', {portal_mode: b.dataset.mode}).then(update));
+}
+
+function drawStatus() {
+  const light = document.getElementById('light'), names = (usingReal() ? state.real_figures : state.on_portal).map(f => f.name);
+  light.className = 'light' + (state.connected ? (state.active ? ' on' : ' idle') : '');
+  document.getElementById('status').textContent = names.length ? names.join(' + ') + ' on the portal' : 'The portal is empty';
+  const which = usingReal() ? 'Real portal' : state.using === 'waiting' ? 'Waiting for your real portal' : 'Virtual portal';
+  document.getElementById('substatus').textContent = state.connected
+    ? which + ' · ' + (state.active ? 'game connected · portal on' : 'game connected · the game has the portal off here (tutorial or menus)')
+    : 'Waiting for the game' + (state.launcher ? ' · ' + state.launcher : '');
+}
+
+async function toggle(c) {
+  if (usingReal()) { toast('The game is using your real portal. Choose Virtual to use these figures.'); return; }
+  const on = onPortal(c);
+  try {
+    if (on) { await api('/api/remove', {name: on.name}); toast(on.name + ' taken off'); }
+    else {
+      const name = choice[c.key] || c.versions[0].name;
+      await api('/api/place', {name}); toast(name + ' put on the portal');
+    }
+  } catch (e) { toast(e.message); }
+  update();
+}
+
+
+// ---------------------------------------------------------------- pages
+let page = 'portal';
+function showPage(p) {
+  page = p;
+  document.querySelectorAll('#pages button').forEach(b => b.classList.toggle('on', b.dataset.page === p));
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id === 'page-' + p));
+  if (p === 'ach') loadAch();
+  if (p === 'cheats') loadCheats();
+}
+document.getElementById('pages').onclick = e => { const b = e.target.closest('[data-page]'); if (b) showPage(b.dataset.page); };
+
+// ---------------------------------------------------------------- achievements
+const MEDAL = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 16.9 6.1 20.1l1.3-6.6L2.5 8.9l6.6-.8z"/></svg>';
+const GROUPS = ['Battles', 'Skylanders', 'Magic items', 'Exploring', 'Presents'];
+let popOn = localStorage.getItem('ach_popups') !== 'off', lastAchSeq = null, achSig = '';
+async function loadAch() {
+  const list = (await api('/api/achievements')).achievements;
+  const sig = JSON.stringify([state.cheats, list.map(a => [a.pct, a.done])]);
+  if (sig === achSig && document.getElementById('achpage').innerHTML) return;
+  achSig = sig;
+  const done = list.filter(a => a.done).length;
+  let html = `<div class="achhead"><div class="achcount">${done}<small> of ${list.length} earned</small></div>
+    <div class="meter"><i style="width:${(100 * done / list.length).toFixed(1)}%"></i></div>
+    <label class="switchline"><button class="small toggle ${popOn ? 'on' : ''}" id="popsw" title="Show a pop-up here when you earn one"></button>Pop-up when I earn one</label></div>
+    <p class="intro">The game's own achievements. They used to go to Google Play Games, which can't be reached any more, so the game now keeps them itself and sends them here while it runs.</p>` +
+    (state.cheats ? `<div class="paused"><b>Paused while cheats are on.</b> Nothing counts towards achievements until you switch cheats off in the Cheats tab.</div>` : '') +
+    `<p class="intro" style="font-size:13px">What cheats give you never counts, even after you switch them off: if a cheat unlocked Skylanders or raised your level, achievements for those only count what you get beyond that. Achievements you already earned stay earned.</p>`;
+  for (const g of GROUPS) {
+    const items = list.filter(a => a.group === g);
+    if (!items.length) continue;
+    html += `<h2>${g}</h2><div class="achgrid">` + items.map(a => {
+      const have = a.done ? a.total : Math.floor(a.total * a.pct / 100);
+      const prog = a.total > 1 ? `${have.toLocaleString()} / ${a.total.toLocaleString()}` : (a.done ? 'Done' : 'Not yet');
+      return `<div class="ach ${a.done ? 'done' : ''}"><div class="medal">${MEDAL}</div><div class="body">
+        <div class="t">${esc(a.title)}</div><div class="d">${esc(a.description)}</div>
+        <div class="p"><span class="bar2"><i style="width:${a.done ? 100 : a.pct}%"></i></span><span>${prog}${a.when ? ' · ' + a.when : ''}</span></div></div></div>`;
+    }).join('') + '</div>';
+  }
+  document.getElementById('achpage').innerHTML = html;
+  document.getElementById('achpage').classList.toggle('paused-list', !!state.cheats);
+  document.getElementById('popsw').onclick = e => { popOn = !popOn; localStorage.setItem('ach_popups', popOn ? 'on' : 'off');
+    e.currentTarget.classList.toggle('on', popOn); };
+}
+function achievementNews() {
+  document.getElementById('achn').textContent = `${state.ach_earned}/${state.ach_total}`;
+  if (lastAchSeq === null) { lastAchSeq = state.ach_seq; return; }
+  if (state.ach_seq === lastAchSeq) return;
+  const fresh = state.ach_events.filter(([n]) => n > lastAchSeq);
+  lastAchSeq = state.ach_seq;
+  if (page === 'ach') loadAch();
+  if (!popOn || state.cheats) return;
+  fresh.forEach(([, title], i) => setTimeout(() => {
+    document.getElementById('poptitle').textContent = title;
+    const p = document.getElementById('pop'); p.classList.add('show');
+    clearTimeout(achievementNews.t); achievementNews.t = setTimeout(() => p.classList.remove('show'), 5000);
+  }, i * 5500));
+}
+
+// ---------------------------------------------------------------- cheats
+let cheatList = null;
+async function loadCheats() {
+  const c = await api('/api/cheats'); cheatList = c.cheats; drawCheats(c.on);
+}
+function drawCheats(on) {
+  document.getElementById('cheatn').textContent = on ? 'on' : '';
+  if (!cheatList) return;
+  const linked = state.connected;
+  document.getElementById('cheatpage').innerHTML = `
+    <div class="master ${on ? 'on' : ''}"><button class="toggle ${on ? 'on' : ''}" id="cheatsw"></button>
+      <div><div class="t">Cheats are ${on ? 'ON' : 'off'}</div>
+      <div class="d">${on ? 'The game\'s developer cheats work while this is on, and achievements are paused. Switch it off and they stop working.'
+                          : 'While this is off the game has no cheats at all: it plays exactly as it was made. Switching it on pauses achievements.'}</div></div></div>
+    <div class="warn"><b>These change your save for good.</b> What a cheat gives you stays after you switch cheats off
+      (the Skylanders, levels, coins and gems are written into your progress like anything you earned). There is no undo.</div>
+    <p class="intro">These are the cheats Vicarious Visions left in the game for testing. Each one is a secret code on the
+      <b>roster</b> screen (tap your leader's portrait on the map; the element buttons are along the bottom). Open the roster in
+      the game, then press a button below: this window taps the code for you, so leave the game alone for about 5 seconds. Achievements are paused while cheats are on, and what cheats give you never counts towards them.</p>
+    <div class="cheatgrid ${on ? '' : 'off'}">` + cheatList.map(x => `<div class="cheat"><div class="t">${esc(x.title)}</div>
+      <div class="d">${esc(x.what)}</div><button data-cheat="${x.n}" ${on && linked ? '' : 'disabled'}>${on ? (linked ? 'Run on the roster' : 'Start the game first') : 'Cheats are off'}</button></div>`).join('') + '</div>';
+  document.getElementById('cheatsw').onclick = async () => {
+    const r = await api('/api/cheats', {on: !on}); drawCheats(r.cheats);
+    toast(r.cheats ? 'Cheats switched on' : 'Cheats switched off');
+  };
+  document.querySelectorAll('[data-cheat]').forEach(b => b.onclick = async () => {
+    b.disabled = true; toast('Entering the code on the roster…');
+    try { await api('/api/cheat', {n: +b.dataset.cheat}); toast('Done. Check the game.'); }
+    catch (e) { toast(e.message); }
+    b.disabled = false;
+  });
+}
+let lastCheatSig = '';
+function cheatNews() {
+  const sig = JSON.stringify([state.cheats, state.connected]);
+  document.getElementById('cheatn').textContent = state.cheats ? 'on' : '';
+  if (sig !== lastCheatSig) { lastCheatSig = sig; if (page === 'cheats') drawCheats(state.cheats); if (page === 'ach') loadAch(); }
+}
+
+let lastSig = '';
+async function update() {
+  try { state = await api('/api/state'); } catch (e) { return; }
+  achievementNews(); cheatNews();
+  const sig = JSON.stringify([state.on_portal, state.mode, state.using, state.real_found, state.real_figures]);
+  drawStatus();
+  if (sig !== lastSig) { lastSig = sig; drawPortal(); drawGrid(); }
+}
+
+function selectCard(i, scroll = true) {
+  if (!shown.length) return;
+  sel = Math.max(0, Math.min(shown.length - 1, i));
+  document.querySelectorAll('.card').forEach(e => e.classList.toggle('sel', +e.dataset.i === sel));
+  const el = document.querySelector(`.card[data-i="${sel}"]`);
+  if (el && scroll) el.scrollIntoView({block: 'nearest'});
+}
+function columns() {
+  const g = document.querySelector('.grid'); if (!g) return 1;
+  return getComputedStyle(g).gridTemplateColumns.split(' ').length;
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tab]'), ch = e.target.closest('[data-el]'), off = e.target.closest('[data-off]'),
+        card = e.target.closest('.card');
+  if (t) { tab = t.dataset.tab; sel = 0; drawTabs(); drawGrid(); }
+  else if (ch) { element = ch.dataset.el; sel = 0; drawTabs(); drawGrid(); }
+  else if (off) { api('/api/remove', {name: off.dataset.off}).then(update); }
+  else if (card) { selectCard(+card.dataset.i, false); toggle(shown[sel]); }
+});
+document.addEventListener('keydown', e => {
+  if (page !== 'portal') return;
+  if (document.activeElement && document.activeElement.tagName === 'SELECT') return;   // let drop-downs use their keys
+  const q = document.getElementById('q'), inSearch = document.activeElement === q;
+  const cycle = (list, cur, d) => list[(list.indexOf(cur) + d + list.length) % list.length];
+  if (e.key === 'Escape') { if (query) { query = ''; q.value = ''; drawGrid(); } q.blur(); return; }
+  if (e.key === 'F5') { e.preventDefault(); const c = shown[sel]; const on = c && onPortal(c);
+    if (on) api('/api/remove', {name: on.name}).then(update); else if (state.on_portal.length) api('/api/remove', {name: state.on_portal.at(-1).name}).then(update); return; }
+  if (e.key === 'Enter') { e.preventDefault(); if (shown[sel]) toggle(shown[sel]); return; }
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) {
+    if (inSearch && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
+    e.preventDefault(); q.blur();
+    const cols = columns();
+    selectCard(sel + ({ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols})[e.key]); return;
+  }
+  if (inSearch || e.ctrlKey || e.altKey || e.metaKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'q' || k === 'e') { tab = cycle(['All', ...GAMES], tab, k === 'q' ? -1 : 1); sel = 0; drawTabs(); drawGrid(); e.preventDefault(); }
+  else if (k === '1' || k === '2') { element = cycle(['All', ...ELEMENTS], element, k === '1' ? -1 : 1); sel = 0; drawTabs(); drawGrid(); e.preventDefault(); }
+  else if (e.key.length === 1 && /\S/.test(e.key)) { q.focus(); }   // typing goes to the search box
+});
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+(async () => {
+  cards = (await api('/api/figures')).cards;
+  drawTabs();
+  await update();
+  drawGrid(); drawPortal();
+  if (['ach', 'cheats'].includes(START.get('page'))) showPage(START.get('page'));
+  setInterval(update, 700);
+})();
+</script>
+</body>
+</html>

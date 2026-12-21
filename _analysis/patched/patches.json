@@ -1,0 +1,926 @@
+[
+ [
+  "lib/x86/libBattleGrounds.so",
+  "af534d",
+  "75b1",
+  "7cb1",
+  "v1: accept GLES context version >= 2"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "710780",
+  "53e87b",
+  "b805000000c3",
+  "v2: BedrockInterface::getUserConnectionStatus -> 5 (BR_LOGGED_IN_ANONYMOUSLY_OFFLINE)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "70e020",
+  "53e8db",
+  "b805000000c3",
+  "v2: BedrockInterface::getUncachedUserConnectionStatus -> 5"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3c35",
+  "61637469766174652e616d702e64656d6f6e776172652e6e6574",
+  "3132372e302e302e313a38303930000000000000000000000000",
+  "v3: Bedrock web host -> 127.0.0.1:8090 (adb reverse to PC)"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3c52",
+  "68747470733a2f2f2573257300",
+  "687474703a2f2f2573257300",
+  "v3: https->http "
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3c60",
+  "68747470733a2f2f257325737068702f7574696c732f616e6f6e796d6f75734c6f67696e2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f616e6f6e796d6f75734c6f67696e2e70687000",
+  "v3: https->http php/utils/anonymousLogin.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3c8c",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64732e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64732e70687000",
+  "v3: https->http php/ui/bedrock/profileFriends.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3cbc",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64735365617263682e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64735365617263682e70687000",
+  "v3: https->http php/ui/bedrock/profileFriendsSearch.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3cf0",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c6547616d65732e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c6547616d65732e70687000",
+  "v3: https->http php/ui/bedrock/profileGames.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3d1c",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e70687000",
+  "v3: https->http php/ui/bedrock/profileSupport.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3d4c",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e7068703f6c6f67696e3d66616c736500",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e7068703f6c6f67696e3d66616c736500",
+  "v3: https->http php/ui/bedrock/profileSupport.php?login=false"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3d88",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f6c6f67696e5465726d732e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f6c6f67696e5465726d732e70687000",
+  "v3: https->http php/ui/bedrock/loginTerms.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3db4",
+  "68747470733a2f2f257325737068702f7574696c732f66616365626f6f6b526567697374657252656469726563742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f66616365626f6f6b526567697374657252656469726563742e70687000",
+  "v3: https->http php/utils/facebookRegisterRedirect.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3de8",
+  "68747470733a2f2f257325737068702f7574696c732f66616365626f6f6b52656175746852656469726563742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f66616365626f6f6b52656175746852656469726563742e70687000",
+  "v3: https->http php/utils/facebookReauthRedirect.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3e1c",
+  "68747470733a2f2f257325737068702f7574696c732f66616365626f6f6b4163636f756e742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f66616365626f6f6b4163636f756e742e70687000",
+  "v3: https->http php/utils/facebookAccount.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3e48",
+  "68747470733a2f2f257325737068702f7574696c732f66616365626f6f6b5573657244657461696c732e70687000",
+  "687474703a2f2f257325737068702f7574696c732f66616365626f6f6b5573657244657461696c732e70687000",
+  "v3: https->http php/utils/facebookUserDetails.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3e78",
+  "68747470733a2f2f257325737068702f7574696c732f6765744c73675469636b65742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f6765744c73675469636b65742e70687000",
+  "v3: https->http php/utils/getLsgTicket.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3ea0",
+  "68747470733a2f2f257325737068702f7574696c732f67657450726f66696c65496e666f2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f67657450726f66696c65496e666f2e70687000",
+  "v3: https->http php/utils/getProfileInfo.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3ecc",
+  "68747470733a2f2f257325737068702f7574696c732f6c6f6f6b75704162546f447749644d61702e70687000",
+  "687474703a2f2f257325737068702f7574696c732f6c6f6f6b75704162546f447749644d61702e70687000",
+  "v3: https->http php/utils/lookupAbToDwIdMap.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3ef8",
+  "68747470733a2f2f257325737068702f7574696c732f676574446973706c61794e616d65732e70687000",
+  "687474703a2f2f257325737068702f7574696c732f676574446973706c61794e616d65732e70687000",
+  "v3: https->http php/utils/getDisplayNames.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3f24",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e496e7465727374697469616c41642e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e496e7465727374697469616c41642e70687000",
+  "v3: https->http php/ui/bedrock/commonInterstitialAd.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3f58",
+  "68747470733a2f2f257325737068702f7574696c732f726567697374657265644c6f67696e2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f726567697374657265644c6f67696e2e70687000",
+  "v3: https->http php/utils/registeredLogin.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3f84",
+  "68747470733a2f2f257325737068702f7574696c732f6765744c696e6b65644163636f756e74732e70687000",
+  "687474703a2f2f257325737068702f7574696c732f6765744c696e6b65644163636f756e74732e70687000",
+  "v3: https->http php/utils/getLinkedAccounts.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3fb0",
+  "68747470733a2f2f257325737068702f7574696c732f73657276657243616368652e70687000",
+  "687474703a2f2f257325737068702f7574696c732f73657276657243616368652e70687000",
+  "v3: https->http php/utils/serverCache.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e3fd8",
+  "68747470733a2f2f257325737068702f7574696c732f67657455524c57686974656c6973742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f67657455524c57686974656c6973742e70687000",
+  "v3: https->http php/utils/getURLWhitelist.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e4004",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e5465726d735374616e64616c6f6e652e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e5465726d735374616e64616c6f6e652e70687000",
+  "v3: https->http php/ui/bedrock/commonTermsStandalone.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e403c",
+  "68747470733a2f2f257325737068702f7574696c732f656c6974654175746852656469726563742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f656c6974654175746852656469726563742e70687000",
+  "v3: https->http php/utils/eliteAuthRedirect.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e4068",
+  "68747470733a2f2f746573742d626564726f636b2d7365637572652e61637469766973696f6e2e636f6d2f656d657267656e63794d6573736167652e6a7300",
+  "687474703a2f2f3132372e302e302e313a383039302f656d657267656e63794d6573736167652e6a7300000000000000000000000000000000000000000000",
+  "v3/v4: emergency message -> http://127.0.0.1:8090"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e40a8",
+  "68747470733a2f2f257325737068702f7574696c732f676574436f6e74656e74556e6c6f636b49647346726f6d506c6179657249642e70687000",
+  "687474703a2f2f257325737068702f7574696c732f676574436f6e74656e74556e6c6f636b49647346726f6d506c6179657249642e70687000",
+  "v3: https->http php/utils/getContentUnlockIdsFromPlayerId.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e40e4",
+  "68747470733a2f2f257325737068702f7574696c732f73796e63436f6e736f6c65556e6c6f636b6564436f6e74656e742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f73796e63436f6e736f6c65556e6c6f636b6564436f6e74656e742e70687000",
+  "v3: https->http php/utils/syncConsoleUnlockedContent.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e411c",
+  "68747470733a2f2f257325737068702f7574696c732f7765616b4c696e6b2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f7765616b4c696e6b2e70687000",
+  "v3: https->http php/utils/weakLink.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e4140",
+  "68747470733a2f2f257325737068702f7574696c732f7765616b556e6c696e6b2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f7765616b556e6c696e6b2e70687000",
+  "v3: https->http php/utils/weakUnlink.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e4168",
+  "68747470733a2f2f257325737068702f7574696c732f6765745765616b467269656e64732e70687000",
+  "687474703a2f2f257325737068702f7574696c732f6765745765616b467269656e64732e70687000",
+  "v3: https->http php/utils/getWeakFriends.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e4194",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e7068703f726566657265723d70726f6d6f00",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e7068703f726566657265723d70726f6d6f00",
+  "v3: https->http php/ui/bedrock/toylinkIndex.php?referer=promo"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e41d0",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e70687000",
+  "v3: https->http php/ui/bedrock/toylinkIndex.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e41fc",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f65787465726e616c4f70656e55524c48616e646c65722e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f65787465726e616c4f70656e55524c48616e646c65722e70687000",
+  "v3: https->http php/ui/bedrock/externalOpenURLHandler.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5e4234",
+  "68747470733a2f2f257325737068702f7574696c732f676574537570706f7274436f64652e70687000",
+  "687474703a2f2f257325737068702f7574696c732f676574537570706f7274436f64652e70687000",
+  "v3: https->http php/utils/getSupportCode.php"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5fb7c0",
+  "736b797368642d636f6e736f6c652d617574682e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e310000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware auth (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5fb838",
+  "736b797368642d636f6e736f6c652d6c6f6262792e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware lobby (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5fb7e8",
+  "736b797368642d636f6e736f6c652d617574682e636572742e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware auth (cert) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5fb860",
+  "736b797368642d636f6e736f6c652d6c6f6262792e636572742e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware lobby (cert) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5fb810",
+  "736b797368642d636f6e736f6c652d617574682e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware auth (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5fb888",
+  "736b797368642d636f6e736f6c652d6c6f6262792e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware lobby (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5db6d4",
+  "62726b2d70632d617574682e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware auth (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5db714",
+  "62726b2d70632d6c6f6262792e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware lobby (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5db6f4",
+  "62726b2d70632d617574682e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware auth (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "5db734",
+  "62726b2d70632d6c6f6262792e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e310000000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware lobby (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "663834",
+  "7374756e2e75732e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "66384a",
+  "7374756e2e65752e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "663860",
+  "7374756e2e6a702e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "663876",
+  "7374756e2e61752e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "652ff4",
+  "68747470733a2f2f61637469766973696f6e2e6170692e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a38303930000000000000000000000000",
+  "v4: Swrve api -> local server"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "653018",
+  "68747470733a2f2f61637469766973696f6e2e6162746573742e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a38303930000000000000000000000000000000",
+  "v4: Swrve abtest -> local server"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "65303c",
+  "68747470733a2f2f61637469766973696f6e2e636f6e74656e742e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a3830393000000000000000000000000000000000",
+  "v4: Swrve content -> local server"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "653064",
+  "68747470733a2f2f61637469766973696f6e2e6c696e6b2e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a3830393000000000000000000000000000",
+  "v4: Swrve link -> local server"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "710230",
+  "53e8cbf5f9ff",
+  "31c0c3909090",
+  "v6: BedrockInterface::getContentDeploymentEnabled -> false"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7eb14f",
+  "31d285c0740a890424e82356f2ff89c2",
+  "ba050000009090909090909090909090",
+  "v7: getUserConnectionStatus_Internal always returns 5 to scripts"
+ ],
+ [
+  "classes.dex",
+  "1f9850",
+  "2e61637469766174652e616d702e64656d6f6e776172652e6e6574",
+  "2e61637469766174652e616d702e64656d6f6e776172652e6e6561",
+  "v8: .activate.amp.demonware.net -> .activate.amp.demonware.nea"
+ ],
+ [
+  "classes.dex",
+  "1f986d",
+  "2e6170692e73777276652e636f6d",
+  "2e6170692e73777276652e636f61",
+  "v8: .api.swrve.com -> .api.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "1f988b",
+  "2e636f6e74656e742e73777276652e636f6d",
+  "2e636f6e74656e742e73777276652e636f61",
+  "v8: .content.swrve.com -> .content.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "1f98a4",
+  "2e66616365626f6f6b2e636f6d",
+  "2e66616365626f6f6b2e636f61",
+  "v8: .facebook.com -> .facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "1f9913",
+  "2e6c696e6b2e73777276652e636f6d",
+  "2e6c696e6b2e73777276652e636f61",
+  "v8: .link.swrve.com -> .link.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "1fdee9",
+  "646576656c6f706572732e66616365626f6f6b2e636f6d",
+  "646576656c6f706572732e66616365626f6f6b2e636f61",
+  "v8: developers.facebook.com -> developers.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "266380",
+  "66616365626f6f6b2e636f6d",
+  "66616365626f6f6b2e636f61",
+  "v8: facebook.com -> facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270b0d",
+  "61646c6f672e666c757272792e636f6d",
+  "61646c6f672e666c757272792e636f61",
+  "v8: adlog.flurry.com -> adlog.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270b26",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270b3d",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270b61",
+  "6269646465722e6b6f63686176612e636f6d",
+  "6269646465722e6b6f63686176612e636f61",
+  "v8: bidder.kochava.com -> bidder.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270b7c",
+  "6269646465722e6b6f63686176612e636f6d",
+  "6269646465722e6b6f63686176612e636f61",
+  "v8: bidder.kochava.com -> bidder.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270ba9",
+  "6269646465722e6b6f63686176612e636f6d",
+  "6269646465722e6b6f63686176612e636f61",
+  "v8: bidder.kochava.com -> bidder.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270bd9",
+  "636f6e74656e742d63646e2e73777276652e636f6d",
+  "636f6e74656e742d63646e2e73777276652e636f61",
+  "v8: content-cdn.swrve.com -> content-cdn.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "270c10",
+  "646174612e666c757272792e636f6d",
+  "646174612e666c757272792e636f61",
+  "v8: data.flurry.com -> data.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d09",
+  "2e66616365626f6f6b2e636f6d",
+  "2e66616365626f6f6b2e636f61",
+  "v8: .facebook.com -> .facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270d20",
+  "61646c6f672e666c757272792e636f6d",
+  "61646c6f672e666c757272792e636f61",
+  "v8: adlog.flurry.com -> adlog.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d3a",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d52",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d77",
+  "6170692e66616365626f6f6b2e636f6d",
+  "6170692e66616365626f6f6b2e636f61",
+  "v8: api.facebook.com -> api.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270d99",
+  "6170692e66616365626f6f6b2e636f6d",
+  "6170692e66616365626f6f6b2e636f61",
+  "v8: api.facebook.com -> api.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270dc2",
+  "636f6e74726f6c2e6b6f63686176612e636f6d",
+  "636f6e74726f6c2e6b6f63686176612e636f61",
+  "v8: control.kochava.com -> control.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270ddf",
+  "636f6e74726f6c2e6b6f63686176612e636f6d",
+  "636f6e74726f6c2e6b6f63686176612e636f61",
+  "v8: control.kochava.com -> control.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270e10",
+  "636f6e74726f6c2e6b6f63686176612e636f6d",
+  "636f6e74726f6c2e6b6f63686176612e636f61",
+  "v8: control.kochava.com -> control.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270e3a",
+  "646174612e666c757272792e636f6d",
+  "646174612e666c757272792e636f61",
+  "v8: data.flurry.com -> data.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270e5a",
+  "66616365626f6f6b2e636f6d",
+  "66616365626f6f6b2e636f61",
+  "v8: facebook.com -> facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270e70",
+  "67726170682e66616365626f6f6b2e636f6d",
+  "67726170682e66616365626f6f6b2e636f61",
+  "v8: graph.facebook.com -> graph.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270e8c",
+  "67726170682e66616365626f6f6b2e636f6d",
+  "67726170682e66616365626f6f6b2e636f61",
+  "v8: graph.facebook.com -> graph.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270ea9",
+  "67726170682e66616365626f6f6b2e636f6d",
+  "67726170682e66616365626f6f6b2e636f61",
+  "v8: graph.facebook.com -> graph.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270ed0",
+  "6d2e66616365626f6f6b2e636f6d",
+  "6d2e66616365626f6f6b2e636f61",
+  "v8: m.facebook.com -> m.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "2786f7",
+  "6d2e66616365626f6f6b2e636f6d",
+  "6d2e66616365626f6f6b2e636f61",
+  "v8: m.facebook.com -> m.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "290236",
+  "666c757272792e6361636865666c792e6e6574",
+  "666c757272792e6361636865666c792e6e6561",
+  "v8: flurry.cachefly.net -> flurry.cachefly.nea"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "fee6f0",
+  "69676e6974696f6e2e76766973696f6e732e636f6d",
+  "787878787878787878787878782e696e76616c6964",
+  "v8: ignition.vvisions.com -> xxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "10013f9",
+  "76766973696f6e732e636f6d",
+  "787878782e696e76616c6964",
+  "v8: vvisions.com -> xxxx.invalid"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "1001411",
+  "76766973696f6e732e636f6d",
+  "787878782e696e76616c6964",
+  "v8: vvisions.com -> xxxx.invalid"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "1001429",
+  "6e65776d616e2e76766973696f6e732e636f6d",
+  "78787878787878787878782e696e76616c6964",
+  "v8: newman.vvisions.com -> xxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "1004fac",
+  "61637469766973696f6e2e6170692e73777276652e636f6d",
+  "787878787878787878787878787878782e696e76616c6964",
+  "v8: activision.api.swrve.com -> xxxxxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "1004fd0",
+  "61637469766973696f6e2e6162746573742e73777276652e636f6d",
+  "787878787878787878787878787878787878782e696e76616c6964",
+  "v8: activision.abtest.swrve.com -> xxxxxxxxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "1004ffc",
+  "61637469766973696f6e2d64656275672e6170692e73777276652e636f6d",
+  "787878787878787878787878787878787878787878782e696e76616c6964",
+  "v8: activision-debug.api.swrve.com -> xxxxxxxxxxxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "60d1cb",
+  "67726170682e66616365626f6f6b2e636f6d",
+  "787878787878787878782e696e76616c6964",
+  "v8: graph.facebook.com -> xxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7eade3",
+  "742e",
+  "9090",
+  "v9: getRemoteVariableAsInt_Internal: call even with null this (returns default, not 0)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7ead2f",
+  "7436",
+  "9090",
+  "v9: getRemoteVariableAsFloat_Internal: same"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7eb0e3",
+  "740a",
+  "9090",
+  "v12: getCloudStorageConnectionStatus_Internal asks Bedrock even with a null this (it does not use this), so the load waits for cloud storage"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "2fd87e",
+  "740c",
+  "9090",
+  "v13: Bedrock cloud storage always reports offline (status 1), so it uses the local save copy"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "309e94",
+  "5589e5",
+  "31c0c3",
+  "v15: checkCloudStorageRequirements passes (cloud-storage feature flag comes from the dead server, so it read as off: load error 4)"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "2fe0d6",
+  "5589e55383ec14e85fffe7ff81c386d543008b45088b400885c0750b8b4508890424e82ff4e5ff8b45088b400883",
+  "53e865ffe7ff81c38cd543008b44240880bb9838040000740ec7400801000000b8010000005bc3b8020000005bc3",
+  "v16: getCloudStorageConnectionStatus returns 2 (connecting) until setCloudStorageCurrentUser has loaded the local save metadata, then 1 (offline)"
+ ],
+ [
+  "lib/x86/libbedrock.so",
+  "2fe32d",
+  "8985e0feffff8b85c4feffff",
+  "c68398380400018b45089090",
+  "v16: setCloudStorageCurrentUser sets a ready flag (spare zeroed byte after .bss) once the local save metadata is loaded"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "1298070",
+  "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "5589e5535689c6e8000000005b81eb7c8029018b83504b3c0185c0753783ec086a008d83fa80290150ff933c74350183c41085c0743183ec088d8b0d8129015150ff939473350183c41085c074198983504b3c018d4d0851ffb3947335015356ffd083c410eb0231c05e5b5dc3ff742404b809000000e885ffffff83c40483ec1c89742414e9cd9c46ff6c6962706f7274616c6272696467652e736f0070625f646973706174636800",
+  "v17: portal loader in code padding (dlopen libportalbridge.so)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "64",
+  "6480290164802901",
+  "1981290119812901",
+  "v17: extend code segment over the portal loader"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c4870",
+  "f3c38db426000000008d",
+  "b800000000e9f637bd00",
+  "v17: portalInitialize -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c4880",
+  "f3c38db426000000008d",
+  "b801000000e9e637bd00",
+  "v17: portalUpdate -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c4890",
+  "f3c38db426000000008d",
+  "b802000000e9d637bd00",
+  "v17: portalShutdown -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c48a0",
+  "31c0c38db6000000008d",
+  "b803000000e9c637bd00",
+  "v17: portalGetDriver -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c48b0",
+  "31c0c38db6000000008d",
+  "b804000000e9b637bd00",
+  "v17: portalGetTagUpdater -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c48c0",
+  "f3c38db426000000008d",
+  "b805000000e9a637bd00",
+  "v17: portalConnect -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c48d0",
+  "31c0c38db6000000008d",
+  "b806000000e99637bd00",
+  "v17: portalIsConnected -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c48e0",
+  "f3c38db426000000008d",
+  "b807000000e98637bd00",
+  "v17: portalDisconnect -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6c48f0",
+  "f3c38db426000000008d",
+  "b808000000e97637bd00",
+  "v17: portalSetVerbose -> portal bridge"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "6fe080",
+  "83ec0c895c2404e87517",
+  "b80a000000e9e69fb900",
+  "v18: BedrockManager::listContentUnlocks -> local figure unlocks"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "70e270",
+  "5589e583ec0883e4f083",
+  "b80b000000e9f69db800",
+  "v18: BedrockInterface::getRemoteVariableAsInt -> \"<Skylander>-Available\" = 1"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7eb14f",
+  "ba050000009090909090909090909090",
+  "b80c000000e817cfaa0089c290909090",
+  "v18: getUserConnectionStatus_Internal asks the bridge (5; 4 during the unlock sync)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7ec1b1",
+  "7475",
+  "9090",
+  "v18: listContentUnlocks_Internal: call even with null this"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "860170",
+  "5557565383ec2c8b6c24",
+  "b80e000000e9f67ea300",
+  "v19: GameCenter::findAchievementInternal -> bridge achievement objects"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "8605c0",
+  "83ec4c895c2440e835f2",
+  "b80f000000e9a67aa300",
+  "v19: GameCenter::submitAchievement -> bridge (saved, sent to the PC app)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7e667a",
+  "e821a10700",
+  "b801000000",
+  "v19: GameCenter.get_Available (scripts) -> true"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "7e661a",
+  "e851a10700",
+  "b801000000",
+  "v19: GameCenter.get_Authenticated (scripts) -> true"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "860560",
+  "53",
+  "c3",
+  "v19: GameCenter::showAchievements -> nothing (no Google Play)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "860590",
+  "53",
+  "c3",
+  "v19: GameCenter::loadAchievements -> nothing (the bridge loads them)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "86052a",
+  "e8e10300008b5424248934248954240889442404e85d520800",
+  "c706000000008b54242489342489542404e82060130083c404",
+  "v19: achievement ids are their names (igStringRef = name)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "df6e39",
+  "83e103f30f104d18890c240f84ac00000089",
+  "f30f104d1885c90f84b0000000e97d000000",
+  "v21: FMOD stereo->stereo mix: mix every frame (the NEON part is missing on x86)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "df6cf9",
+  "83e107f30f105518894c24040f84fa000000c1e9",
+  "f30f10551889cf85ff0f84fd000000e9cb000000",
+  "v21: FMOD mono->stereo mix: mix every frame (the NEON part is missing on x86)"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "e130ea",
+  "83e107",
+  "85c990",
+  "v22: FMOD linear resampler (mono, 16-bit): resample every frame"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "e13198",
+  "83e107",
+  "85c990",
+  "v22: FMOD linear resampler (mono, 8-bit): resample every frame"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "e13248",
+  "83e603",
+  "85f690",
+  "v22: FMOD linear resampler (stereo, 8-bit): resample every frame"
+ ],
+ [
+  "lib/x86/libBattleGrounds.so",
+  "e13327",
+  "83e603",
+  "85f690",
+  "v22: FMOD linear resampler (stereo, 16-bit): resample every frame"
+ ]
+]

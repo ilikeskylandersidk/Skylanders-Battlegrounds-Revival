@@ -1,0 +1,253 @@
+{
+ "note": "The 31 achievements the game tracks (Scripts.AchievementManagerComponent). Titles come from the ids; descriptions are what the scripts check.",
+ "achievements": [
+  {
+   "id": "the_first_of_many",
+   "android_id": "firstOfMany",
+   "title": "The First of Many",
+   "total": 1,
+   "description": "Own a second Skylander.",
+   "group": "Skylanders"
+  },
+  {
+   "id": "living_large",
+   "android_id": "livingLarge",
+   "title": "Living Large",
+   "total": 1,
+   "description": "Own a Giant.",
+   "group": "Skylanders"
+  },
+  {
+   "id": "enormous_excellence",
+   "android_id": "enormousExcellence",
+   "title": "Enormous Excellence",
+   "total": 9,
+   "description": "Own 9 Giants.",
+   "group": "Skylanders"
+  },
+  {
+   "id": "the_collector",
+   "android_id": "theCollector",
+   "title": "The Collector",
+   "total": 8,
+   "description": "Own a Skylander of every element.",
+   "group": "Skylanders"
+  },
+  {
+   "id": "max_upgrade",
+   "android_id": "maxUpgrade",
+   "title": "Max Upgrade",
+   "total": 1,
+   "description": "Fully upgrade all of a Skylander's abilities.",
+   "group": "Skylanders"
+  },
+  {
+   "id": "battle_master",
+   "android_id": "battleMaster",
+   "title": "Battle Master",
+   "total": 1,
+   "description": "Reach Portal Master level 40.",
+   "group": "Skylanders"
+  },
+  {
+   "id": "combatant",
+   "android_id": "combatant",
+   "title": "Combatant",
+   "total": 1,
+   "description": "Win a battle.",
+   "group": "Battles"
+  },
+  {
+   "id": "bruiser",
+   "android_id": "bruiser",
+   "title": "Bruiser",
+   "total": 20,
+   "description": "Win 20 battles.",
+   "group": "Battles"
+  },
+  {
+   "id": "gladiator",
+   "android_id": "gladiator",
+   "title": "Gladiator",
+   "total": 200,
+   "description": "Win 200 battles.",
+   "group": "Battles"
+  },
+  {
+   "id": "toppling_treevil",
+   "android_id": "topplingTreevil",
+   "title": "Toppling Treevil",
+   "total": 1,
+   "description": "Defeat a Treevil.",
+   "group": "Battles"
+  },
+  {
+   "id": "chomping_chompy",
+   "android_id": "chompingChompy",
+   "title": "Chomping Chompy",
+   "total": 1,
+   "description": "Defeat the giant Chompy.",
+   "group": "Battles"
+  },
+  {
+   "id": "mage_masher",
+   "android_id": "chompyMage",
+   "title": "Mage Masher",
+   "total": 1,
+   "description": "Defeat the Chompy Mage.",
+   "group": "Battles"
+  },
+  {
+   "id": "troll_slayer",
+   "android_id": "trollSlayer",
+   "title": "Troll Slayer",
+   "total": 100,
+   "description": "Defeat 100 trolls.",
+   "group": "Battles"
+  },
+  {
+   "id": "arachnophobic",
+   "android_id": "arachnophobic",
+   "title": "Arachnophobic",
+   "total": 50,
+   "description": "Defeat 50 spiders.",
+   "group": "Battles"
+  },
+  {
+   "id": "night_knight",
+   "android_id": "nightKnight",
+   "title": "Night Knight",
+   "total": 50,
+   "description": "Defeat 50 knights.",
+   "group": "Battles"
+  },
+  {
+   "id": "ready_to_rock",
+   "android_id": "readyToRock",
+   "title": "Ready to Rock",
+   "total": 1,
+   "description": "Unlock a magic item.",
+   "group": "Magic items"
+  },
+  {
+   "id": "socket_to_me",
+   "android_id": "socketToMe",
+   "title": "Socket to Me",
+   "total": 1,
+   "description": "Unlock a second magic item slot.",
+   "group": "Magic items"
+  },
+  {
+   "id": "lock_stock_and_anvil",
+   "android_id": "lockStockAndAnvil",
+   "title": "Lock, Stock and Anvil",
+   "total": 1,
+   "description": "Buy or upgrade a magic item.",
+   "group": "Magic items"
+  },
+  {
+   "id": "big_spender",
+   "android_id": "bigSpender",
+   "title": "Big Spender",
+   "total": 100000,
+   "description": "Spend 100,000 coins.",
+   "group": "Magic items"
+  },
+  {
+   "id": "treasure_hunter",
+   "android_id": "treasureHunter",
+   "title": "Treasure Hunter",
+   "total": 50,
+   "description": "Open 50 treasure chests.",
+   "group": "Exploring"
+  },
+  {
+   "id": "gatekeeper",
+   "android_id": "gatekeeper",
+   "title": "Gatekeeper",
+   "total": 1,
+   "description": "Open an elemental gate on the map.",
+   "group": "Exploring"
+  },
+  {
+   "id": "an_element_a_day",
+   "android_id": "anElementADay",
+   "title": "An Element a Day",
+   "total": 1,
+   "description": "Collect an Element of the Day present.",
+   "group": "Exploring"
+  },
+  {
+   "id": "air_present",
+   "android_id": "airPresent",
+   "title": "Air Present",
+   "total": 1,
+   "description": "Open the Air present.",
+   "group": "Presents"
+  },
+  {
+   "id": "earth_present",
+   "android_id": "earthPresent",
+   "title": "Earth Present",
+   "total": 1,
+   "description": "Open the Earth present.",
+   "group": "Presents"
+  },
+  {
+   "id": "fire_present",
+   "android_id": "firePresent",
+   "title": "Fire Present",
+   "total": 1,
+   "description": "Open the Fire present.",
+   "group": "Presents"
+  },
+  {
+   "id": "water_present",
+   "android_id": "waterPresent",
+   "title": "Water Present",
+   "total": 1,
+   "description": "Open the Water present.",
+   "group": "Presents"
+  },
+  {
+   "id": "life_present",
+   "android_id": "lifePresent",
+   "title": "Life Present",
+   "total": 1,
+   "description": "Open the Life present.",
+   "group": "Presents"
+  },
+  {
+   "id": "undead_present",
+   "android_id": "undeadPresent",
+   "title": "Undead Present",
+   "total": 1,
+   "description": "Open the Undead present.",
+   "group": "Presents"
+  },
+  {
+   "id": "magic_present",
+   "android_id": "magicPresent",
+   "title": "Magic Present",
+   "total": 1,
+   "description": "Open the Magic present.",
+   "group": "Presents"
+  },
+  {
+   "id": "tech_present",
+   "android_id": "techPresent",
+   "title": "Tech Present",
+   "total": 1,
+   "description": "Open the Tech present.",
+   "group": "Presents"
+  },
+  {
+   "id": "the_creators",
+   "android_id": "theCreators",
+   "title": "The Creators",
+   "total": 1,
+   "description": "Watch the credits (Options, Credits).",
+   "group": "Exploring"
+  }
+ ]
+}

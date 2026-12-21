@@ -1,0 +1,555 @@
+{
+ "note": "Battlegrounds figure IDs (from loosedata/SkylanderData.igz and ShapeShifterData.igz). Keys are the game ID after GlobalHelper.getSkylanderId.",
+ "figures": {
+  "0": {
+   "name": "Whirlwind",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "1": {
+   "name": "Sonic Boom",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "2": {
+   "name": "Warnado",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "3": {
+   "name": "Lightning Rod",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "4": {
+   "name": "Bash",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "5": {
+   "name": "Terrafin",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "6": {
+   "name": "Dino-Rang",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "7": {
+   "name": "Prism Break",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "8": {
+   "name": "Sunburn",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "9": {
+   "name": "Eruptor",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "10": {
+   "name": "Ignitor",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "11": {
+   "name": "Flameslinger",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "12": {
+   "name": "Zap",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "13": {
+   "name": "Wham-Shell",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "14": {
+   "name": "Gill Grunt",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "15": {
+   "name": "Slam Bam",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "16": {
+   "name": "Spyro",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "17": {
+   "name": "Voodood",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "18": {
+   "name": "Double Trouble",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "19": {
+   "name": "Trigger Happy",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "20": {
+   "name": "Drobot",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "21": {
+   "name": "Drill Sergeant",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "22": {
+   "name": "Boomer",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "23": {
+   "name": "Wrecking Ball",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "24": {
+   "name": "Camo",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "25": {
+   "name": "Zook",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "26": {
+   "name": "Stealth Elf",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "27": {
+   "name": "Stump Smash",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "28": {
+   "name": "Dark Spyro",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "29": {
+   "name": "Hex",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "30": {
+   "name": "Chop Chop",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "31": {
+   "name": "Ghost Roaster",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "32": {
+   "name": "Cynder",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "100": {
+   "name": "Jet-Vac",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "101": {
+   "name": "Swarm",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "102": {
+   "name": "Crusher",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "103": {
+   "name": "Flashwing",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "104": {
+   "name": "Hot Head",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "105": {
+   "name": "Hot Dog",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "106": {
+   "name": "Chill",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "107": {
+   "name": "Thumpback",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "108": {
+   "name": "Pop Fizz",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "109": {
+   "name": "Ninjini",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "110": {
+   "name": "Bouncer",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "111": {
+   "name": "Sprocket",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "112": {
+   "name": "Tree Rex",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "113": {
+   "name": "Shroomboom",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "114": {
+   "name": "Eye-Brawl",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "115": {
+   "name": "Fright Rider",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "404": {
+   "name": "Legendary Bash",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "416": {
+   "name": "Legendary Spyro",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "419": {
+   "name": "Legendary Trigger Happy",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "430": {
+   "name": "Legendary Chop Chop",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "1000": {
+   "name": "Jet",
+   "kind": "swap bottom",
+   "element": "Air"
+  },
+  "1001": {
+   "name": "Ranger",
+   "kind": "swap bottom",
+   "element": "Air"
+  },
+  "1002": {
+   "name": "Rouser",
+   "kind": "swap bottom",
+   "element": "Earth"
+  },
+  "1003": {
+   "name": "Stone",
+   "kind": "swap bottom",
+   "element": "Earth"
+  },
+  "1004": {
+   "name": "Zone",
+   "kind": "swap bottom",
+   "element": "Fire"
+  },
+  "1005": {
+   "name": "Kraken",
+   "kind": "swap bottom",
+   "element": "Fire"
+  },
+  "1006": {
+   "name": "Bomb",
+   "kind": "swap bottom",
+   "element": "Life"
+  },
+  "1007": {
+   "name": "Drilla",
+   "kind": "swap bottom",
+   "element": "Life"
+  },
+  "1008": {
+   "name": "Loop",
+   "kind": "swap bottom",
+   "element": "Magic"
+  },
+  "1009": {
+   "name": "Shadow",
+   "kind": "swap bottom",
+   "element": "Magic"
+  },
+  "1010": {
+   "name": "Charge",
+   "kind": "swap bottom",
+   "element": "Tech"
+  },
+  "1011": {
+   "name": "Rise",
+   "kind": "swap bottom",
+   "element": "Tech"
+  },
+  "1012": {
+   "name": "Shift",
+   "kind": "swap bottom",
+   "element": "Undead"
+  },
+  "1013": {
+   "name": "Shake",
+   "kind": "swap bottom",
+   "element": "Undead"
+  },
+  "1014": {
+   "name": "Blade",
+   "kind": "swap bottom",
+   "element": "Water"
+  },
+  "1015": {
+   "name": "Buckler",
+   "kind": "swap bottom",
+   "element": "Water"
+  },
+  "2000": {
+   "name": "Boom",
+   "kind": "swap top",
+   "element": "Air"
+  },
+  "2001": {
+   "name": "Free",
+   "kind": "swap top",
+   "element": "Air"
+  },
+  "2002": {
+   "name": "Rubble",
+   "kind": "swap top",
+   "element": "Earth"
+  },
+  "2003": {
+   "name": "Doom",
+   "kind": "swap top",
+   "element": "Earth"
+  },
+  "2004": {
+   "name": "Blast",
+   "kind": "swap top",
+   "element": "Fire"
+  },
+  "2005": {
+   "name": "Fire",
+   "kind": "swap top",
+   "element": "Fire"
+  },
+  "2006": {
+   "name": "Stink",
+   "kind": "swap top",
+   "element": "Life"
+  },
+  "2007": {
+   "name": "Grilla",
+   "kind": "swap top",
+   "element": "Life"
+  },
+  "2008": {
+   "name": "Hoot",
+   "kind": "swap top",
+   "element": "Magic"
+  },
+  "2009": {
+   "name": "Trap",
+   "kind": "swap top",
+   "element": "Magic"
+  },
+  "2010": {
+   "name": "Magna",
+   "kind": "swap top",
+   "element": "Tech"
+  },
+  "2011": {
+   "name": "Spy",
+   "kind": "swap top",
+   "element": "Tech"
+  },
+  "2012": {
+   "name": "Night",
+   "kind": "swap top",
+   "element": "Undead"
+  },
+  "2013": {
+   "name": "Rattle",
+   "kind": "swap top",
+   "element": "Undead"
+  },
+  "2014": {
+   "name": "Freeze",
+   "kind": "swap top",
+   "element": "Water"
+  },
+  "2015": {
+   "name": "Wash",
+   "kind": "swap top",
+   "element": "Water"
+  },
+  "3000": {
+   "name": "Scratch",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "3001": {
+   "name": "Pop Thorn",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "3002": {
+   "name": "Slobber Tooth",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "3003": {
+   "name": "Scorp",
+   "kind": "skylander",
+   "element": "Earth"
+  },
+  "3004": {
+   "name": "Fryno",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "3005": {
+   "name": "Smolderdash",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "3006": {
+   "name": "Bumble Blast",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "3007": {
+   "name": "Zoo Lou",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "3008": {
+   "name": "Dune Bug",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "3009": {
+   "name": "Star Strike",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "3010": {
+   "name": "Countdown",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "3011": {
+   "name": "Wind-Up",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "3012": {
+   "name": "Roller Brawl",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "3013": {
+   "name": "Grim Creeper",
+   "kind": "skylander",
+   "element": "Undead"
+  },
+  "3014": {
+   "name": "Rip Tide",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "3015": {
+   "name": "Punk Shock",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "3018": {
+   "name": "Royal Double Trouble",
+   "kind": "skylander",
+   "element": "Magic"
+  },
+  "3019": {
+   "name": "Ninja Stealth Elf",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "4010": {
+   "name": "Legendary Ignitor",
+   "kind": "skylander",
+   "element": "Fire"
+  },
+  "4015": {
+   "name": "Legendary Slam Bam",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "4026": {
+   "name": "Legendary Stealth Elf",
+   "kind": "skylander",
+   "element": "Life"
+  },
+  "4100": {
+   "name": "Legendary Jet-Vac",
+   "kind": "skylander",
+   "element": "Air"
+  },
+  "4106": {
+   "name": "Legendary Chill",
+   "kind": "skylander",
+   "element": "Water"
+  },
+  "4110": {
+   "name": "Legendary Bouncer",
+   "kind": "skylander",
+   "element": "Tech"
+  },
+  "201": {
+   "name": "Treasure Chest",
+   "kind": "magic item",
+   "element": ""
+  }
+ }
+}

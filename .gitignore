@@ -1,0 +1,31 @@
+# Track only our own sources and notes. Game files, builds, dumps, keys, logs, figure pictures
+# (made from the game) and tools stay out.
+/*
+!/.gitignore
+!/README_Battlegrounds_Revival.md
+!/build.py
+!/Battlegrounds Manager.bat
+!/docs/
+!/_analysis/
+/_analysis/*
+!/_analysis/REPORT.md
+!/_analysis/STATUS_NEXT.md
+!/_analysis/figures_vs_game.md
+!/_analysis/missing_content.md
+!/_analysis/tools/
+/_analysis/tools/*
+!/_analysis/tools/*.py
+!/_analysis/patched/
+/_analysis/patched/*
+!/_analysis/patched/patches.json
+!/_analysis/patched/patches_forceon.json
+!/_analysis/portal/
+/_analysis/portal/__pycache__/
+/_analysis/portal/*.log
+/_analysis/portal/*.png
+/_analysis/portal/*.ico
+/_analysis/portal/icons/
+/_analysis/portal/test_*/
+/_analysis/portal/web/portal_icon.png
+/_analysis/portal/bridge/*.o
+/_analysis/portal/bridge/libportalbridge_forceon.so
