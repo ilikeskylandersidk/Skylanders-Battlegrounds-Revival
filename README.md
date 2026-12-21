@@ -78,30 +78,7 @@ The Manager window has three tabs:
 - Figures in `figures\` itself are updated in place; the first time, a backup `NAME.bin.orig` is made.
 - No figure files are included in this project.
 
-## What the revival fixes
-
-**Getting it to run**
-- Start-up crash fixed: the game quit after the logo because it only accepted an OpenGL ES 2
-  context, and BlueStacks gives ES 3. One byte in the game's library now accepts 2 or newer.
-- Offline login: the game no longer waits on "Connecting..." for Activision's servers (shut down).
-  It logs in as an offline player, and every Activision, analytics and ad address is disabled.
-- Saving: progress is saved in BlueStacks, on the device (no cloud).
-- Sound fixed: the game played in silence, then (after a first fix) as a buzz. Its sound engine
-  has fast paths written for ARM phones, in the mixer and in the resampler that converts each
-  sound to the output rate. In the Android x86 build those paths handle only the last few samples
-  of each block, so sounds came out as zero or as scattered clicks. The game now uses its plain
-  loops for both.
-- No "built for an older version of Android" warning: the game now declares Android 4.2 (API 17)
-  as its target instead of 4.0. That is the lowest level that stops the warning, and it changes
-  nothing else for the game.
-- No intro video: the Android build has no video player, so the intro movie isn't shown and the
-  game goes straight to the tutorial.
-
-**Content**
-- "Coming Soon!" fixed: Skylanders that were switched on from Activision's server are switched on
-  locally.
-- The 5 Swap Force Skylanders that never left "Coming Soon" are playable: Scratch, Fryno, Dune Bug,
-  Wind-Up and Punk Shock.
+## What the revival changes
 
 **Portal**
 - The Android game had its portal code but no way to reach a portal. A small bridge in the game now
@@ -140,6 +117,31 @@ The Manager window has three tabs:
   off, the game checks its achievements once more and anything above your saved progress is set
   aside for good. So after "unlock every Skylander", achievements about owning Skylanders only count
   what you get beyond that. Achievements you already earned stay earned.
+
+## What the revival fixes
+
+**Getting it to run**
+- Start-up crash fixed: the game quit after the logo because it only accepted an OpenGL ES 2
+  context, and BlueStacks gives ES 3. One byte in the game's library now accepts 2 or newer.
+- Offline login: the game no longer waits on "Connecting..." for Activision's servers (shut down).
+  It logs in as an offline player, and every Activision, analytics and ad address is disabled.
+- Saving: progress is saved in BlueStacks, on the device (no cloud).
+- Sound fixed: the game played in silence, then (after a first fix) as a buzz. Its sound engine
+  has fast paths written for ARM phones, in the mixer and in the resampler that converts each
+  sound to the output rate. In the Android x86 build those paths handle only the last few samples
+  of each block, so sounds came out as zero or as scattered clicks. The game now uses its plain
+  loops for both.
+- No "built for an older version of Android" warning: the game now declares Android 4.2 (API 17)
+  as its target instead of 4.0. That is the lowest level that stops the warning, and it changes
+  nothing else for the game.
+- No intro video: the Android build has no video player, so the intro movie isn't shown and the
+  game goes straight to the tutorial.
+
+**Content**
+- "Coming Soon!" fixed: Skylanders that were switched on from Activision's server are switched on
+  locally.
+- The 5 Swap Force Skylanders that never left "Coming Soon" are playable: Scratch, Fryno, Dune Bug,
+  Wind-Up and Punk Shock.
 
 **Figures and variants**
 
