@@ -1,5 +1,8 @@
 # Skylanders Battlegrounds: first analysis (2026-12-20)
 
+> Development log, kept as it was written. Paths like `_analysis\...` and `portal\...` are the
+> working folders of that time: the tools now live in `patcher\` and `BattlegroundsManager\`.
+
 ## Folder
 - `Skylanders+Battlegrounds™_1.3.3_APKPure.xapk`: 677,876,391 bytes
 - `Skylanders - Battlegrounds v1.3.2 [com.activision.skylanders.battlegrounds] (iOS 5.1).ipa`: 800,148,921 bytes

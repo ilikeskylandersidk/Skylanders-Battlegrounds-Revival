@@ -1,31 +1,81 @@
 # Skylanders Battlegrounds revival
 
-Skylanders Battlegrounds (2014, Android) running offline in BlueStacks 5 (instance Pie64), with a
-virtual or real Portal of Power on the PC.
+> [!NOTE]
+> This project was made by Claude AI and playtested by me.
+
+![The revived game and the Battlegrounds Manager](docs/slideshow.gif)
+
+<details>
+<summary>Screenshots</summary>
+
+![Playing the revived game](docs/screenshots/1-gameplay.png)
+![The Battlegrounds Manager: the Portal tab](docs/screenshots/2-manager.png)
+![A Skylander summoned from the virtual portal](docs/screenshots/3-summon.png)
+
+</details>
+
+Skylanders Battlegrounds (2014, Android) running again, offline, in BlueStacks 5 on Windows, with a
+virtual Portal of Power on the PC (or your real USB portal).
 
 The revived game installs as its own app, `com.activision.skylanders.bgrnds.revive`, next to the
-original one, which is left untouched. The original files (XAPK, IPA) are not changed.
+original one if you have it. **No game files are included here**: you build the revived game from
+your own copy of Skylanders Battlegrounds 1.3.3 (Android XAPK), and you bring your own figures.
+
+## What you need
+
+- Windows with [BlueStacks 5](https://www.bluestacks.com/) (an Android 9 "Pie 64-bit" instance by
+  default), with **ADB turned on** in BlueStacks settings (Advanced).
+- Your own copy of the game: `Skylanders Battlegrounds 1.3.3` as an `.xapk` file.
+- To build the game once: [Python 3.10+](https://www.python.org/) and a Java JDK (for example
+  [Microsoft Build of OpenJDK](https://learn.microsoft.com/java/openjdk/download)) for signing.
+
+## Setup
+
+1. Download this project (Code > Download ZIP, or the Release) and unzip it.
+2. Build the game from your XAPK, in the project folder:
+   ```
+   py -I build.py "Skylanders Battlegrounds 1.3.3.xapk"
+   ```
+   It patches the game, signs it with a key made on your PC (kept in `patcher\key\`; keep it, updates
+   need the same key), puts the game in `BattlegroundsManager\game\` and makes the figure pictures
+   from the game's own art. Nothing is uploaded anywhere.
+3. Start **Battlegrounds Manager.exe** (from the Release; or `Battlegrounds Manager.bat` if you have
+   Python). The first time it installs the game in BlueStacks and copies its 650 MB of data.
+
+If your BlueStacks instance isn't `Pie64`, add `"bluestacks_instance": "Nougat64"` (or its name) to
+`BattlegroundsManager\settings.json`.
 
 ## How to play
 
-1. Double-click **Battlegrounds Manager** on the desktop.
-2. It opens the Manager window, starts BlueStacks and then the game. The first time, it also
-   installs the game and copies its 650 MB of data (ADB must be on in BlueStacks settings).
-3. Play in BlueStacks. Keep the Manager window open: it is the portal. Closing it closes the portal.
+1. Start **Battlegrounds Manager**. It opens its window, starts BlueStacks and then the game.
+2. Play in BlueStacks. Keep the Manager open: it is the portal. Closing it closes the portal.
 
 The Manager window has three tabs:
 
 - **Portal**: the Portal of Power. One card per character as the game counts them; its drop-down
-  holds every dump the game reads as that character, from any series or game (Series 2/3, LightCore,
-  colour/chase variants...). See "Figures and variants" below for what each kind does. Click a figure to put it on the portal,
-  click it again to take it off. The game takes at most 2 Skylanders at once, plus the Treasure
-  Chest. The **Swappers** tab holds the Swap Force tops and bottoms: pick a top and a bottom at the
-  top of the tab, see the combined Skylander (Wash Jet, Doom Hoot...), and put both on together.
-  A top and a bottom count as one Skylander, as in the game. The switch on the
-  right picks **Auto** (a real USB portal when one is plugged in), **Real portal** or **Virtual**.
+  holds every version of that character: your own figure files, and the known figures you don't
+  have, marked "(new)". Click a figure to put it on the portal, click it again to take it off.
+  The game takes at most 2 Skylanders at once, plus the Treasure Chest. The **Swappers** tab holds
+  the Swap Force tops and bottoms: pick a top and a bottom, see the combined Skylander (Wash Jet,
+  Doom Hoot...), and put both on together. A top and a bottom count as one Skylander, as in the
+  game. The switch on the right picks **Auto** (a real USB portal when one is plugged in),
+  **Real portal** or **Virtual**.
 - **Achievements**: all 31 of the game's achievements, with what each needs, your progress and the
-  date you earned it. A pop-up shows each one as you earn it (on by default; there is a switch).
+  date you earned it. A pop-up shows each one as you earn it.
 - **Cheats**: off at first. See below.
+
+### Your figures
+
+- **No dumps? No problem.** Pick any figure: the Manager makes a new, blank one (like a toy fresh
+  from the box) in `BattlegroundsManager\figures\created\` and puts it on the portal. The game sets
+  it up and saves your progress to it, like a real toy.
+- **Have dumps of your own figures?** Drop the files (`.bin`, `.dump`, `.sky`, 1 KB each) in
+  `BattlegroundsManager\figures\` (any subfolder), or drag them onto the Manager window.
+- **Keep your collection elsewhere?** Add its folder with "Add a folder..." in the Portal tab. Those
+  folders are only read: when the game saves to one of those figures, it saves to a copy in
+  `figures\saved\`, so your dumps are never changed.
+- Figures in `figures\` itself are updated in place; the first time, a backup `NAME.bin.orig` is made.
+- No figure files are included in this project.
 
 ## What the revival changes
 
@@ -44,8 +94,7 @@ The Manager window has three tabs:
   as its target instead of 4.0. That is the lowest level that stops the warning, and it changes
   nothing else for the game.
 - No intro video: the Android build has no video player, so the intro movie isn't shown and the
-  game goes straight to the tutorial. The movie is in `_analysis\cutscenes\mp4\` if you want to
-  watch it.
+  game goes straight to the tutorial.
 
 **Content**
 - "Coming Soon!" fixed: Skylanders that were switched on from Activision's server are switched on
@@ -119,10 +168,19 @@ belongs to the character, not the figure.
 
 ## Files
 
-- Game build: `_analysis\patched\bg_v22.apk` (with the OBB from the XAPK).
-- Manager: `_analysis\portal\portal_app.pyw` (window in `_analysis\portal\web\`), portal emulator
-  `virtual_portal.py`, real portal `real_portal.py`.
-- Figure dumps: `dumps\`. Figures the game writes to are saved as copies in
-  `_analysis\figures\saved\`; the dumps themselves are never changed.
-- The game's bridge: `_analysis\portal\bridge\` (`make_patches.py` builds it).
-- Technical notes: `_analysis\REPORT.md`.
+- `Battlegrounds Manager.exe` / `.bat`: start the Manager.
+- `BattlegroundsManager\`: the Manager (`portal_app.pyw`, window in `web\`), the virtual portal
+  (`virtual_portal.py`), the real USB portal (`real_portal.py`), figure making (`skyfigure.py`),
+  your settings, your figures and, after `build.py`, the game.
+- `build.py`, `patcher\`: builds the revived game from your XAPK. The game's bridge is in
+  `patcher\bridge\` (`make_patches.py` rebuilds it; needs Zig and pyelftools).
+- `packaging\`: builds `Battlegrounds Manager.exe` (PyInstaller).
+- `docs\`: technical notes (`REPORT.md`) and screenshots.
+
+## Disclaimer
+
+This is a non-commercial fan project to keep a game playable after its servers shut down. It is not
+affiliated with or endorsed by Activision or Vicarious Visions. Skylanders and Skylanders Battlegrounds
+are trademarks of Activision Publishing, Inc. This project contains no game code, art, sound, video
+or figure data: you need your own copy of the game, and your own figures or the blank ones the
+Manager makes.
