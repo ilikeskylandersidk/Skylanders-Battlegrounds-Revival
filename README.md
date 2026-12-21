@@ -77,7 +77,7 @@ The Manager window has three tabs:
 - Figures in `figures\` itself are updated in place; the first time, a backup `NAME.bin.orig` is made.
 - No figure files are included in this project.
 
-## What the revival changes
+## What the revival fixes
 
 **Getting it to run**
 - Start-up crash fixed: the game quit after the logo because it only accepted an OpenGL ES 2
