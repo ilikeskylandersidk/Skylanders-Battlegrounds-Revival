@@ -1,4 +1,4 @@
-"""Make the Manager's figure pictures (portal/icons/<id>.png) from your own copy of the game.
+"""Make the Manager's figure pictures (BattlegroundsManager/icons/<id>.png) from your own copy of the game.
 
 The pictures are the game's own portrait textures, so they are not shipped with this project:
 this script reads them from Game.iga (inside the game's OBB file) and writes 256x256 PNGs.
@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from igaextract import Iga
 
-PORTAL = os.path.normpath(os.path.join(HERE, '..', 'portal'))
+PORTAL = os.path.normpath(os.path.join(HERE, '..', 'BattlegroundsManager'))
 
 
 def png(wd, ht, rows):

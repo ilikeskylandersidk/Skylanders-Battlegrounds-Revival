@@ -3,19 +3,23 @@
  + achievements, cheats switch, boss replay gems, no gem Skylander purchases (v19)
  + FMOD mixer fix (v21) + FMOD resampler fix (v22)).
 
+Needs Zig (on PATH, or ZIG=path\\to\\zig.exe), pyelftools, and the game's APK, unpacked by build.py
+into patcher\\work (or give its path with APK=...).
+
 usage: py -I make_patches.py [--force-on]
   --force-on: TEST build that keeps the portal on during the tutorial
               (writes patches_forceon.json and libportalbridge_forceon.so)
 """
-import json, os, struct, subprocess, sys
+import io, json, os, shutil, struct, subprocess, sys, zipfile
 from elftools.elf.elffile import ELFFile
 
 FORCE = '--force-on' in sys.argv
 HERE = os.path.dirname(os.path.abspath(__file__))
-AN = os.path.normpath(os.path.join(HERE, '..', '..'))
-ZIG = os.path.join(AN, 'tools', 'zig', 'zig.exe')
+PATCHER = os.path.dirname(HERE)
+ZIG = os.environ.get('ZIG') or shutil.which('zig') or \
+    os.path.join(PATCHER, '..', '_analysis', 'tools', 'zig', 'zig.exe')
 LIB = 'lib/x86/libBattleGrounds.so'
-ORIG = os.path.join(AN, 'apk', 'lib', 'x86', 'libBattleGrounds.so')
+APK = os.environ.get('APK') or os.path.join(PATCHER, 'work', 'com.activision.skylanders.battlegrounds.apk')
 
 CAVE = 0x1298070          # unused padding after the code segment (file offset == vaddr)
 SLOT = 0x13c4b50          # spare zeroed word after .bss (same page, inside the RW mapping)
@@ -57,14 +61,14 @@ with open(os.path.join(HERE, 'loader.o'), 'rb') as f:
     assert not e.get_section_by_name('.rel.text'), 'loader must have no relocations'
     hook_off = [x['st_value'] for x in e.get_section_by_name('.symtab').iter_symbols() if x.name == 'hook_postinit'][0]
 
-orig = open(ORIG, 'rb').read()
-ph = ELFFile(open(ORIG, 'rb'))
+orig = zipfile.ZipFile(APK).read(LIB)
+ph = ELFFile(io.BytesIO(orig))
 load0 = [s for s in ph.iter_segments() if s['p_type'] == 'PT_LOAD'][0]
 end = CAVE + len(text)
 assert load0['p_filesz'] <= CAVE and end <= 0x1298fe0
 assert set(orig[CAVE:end]) == {0}
 
-patches = json.load(open(os.path.join(AN, 'patched', 'patches_v16.json')))
+patches = json.load(open(os.path.join(PATCHER, 'patches_base.json')))     # v1-v16
 patches.append([LIB, '%x' % CAVE, orig[CAVE:end].hex(), text.hex(),
                 'v17: portal loader in code padding (dlopen libportalbridge.so)'])
 # first PT_LOAD is program header 1: p_filesz at 0x64, p_memsz at 0x68
@@ -137,6 +141,6 @@ assert orig[POSTINIT:POSTINIT + 7] == bytes.fromhex('83ec1c89742414')
 if FORCE: patches.append([LIB, '%x' % POSTINIT, orig[POSTINIT:POSTINIT + 7].hex(),
                 (b'\xe9' + struct.pack('<i', hook - (POSTINIT + 5)) + b'\x90\x90').hex(),
                 'v17 TEST: Component::performPostInitialize -> bridge (keeps PortalComponent on)'])
-out = os.path.join(AN, 'patched', 'patches_forceon.json' if FORCE else 'patches.json')
+out = os.path.join(PATCHER, 'patches_forceon.json' if FORCE else 'patches.json')
 json.dump(patches, open(out, 'w'), indent=1)
 print('loader', len(text), 'bytes; wrote', out)

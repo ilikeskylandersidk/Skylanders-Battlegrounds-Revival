@@ -3,32 +3,34 @@
     py -I build.py "Skylanders Battlegrounds 1.3.3.xapk"
 
 What it does (nothing from the game is shipped with this project; everything comes from your XAPK):
-  1. unpacks the game's APK and its OBB data file from the XAPK into _analysis\\xapk\\;
-  2. applies the patches in _analysis\\patched\\patches.json to the game's x86 library and adds the
-     portal bridge (_analysis\\portal\\bridge\\libportalbridge.so), giving the app its own package name
+  1. unpacks the game's APK and its OBB data file from the XAPK into patcher\\work\\;
+  2. applies the patches in patcher\\patches.json to the game's x86 library and adds the portal
+     bridge (patcher\\bridge\\libportalbridge.so), giving the app its own package name
      (com.activision.skylanders.bgrnds.revive) so it installs next to the original;
-  3. signs it with a key made on your PC the first time (_analysis\\patched\\bg-test.jks; keep it,
+  3. signs it with a key made on your PC the first time (patcher\\key\\bg-test.jks; keep it,
      updates must be signed with the same key);
-  4. makes the Manager's figure pictures from the game's own portraits (_analysis\\portal\\icons\\).
+  4. puts the game (Battlegrounds.apk) and its data (the OBB) in BattlegroundsManager\\game\\ and makes
+     the Manager's figure pictures from the game's own portraits (BattlegroundsManager\\icons\\).
 
-Result: _analysis\\patched\\bg_v22.apk. Then start the Manager (Battlegrounds Manager.bat): it installs
-the game and its data into BlueStacks the first time.
+Then start "Battlegrounds Manager": it installs the game and its data into BlueStacks the first time.
+When it is done, patcher\\work\\ can be deleted.
 
 Needs: Python 3.10+ and a Java JDK (for keytool and jarsigner). Rebuilding the bridge itself
-(portal\\bridge\\make_patches.py) also needs Zig and pyelftools; the build below does not.
+(patcher\\bridge\\make_patches.py) also needs Zig and pyelftools; the build below does not.
 """
 import os, secrets, shutil, subprocess, sys, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AN = os.path.join(HERE, '_analysis')
+PATCHER = os.path.join(HERE, 'patcher')
+GAME = os.path.join(HERE, 'BattlegroundsManager', 'game')
 PKG = 'com.activision.skylanders.battlegrounds'
 APK_NAME = PKG + '.apk'
 OBB_NAME = 'Android/obb/%s/main.29.%s.obb' % (PKG, PKG)
-XAPK_DIR = os.path.join(AN, 'xapk')
-PATCHED = os.path.join(AN, 'patched')
-OUT = os.path.join(PATCHED, 'bg_v22.apk')
-KEY = os.path.join(PATCHED, 'bg-test.jks')
-KEY_TXT = os.path.join(PATCHED, 'bg-test-key.txt')
+WORK = os.path.join(PATCHER, 'work')
+OUT = os.path.join(GAME, 'Battlegrounds.apk')
+OBB_OUT = os.path.join(GAME, os.path.basename(OBB_NAME))
+KEY = os.path.join(PATCHER, 'key', 'bg-test.jks')
+KEY_TXT = os.path.join(PATCHER, 'key', 'bg-test-key.txt')
 ALIAS = 'bgtest'
 
 
@@ -62,7 +64,7 @@ def unpack(xapk):
     for need in (APK_NAME, OBB_NAME):
         if need not in names:
             sys.exit('%s is not the expected XAPK (Skylanders Battlegrounds 1.3.3): %s is missing.' % (xapk, need))
-        dst = os.path.join(XAPK_DIR, *need.split('/'))
+        dst = os.path.join(WORK, os.path.basename(need)) if need == APK_NAME else OBB_OUT
         if os.path.exists(dst) and os.path.getsize(dst) == z.getinfo(need).file_size:
             continue
         print('unpacking', need)
@@ -79,6 +81,7 @@ def password():
     if os.path.exists(KEY):
         sys.exit('%s exists but %s has no password line.' % (KEY, KEY_TXT))
     pw = secrets.token_urlsafe(18)
+    os.makedirs(os.path.dirname(KEY), exist_ok=True)
     run(java_tool('keytool'), '-genkeypair', '-keystore', KEY, '-alias', ALIAS, '-keyalg', 'RSA', '-keysize', '2048',
         '-validity', '10000', '-storepass', pw, '-keypass', pw, '-dname', 'CN=Battlegrounds Revival')
     with open(KEY_TXT, 'w', encoding='utf-8') as f:
@@ -93,25 +96,24 @@ def main():
         sys.exit(__doc__)
     xapk = sys.argv[1]
     py = sys.executable
-    tools = os.path.join(AN, 'tools')
     unpack(xapk)
-    os.makedirs(PATCHED, exist_ok=True)
-    tmp1, tmp2 = os.path.join(PATCHED, '_u.apk'), os.path.join(PATCHED, '_s.apk')
-    run(py, '-I', os.path.join(tools, 'build_apk2.py'), os.path.join(XAPK_DIR, APK_NAME), tmp1,
-        os.path.join(PATCHED, 'patches.json'),
-        'lib/x86/libportalbridge.so=' + os.path.join(AN, 'portal', 'bridge', 'libportalbridge.so'))
-    run(py, '-I', os.path.join(tools, 'rename_pkg.py'), tmp1, tmp2)
+    tmp1, tmp2 = os.path.join(WORK, '_u.apk'), os.path.join(WORK, '_s.apk')
+    run(py, '-I', os.path.join(PATCHER, 'build_apk2.py'), os.path.join(WORK, APK_NAME), tmp1,
+        os.path.join(PATCHER, 'patches.json'),
+        'lib/x86/libportalbridge.so=' + os.path.join(PATCHER, 'bridge', 'libportalbridge.so'))
+    run(py, '-I', os.path.join(PATCHER, 'rename_pkg.py'), tmp1, tmp2)
     os.remove(tmp1)
     pw = password()
     run(java_tool('jarsigner'), '-keystore', KEY, '-storepass', pw, '-keypass', pw,
         '-digestalg', 'SHA-256', '-sigalg', 'SHA256withRSA', tmp2, ALIAS)
     os.replace(tmp2, OUT)
     print('built', OUT)
-    icons = os.path.join(AN, 'portal', 'icons')
+    icons = os.path.join(HERE, 'BattlegroundsManager', 'icons')
     if not (os.path.isdir(icons) and len(os.listdir(icons)) >= 110):
         print('making the figure pictures (about a minute)')
-        run(py, '-I', os.path.join(tools, 'make_icons.py'), os.path.join(XAPK_DIR, *OBB_NAME.split('/')), icons)
-    print('\nDone. Put your figure dumps in the dumps folder and start "Battlegrounds Manager.bat".')
+        run(py, '-I', os.path.join(PATCHER, 'make_icons.py'), OBB_OUT, icons)
+    print('\nDone. Start "Battlegrounds Manager". Put your figure dumps in BattlegroundsManager\\figures '
+          '(or drop them on its window), or pick any figure to make a new one.')
 
 
 if __name__ == '__main__':

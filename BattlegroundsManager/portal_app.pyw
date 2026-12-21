@@ -50,7 +50,7 @@ except OSError:                   # not Windows
 
 PORT = 7777
 PACKAGE = 'com.activision.skylanders.bgrnds.revive'
-INSTANCE = 'Pie64'
+INSTANCE = 'Pie64'               # BlueStacks instance; "bluestacks_instance" in settings.json changes it
 BLUESTACKS = r'C:\Program Files\BlueStacks_nxt'
 PLAYER = os.path.join(BLUESTACKS, 'HD-Player.exe')
 ADB = os.path.join(BLUESTACKS, 'HD-Adb.exe')
@@ -251,8 +251,9 @@ def load_state():
 
 def save_state(backend, launch_game, mode='auto', achievements=None, cheats=False, extra_folders=()):
     os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    keep = {k: v for k, v in load_state().items() if k == 'bluestacks_instance'}
     with open(STATE, 'w', encoding='utf-8') as fh:
-        json.dump({'on_portal': [f.name for f in backend.slots if f], 'start_game': launch_game,
+        json.dump({**keep, 'on_portal': [f.name for f in backend.slots if f], 'start_game': launch_game,
                    'portal_mode': mode, 'cheats': bool(cheats), 'extra_folders': list(extra_folders),
                    'achievements': achievements or {}}, fh, indent=1)
 
@@ -349,6 +350,8 @@ class Portal:
     def __init__(self, backend):
         self.backend = backend
         self.state = load_state()
+        global INSTANCE
+        INSTANCE = str(self.state.get('bluestacks_instance') or INSTANCE)
         self.extra = [d for d in self.state.get('extra_folders', []) if isinstance(d, str)]
         self.rescan()
         self.launch_game = self.state.get('start_game', True)

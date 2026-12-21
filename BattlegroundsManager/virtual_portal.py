@@ -77,7 +77,9 @@ class Figure:
         if len(data) < 1024:
             data += bytes(1024 - len(data))
         self.data = bytearray(data[:1024])
-        self.backed_up = os.path.exists(path + '.orig')
+        # no backup for figures the Manager made itself (figures/created): there is nothing to keep
+        self.backed_up = os.path.exists(path + '.orig') or \
+            os.path.basename(os.path.dirname(os.path.abspath(path))).lower() == 'created'
 
     def block(self, n):
         return bytes(self.data[n * 16:(n + 1) * 16])

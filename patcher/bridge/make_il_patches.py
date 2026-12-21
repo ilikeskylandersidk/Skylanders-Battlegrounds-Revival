@@ -4,9 +4,15 @@ Each entry: the method's whole original body (found once in the game's memory), 
 inside it, and the new bytes. Tokens are the ones Scripts.vvl itself uses."""
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
-AN = os.path.normpath(os.path.join(HERE, '..', '..'))
-sys.argv = ['vvldis', os.path.join(AN, 'obb_x', 'files', 'scripts', 'Scripts.vvl'), '--none']
-exec(open(os.path.join(AN, 'tools', 'vvldis.py')).read().split("if __name__ == '__main__':")[0])
+PATCHER = os.path.dirname(HERE)
+# the game's scripts, taken from its OBB (igaextract.py); VVL=path overrides
+VVL = os.environ.get('VVL') or next((p for p in (
+    os.path.join(PATCHER, 'work', 'Scripts.vvl'),
+    os.path.join(PATCHER, '..', '_analysis', 'obb_x', 'files', 'scripts', 'Scripts.vvl')) if os.path.exists(p)), None)
+if not VVL:
+    sys.exit('Scripts.vvl not found: extract it from the OBB into patcher\\work (or set VVL=path)')
+sys.argv = ['vvldis', VVL, '--none']
+exec(open(os.path.join(PATCHER, 'research', 'vvldis.py')).read().split("if __name__ == '__main__':")[0])
 
 def body(name):
     for k, w in enumerate(ints):
