@@ -265,11 +265,16 @@ def serve_client(conn, backend, verbose):
         log('game disconnected')
 
 
+# what every USB portal understands: reset, activate, status, colour, read, write
+USB_COMMANDS = set(b'RASCQW')
+
+
 def serve_real(conn, real, backend, verbose):
-    """Relay reports between the game and a real portal (real_portal.RealPortal), unchanged."""
+    """Relay reports between the game and a real portal (real_portal.RealPortal)."""
     conn.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
     conn.settimeout(0.005)
     buf = b''
+    skipped = set()
     try:
         for f in backend.app_hello():
             conn.sendall(f)
@@ -295,6 +300,17 @@ def serve_real(conn, real, backend, verbose):
                     log('game wrote block', rep[2], 'of the figure in slot', rep[1] & 0x0F, '(real portal)')
                 if verbose:
                     log('<-', rep[:20].hex())
+                if rep[0] not in USB_COMMANDS:
+                    # The game was made for the tablet portal and also sends light and speaker
+                    # commands (J, L, M, V). A USB portal that does not know one can crash and
+                    # drop off USB, so those are answered here, as the virtual portal does.
+                    if rep[0] not in skipped:
+                        skipped.add(rep[0])
+                        log('not sent to the real portal (answered here):', chr(rep[0]) if 32 < rep[0] < 127 else hex(rep[0]))
+                    ans = Backend().command(rep)
+                    if ans:
+                        conn.sendall(pad(ans))
+                    continue
                 real.write(rep)
             while True:
                 try:
