@@ -1,8 +1,10 @@
 import sys, zipfile, json
 # usage: build_apk2.py src.apk dst.apk patches.json [apkpath=localfile ...]
-#   patches: [[lib, off_hex, old_hex, new_hex, note], ...]; extra args add or replace files in the APK
+#   patches: [[lib, off_hex, old_hex, new_hex, note], ...]; extra args add files to the APK
+#   (apkpath=localfile), or leave out every file under a folder (-lib/x86/)
 src, dst, pj = sys.argv[1:4]
-extra = dict(a.split('=', 1) for a in sys.argv[4:])
+extra = dict(a.split('=', 1) for a in sys.argv[4:] if not a.startswith('-'))
+drop = [a[1:] for a in sys.argv[4:] if a.startswith('-')]
 patches = json.load(open(pj))
 zin = zipfile.ZipFile(src)
 libs = {}
@@ -21,7 +23,7 @@ for lib in libs:
         fix_dex(libs[lib]); print('fixed dex checksums', lib)
 with zipfile.ZipFile(dst, 'w') as zout:
     for info in zin.infolist():
-        if info.filename.startswith('META-INF/'):
+        if info.filename.startswith('META-INF/') or any(info.filename.startswith(d) for d in drop):
             continue
         data = bytes(libs[info.filename]) if info.filename in libs else zin.read(info)
         zi = zipfile.ZipInfo(info.filename, info.date_time)

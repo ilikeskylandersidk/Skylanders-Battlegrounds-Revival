@@ -16,22 +16,15 @@ typedef unsigned int size_t;
 #define PORT 7777
 #define NSLOTS 16
 #define NBUFFERS 64
-#define TAG_UPDATER_SIZE 0x800
+#define TAG_UPDATER_SIZE 0x800      /* room for a TagUpdater (+ tfbSpyroTag) and a tfbPortalDriver_V2 */
+#define DRIVER_SIZE 0x400
 
-/* offsets inside libBattleGrounds.so v1.3.3 (x86) */
-#define O_DRV_CTOR      0x6b1b50
-#define O_DRV_MEMSIZE   0x6afea0
-#define O_DRV_SETMEM    0x6afeb0
-#define O_DRV_CONNECTED 0x6b01d0
-#define O_DRV_UPDATE    0x6b1810
-#define O_DRV_REPORTOUT 0x6b0e00
-#define O_DRV_REPORTIN  0x6b0270
-#define O_DRV_GETTAG    0x6afde0
-#define O_DRV_CONNSTATE 0x6afe10
-#define O_DRV_RESET     0x6b19e0
-#define O_SPYRO_CTOR    0x6b9680
-#define O_TU_ACTIVATE   0x6c3bc0
-#define O_TU_UPDATE     0x6c3e60
+/* addresses inside libBattleGrounds.so v1.3.3, one file per CPU */
+#ifdef __arm__
+#include "offsets_arm.h"
+#else
+#include "offsets_x86.h"
+#endif
 
 typedef void *(*dlsym_t)(void *, const char *);
 
@@ -112,14 +105,10 @@ static void hex(char *o, const u8 *b, int n)
  * The scripts map each pair to a Skylander with GlobalHelper.getSkylanderId,
  * exactly as they did with the server's list (Legendary, Dark, LightCore...). */
 #define UNLOCK_FILE "/data/data/com.activision.skylanders.bgrnds.revive/files/portal_unlocks.bin"
-#define O_SENTINEL      0x12b7c00   /* value BedrockManager uses for empty table entries */
-#define O_BEDROCK_EVENT 0x6ff260    /* Bedrock event handler(int event); 7 = content unlocks */
 #define MAX_UNLOCKS 256
 static u32 unlock_table[MAX_UNLOCKS * 2];
 static unsigned short unlocks[MAX_UNLOCKS][2];
 static int n_unlocks, unlocks_loaded, sync_pending, in_sync, sync_status_calls;
-#define O_PROJECT_INITIALIZED 0x720030   /* Project::isInitialized() */
-#define O_PROJECT_CALLBACKS   0x720180   /* Project::getCallbackManager() */
 
 /* Skylanders the game has progression for (its 77 roster entries) */
 static const unsigned short roster[] = {
@@ -248,12 +237,6 @@ static int ends_with(const char *s, const char *t)
  *  - once the scripts' Game Center callback exists, "achievements loaded" is
  *    fired so they read the saved progress back (getDataFromGameCenter). */
 #define ACH_FILE "/data/data/com.activision.skylanders.bgrnds.revive/files/achievements.bin"
-#define O_GC_INSTANCE     0x7301c0   /* igTSingleton<GameCenter>::getInstance(); callback at +8 */
-#define O_GC_LOADED_OK    0x860380   /* GameCenter::onLoadAchievementsSuccess() */
-#define O_ACH_INSTANTIATE 0x79b600   /* GameCenterAchievement::instantiateFromPool(pool) */
-#define O_GET_POOL        0x9c71a0   /* Core::igGetMemoryPool(int) */
-#define O_POOL_ID_PTR     0x134224c  /* GOT entry: int* (pool the JNI loader uses) */
-#define O_STRREF_ASSIGN   0x996560   /* Core::igStringRef::operator=(const char*) */
 #define MAX_ACH 64
 /* off: progress (percent) that cheats gave and that never counts. Cheats can raise what the
  * game computes from the save (Skylanders owned, elements, Giants, level, slots, upgrades). When
@@ -484,7 +467,6 @@ static int il_apply(void)
 
 #ifdef SOUND_DIAG
 /* ---- TEST ONLY: what the game's FMOD mixer is doing ---- */
-#define O_AUDIO_CTX   0x1386790   /* igTSingleton<Audio::igAudioContext>::_instance */
 typedef int (*f_pi)(void *, int *);
 typedef int (*f_pp)(void *, void **);
 typedef int (*f_pf)(void *, float *);
@@ -802,7 +784,7 @@ static void init(void)
 
     u32 memsz = drv_memsize(NBUFFERS);
     drv_setmem(p_calloc(1, memsz), memsz);
-    drv = p_calloc(1, 0x400);
+    drv = p_calloc(1, DRIVER_SIZE);
     drv_ctor(drv);
     for (int i = 0; i < NSLOTS; i++) {
         updaters[i] = p_calloc(1, TAG_UPDATER_SIZE);
@@ -859,7 +841,6 @@ static void update(float dt)
  * method, name at +8) and switched on with the engine's own
  * ComponentBindings::set_Enabled, also again whenever the game switches it off. */
 
-#define O_COMPONENT_SET_ENABLED 0x7962d0   /* ComponentBindings::set_Enabled(Component*, bool) */
 static u8 *pending_portal_component, *portal_component;
 
 static void enable_pending_component(void)
@@ -904,7 +885,7 @@ u32 pb_dispatch(int which, u32 lib_base, dlsym_t ds, u32 *args)
             int found = 0;
             for (int i = 0; i < 1024 && found < 24; i++) {
                 u32 v = sp[i] - base;
-                if (v > 0x6af000 && v < 0x1298064) { LOG("shutdown caller +%d: %x", i, v); found++; }
+                if (v > O_CODE_LO && v < O_CODE_HI) { LOG("shutdown caller +%d: %x", i, v); found++; }
             }
         }
 #ifdef FORCE_PORTAL_ON

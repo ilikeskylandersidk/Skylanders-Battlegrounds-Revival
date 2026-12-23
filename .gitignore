@@ -2,6 +2,7 @@
 # settings and figure pictures (made from the game) stay out.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/build.py
 !/Battlegrounds Manager.bat
@@ -11,6 +12,7 @@
 /patcher/key/
 /patcher/__pycache__/
 /patcher/bridge/*.o
+/patcher/bridge/stubs/arm/
 /patcher/bridge/libportalbridge_forceon.so
 /patcher/patches_forceon.json
 !/BattlegroundsManager/
@@ -21,6 +23,7 @@
 /BattlegroundsManager/settings.json
 !/BattlegroundsManager/portal_default.ico
 !/BattlegroundsManager/web/
+!/BattlegroundsManager/phone/
 !/BattlegroundsManager/figures/
 /BattlegroundsManager/web/portal_icon.png
 !/packaging/

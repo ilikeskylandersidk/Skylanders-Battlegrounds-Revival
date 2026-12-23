@@ -1,0 +1,863 @@
+[
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3ce0",
+  "61637469766174652e616d702e64656d6f6e776172652e6e6574",
+  "3132372e302e302e313a38303930000000000000000000000000",
+  "v3: Bedrock web host -> 127.0.0.1:8090 (adb reverse to PC)"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3d00",
+  "68747470733a2f2f2573257300",
+  "687474703a2f2f2573257300",
+  "v3: https->http "
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3d10",
+  "68747470733a2f2f257325737068702f7574696c732f616e6f6e796d6f75734c6f67696e2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f616e6f6e796d6f75734c6f67696e2e70687000",
+  "v3: https->http php/utils/anonymousLogin.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3d3c",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64732e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64732e70687000",
+  "v3: https->http php/ui/bedrock/profileFriends.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3d6c",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64735365617263682e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65467269656e64735365617263682e70687000",
+  "v3: https->http php/ui/bedrock/profileFriendsSearch.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3da0",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c6547616d65732e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c6547616d65732e70687000",
+  "v3: https->http php/ui/bedrock/profileGames.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3dcc",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e70687000",
+  "v3: https->http php/ui/bedrock/profileSupport.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3dfc",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e7068703f6c6f67696e3d66616c736500",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f70726f66696c65537570706f72742e7068703f6c6f67696e3d66616c736500",
+  "v3: https->http php/ui/bedrock/profileSupport.php?login=false"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3e38",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f6c6f67696e5465726d732e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f6c6f67696e5465726d732e70687000",
+  "v3: https->http php/ui/bedrock/loginTerms.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3e64",
+  "68747470733a2f2f257325737068702f7574696c732f66616365626f6f6b526567697374657252656469726563742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f66616365626f6f6b526567697374657252656469726563742e70687000",
+  "v3: https->http php/utils/facebookRegisterRedirect.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3e98",
+  "68747470733a2f2f257325737068702f7574696c732f66616365626f6f6b52656175746852656469726563742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f66616365626f6f6b52656175746852656469726563742e70687000",
+  "v3: https->http php/utils/facebookReauthRedirect.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3ecc",
+  "68747470733a2f2f257325737068702f7574696c732f6765744c73675469636b65742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f6765744c73675469636b65742e70687000",
+  "v3: https->http php/utils/getLsgTicket.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3ef4",
+  "68747470733a2f2f257325737068702f7574696c732f67657450726f66696c65496e666f2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f67657450726f66696c65496e666f2e70687000",
+  "v3: https->http php/utils/getProfileInfo.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3f20",
+  "68747470733a2f2f257325737068702f7574696c732f676574446973706c61794e616d65732e70687000",
+  "687474703a2f2f257325737068702f7574696c732f676574446973706c61794e616d65732e70687000",
+  "v3: https->http php/utils/getDisplayNames.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3f4c",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e496e7465727374697469616c41642e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e496e7465727374697469616c41642e70687000",
+  "v3: https->http php/ui/bedrock/commonInterstitialAd.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3f80",
+  "68747470733a2f2f257325737068702f7574696c732f726567697374657265644c6f67696e2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f726567697374657265644c6f67696e2e70687000",
+  "v3: https->http php/utils/registeredLogin.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3fac",
+  "68747470733a2f2f257325737068702f7574696c732f6765744c696e6b65644163636f756e74732e70687000",
+  "687474703a2f2f257325737068702f7574696c732f6765744c696e6b65644163636f756e74732e70687000",
+  "v3: https->http php/utils/getLinkedAccounts.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d3fd8",
+  "68747470733a2f2f257325737068702f7574696c732f73657276657243616368652e70687000",
+  "687474703a2f2f257325737068702f7574696c732f73657276657243616368652e70687000",
+  "v3: https->http php/utils/serverCache.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d4000",
+  "68747470733a2f2f257325737068702f7574696c732f67657455524c57686974656c6973742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f67657455524c57686974656c6973742e70687000",
+  "v3: https->http php/utils/getURLWhitelist.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d402c",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e5465726d735374616e64616c6f6e652e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f636f6d6d6f6e5465726d735374616e64616c6f6e652e70687000",
+  "v3: https->http php/ui/bedrock/commonTermsStandalone.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d4064",
+  "68747470733a2f2f746573742d626564726f636b2d7365637572652e61637469766973696f6e2e636f6d2f656d657267656e63794d6573736167652e6a7300",
+  "687474703a2f2f3132372e302e302e313a383039302f656d657267656e63794d6573736167652e6a7300000000000000000000000000000000000000000000",
+  "v3/v4: emergency message -> http://127.0.0.1:8090"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d40a4",
+  "68747470733a2f2f257325737068702f7574696c732f676574436f6e74656e74556e6c6f636b49647346726f6d506c6179657249642e70687000",
+  "687474703a2f2f257325737068702f7574696c732f676574436f6e74656e74556e6c6f636b49647346726f6d506c6179657249642e70687000",
+  "v3: https->http php/utils/getContentUnlockIdsFromPlayerId.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d40e0",
+  "68747470733a2f2f257325737068702f7574696c732f73796e63436f6e736f6c65556e6c6f636b6564436f6e74656e742e70687000",
+  "687474703a2f2f257325737068702f7574696c732f73796e63436f6e736f6c65556e6c6f636b6564436f6e74656e742e70687000",
+  "v3: https->http php/utils/syncConsoleUnlockedContent.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d4118",
+  "68747470733a2f2f257325737068702f7574696c732f7765616b4c696e6b2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f7765616b4c696e6b2e70687000",
+  "v3: https->http php/utils/weakLink.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d413c",
+  "68747470733a2f2f257325737068702f7574696c732f7765616b556e6c696e6b2e70687000",
+  "687474703a2f2f257325737068702f7574696c732f7765616b556e6c696e6b2e70687000",
+  "v3: https->http php/utils/weakUnlink.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d4164",
+  "68747470733a2f2f257325737068702f7574696c732f6765745765616b467269656e64732e70687000",
+  "687474703a2f2f257325737068702f7574696c732f6765745765616b467269656e64732e70687000",
+  "v3: https->http php/utils/getWeakFriends.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d4190",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e7068703f726566657265723d70726f6d6f00",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e7068703f726566657265723d70726f6d6f00",
+  "v3: https->http php/ui/bedrock/toylinkIndex.php?referer=promo"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d41cc",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f746f796c696e6b496e6465782e70687000",
+  "v3: https->http php/ui/bedrock/toylinkIndex.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d41f8",
+  "68747470733a2f2f257325737068702f75692f626564726f636b2f65787465726e616c4f70656e55524c48616e646c65722e70687000",
+  "687474703a2f2f257325737068702f75692f626564726f636b2f65787465726e616c4f70656e55524c48616e646c65722e70687000",
+  "v3: https->http php/ui/bedrock/externalOpenURLHandler.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5d4230",
+  "68747470733a2f2f257325737068702f7574696c732f676574537570706f7274436f64652e70687000",
+  "687474703a2f2f257325737068702f7574696c732f676574537570706f7274436f64652e70687000",
+  "v3: https->http php/utils/getSupportCode.php"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5eb570",
+  "736b797368642d636f6e736f6c652d617574682e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e310000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware auth (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5eb5e8",
+  "736b797368642d636f6e736f6c652d6c6f6262792e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware lobby (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5eb598",
+  "736b797368642d636f6e736f6c652d617574682e636572742e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware auth (cert) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5eb610",
+  "736b797368642d636f6e736f6c652d6c6f6262792e636572742e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware lobby (cert) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5eb5c0",
+  "736b797368642d636f6e736f6c652d617574682e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware auth (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5eb638",
+  "736b797368642d636f6e736f6c652d6c6f6262792e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000000000000000000000",
+  "v4: Demonware lobby (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5cbbd0",
+  "62726b2d70632d617574682e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e31000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware auth (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5cbc14",
+  "62726b2d70632d6c6f6262792e6465762e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware lobby (dev) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5cbbf4",
+  "62726b2d70632d617574682e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware auth (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "5cbc34",
+  "62726b2d70632d6c6f6262792e70726f642e64656d6f6e776172652e6e657400",
+  "3132372e302e302e310000000000000000000000000000000000000000000000",
+  "v4: Bedrock Demonware lobby (prod) -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "651140",
+  "7374756e2e75732e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "651158",
+  "7374756e2e65752e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "651170",
+  "7374756e2e6a702e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "651188",
+  "7374756e2e61752e64656d6f6e776172652e6e657400",
+  "3132372e302e302e3100000000000000000000000000",
+  "v4: STUN -> 127.0.0.1"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "640570",
+  "68747470733a2f2f61637469766973696f6e2e6170692e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a38303930000000000000000000000000",
+  "v4: Swrve api -> local server"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "640594",
+  "68747470733a2f2f61637469766973696f6e2e6162746573742e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a38303930000000000000000000000000000000",
+  "v4: Swrve abtest -> local server"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "6405b8",
+  "68747470733a2f2f61637469766973696f6e2e636f6e74656e742e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a3830393000000000000000000000000000000000",
+  "v4: Swrve content -> local server"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "6405e0",
+  "68747470733a2f2f61637469766973696f6e2e6c696e6b2e73777276652e636f6d00",
+  "687474703a2f2f3132372e302e302e313a3830393000000000000000000000000000",
+  "v4: Swrve link -> local server"
+ ],
+ [
+  "classes.dex",
+  "1f9850",
+  "2e61637469766174652e616d702e64656d6f6e776172652e6e6574",
+  "2e61637469766174652e616d702e64656d6f6e776172652e6e6561",
+  "v8: .activate.amp.demonware.net -> .activate.amp.demonware.nea"
+ ],
+ [
+  "classes.dex",
+  "1f986d",
+  "2e6170692e73777276652e636f6d",
+  "2e6170692e73777276652e636f61",
+  "v8: .api.swrve.com -> .api.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "1f988b",
+  "2e636f6e74656e742e73777276652e636f6d",
+  "2e636f6e74656e742e73777276652e636f61",
+  "v8: .content.swrve.com -> .content.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "1f98a4",
+  "2e66616365626f6f6b2e636f6d",
+  "2e66616365626f6f6b2e636f61",
+  "v8: .facebook.com -> .facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "1f9913",
+  "2e6c696e6b2e73777276652e636f6d",
+  "2e6c696e6b2e73777276652e636f61",
+  "v8: .link.swrve.com -> .link.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "1fdee9",
+  "646576656c6f706572732e66616365626f6f6b2e636f6d",
+  "646576656c6f706572732e66616365626f6f6b2e636f61",
+  "v8: developers.facebook.com -> developers.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "266380",
+  "66616365626f6f6b2e636f6d",
+  "66616365626f6f6b2e636f61",
+  "v8: facebook.com -> facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270b0d",
+  "61646c6f672e666c757272792e636f6d",
+  "61646c6f672e666c757272792e636f61",
+  "v8: adlog.flurry.com -> adlog.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270b26",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270b3d",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270b61",
+  "6269646465722e6b6f63686176612e636f6d",
+  "6269646465722e6b6f63686176612e636f61",
+  "v8: bidder.kochava.com -> bidder.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270b7c",
+  "6269646465722e6b6f63686176612e636f6d",
+  "6269646465722e6b6f63686176612e636f61",
+  "v8: bidder.kochava.com -> bidder.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270ba9",
+  "6269646465722e6b6f63686176612e636f6d",
+  "6269646465722e6b6f63686176612e636f61",
+  "v8: bidder.kochava.com -> bidder.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270bd9",
+  "636f6e74656e742d63646e2e73777276652e636f6d",
+  "636f6e74656e742d63646e2e73777276652e636f61",
+  "v8: content-cdn.swrve.com -> content-cdn.swrve.coa"
+ ],
+ [
+  "classes.dex",
+  "270c10",
+  "646174612e666c757272792e636f6d",
+  "646174612e666c757272792e636f61",
+  "v8: data.flurry.com -> data.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d09",
+  "2e66616365626f6f6b2e636f6d",
+  "2e66616365626f6f6b2e636f61",
+  "v8: .facebook.com -> .facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270d20",
+  "61646c6f672e666c757272792e636f6d",
+  "61646c6f672e666c757272792e636f61",
+  "v8: adlog.flurry.com -> adlog.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d3a",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d52",
+  "6164732e666c757272792e636f6d",
+  "6164732e666c757272792e636f61",
+  "v8: ads.flurry.com -> ads.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270d77",
+  "6170692e66616365626f6f6b2e636f6d",
+  "6170692e66616365626f6f6b2e636f61",
+  "v8: api.facebook.com -> api.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270d99",
+  "6170692e66616365626f6f6b2e636f6d",
+  "6170692e66616365626f6f6b2e636f61",
+  "v8: api.facebook.com -> api.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270dc2",
+  "636f6e74726f6c2e6b6f63686176612e636f6d",
+  "636f6e74726f6c2e6b6f63686176612e636f61",
+  "v8: control.kochava.com -> control.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270ddf",
+  "636f6e74726f6c2e6b6f63686176612e636f6d",
+  "636f6e74726f6c2e6b6f63686176612e636f61",
+  "v8: control.kochava.com -> control.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270e10",
+  "636f6e74726f6c2e6b6f63686176612e636f6d",
+  "636f6e74726f6c2e6b6f63686176612e636f61",
+  "v8: control.kochava.com -> control.kochava.coa"
+ ],
+ [
+  "classes.dex",
+  "270e3a",
+  "646174612e666c757272792e636f6d",
+  "646174612e666c757272792e636f61",
+  "v8: data.flurry.com -> data.flurry.coa"
+ ],
+ [
+  "classes.dex",
+  "270e5a",
+  "66616365626f6f6b2e636f6d",
+  "66616365626f6f6b2e636f61",
+  "v8: facebook.com -> facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270e70",
+  "67726170682e66616365626f6f6b2e636f6d",
+  "67726170682e66616365626f6f6b2e636f61",
+  "v8: graph.facebook.com -> graph.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270e8c",
+  "67726170682e66616365626f6f6b2e636f6d",
+  "67726170682e66616365626f6f6b2e636f61",
+  "v8: graph.facebook.com -> graph.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270ea9",
+  "67726170682e66616365626f6f6b2e636f6d",
+  "67726170682e66616365626f6f6b2e636f61",
+  "v8: graph.facebook.com -> graph.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "270ed0",
+  "6d2e66616365626f6f6b2e636f6d",
+  "6d2e66616365626f6f6b2e636f61",
+  "v8: m.facebook.com -> m.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "2786f7",
+  "6d2e66616365626f6f6b2e636f6d",
+  "6d2e66616365626f6f6b2e636f61",
+  "v8: m.facebook.com -> m.facebook.coa"
+ ],
+ [
+  "classes.dex",
+  "290236",
+  "666c757272792e6361636865666c792e6e6574",
+  "666c757272792e6361636865666c792e6e6561",
+  "v8: flurry.cachefly.net -> flurry.cachefly.nea"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "eaf1fc",
+  "69676e6974696f6e2e76766973696f6e732e636f6d",
+  "787878787878787878787878782e696e76616c6964",
+  "v8: ignition.vvisions.com -> xxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "e1bee1",
+  "76766973696f6e732e636f6d",
+  "787878782e696e76616c6964",
+  "v8: vvisions.com -> xxxx.invalid"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "e1bef9",
+  "76766973696f6e732e636f6d",
+  "787878782e696e76616c6964",
+  "v8: vvisions.com -> xxxx.invalid"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "e1bf11",
+  "6e65776d616e2e76766973696f6e732e636f6d",
+  "78787878787878787878782e696e76616c6964",
+  "v8: newman.vvisions.com -> xxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "e20b48",
+  "61637469766973696f6e2e6170692e73777276652e636f6d",
+  "787878787878787878787878787878782e696e76616c6964",
+  "v8: activision.api.swrve.com -> xxxxxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "e20b6c",
+  "61637469766973696f6e2e6162746573742e73777276652e636f6d",
+  "787878787878787878787878787878787878782e696e76616c6964",
+  "v8: activision.abtest.swrve.com -> xxxxxxxxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "e20b98",
+  "61637469766973696f6e2d64656275672e6170692e73777276652e636f6d",
+  "787878787878787878787878787878787878787878782e696e76616c6964",
+  "v8: activision-debug.api.swrve.com -> xxxxxxxxxxxxxxxxxxxxxx.invalid"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "a42a7c",
+  "f0ffff1a",
+  "f0ffffba",
+  "v1: accept GLES context version >= 2"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "700410",
+  "08402de9f08fffeb",
+  "0500a0e31eff2fe1",
+  "v2: BedrockInterface::getUserConnectionStatus -> 5 (BR_LOGGED_IN_ANONYMOUSLY_OFFLINE)"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6fe7d4",
+  "61c9feea",
+  "0d0700ea",
+  "v2: BedrockInterface::getUncachedUserConnectionStatus -> 5"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "700020",
+  "08402de9ec90ffeb",
+  "0000a0e31eff2fe1",
+  "v6: BedrockInterface::getContentDeploymentEnabled -> false"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7b12e4",
+  "0b00000a",
+  "00f020e3",
+  "v9: getRemoteVariableAsInt_Internal: call even with null this (returns default, not 0)"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7b1268",
+  "0b00000a",
+  "00f020e3",
+  "v9: getRemoteVariableAsFloat_Internal: same"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7b1500",
+  "0100000a",
+  "00f020e3",
+  "v12: getCloudStorageConnectionStatus_Internal asks Bedrock even with a null this"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7b204c",
+  "1300000a",
+  "00f020e3",
+  "v18: listContentUnlocks_Internal: call even with null this"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "2c83a4",
+  "0300000a",
+  "00f020e3",
+  "v13: Bedrock cloud storage always reports offline (status 1), so it uses the local save copy"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "2d6b58",
+  "00482de904b08de2",
+  "0000a0e31eff2fe1",
+  "v15: checkCloudStorageRequirements passes"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "2c8d64",
+  "00482de904b08de208d04de208000be508301be5083093e5000053e30100001a08001be5c855faeb",
+  "1c309fe503308fe00030d3e5000053e30130a013083080150100a0130200a0031eff2fe1601d3f00",
+  "v16: getCloudStorageConnectionStatus returns 2 (connecting) until setCloudStorageCurrentUser has loaded the local save metadata, then 1 (offline)"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "679aa0",
+  "000000000000000000000000000000000000000000000000",
+  "0130a0e308209fe502208fe00030c2e5413df1ea20100400",
+  "v16: (code in padding) set the ready flag, then continue"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "2c8fb8",
+  "24010be5",
+  "b8c20eea",
+  "v16: setCloudStorageCurrentUser sets a ready flag once the local save metadata is loaded"
+ ],
+ [
+  "lib/armeabi-v7a/libbedrock.so",
+  "64",
+  "9c9a67009c9a6700",
+  "b89a6700b89a6700",
+  "v16: extend code segment over the padding code"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "ecf9a0",
+  "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "0f002de970402de90c40a0e114504fe27c609fe5065045e078609fe5060095e7000050e30e00001af4008fe20010a0e364609fe5066095e736ff2fe1000050e30f00000aeb108fe250609fe5066095e736ff2fe1000050e30900000a34609fe5060085e700c0a0e10400a0e10510a0e128209fe5022095e710308de23cff2fe1000000ea0000a0e37040bde810d08de21eff2fe1a0f9ec002051fe00b8fcf7000cfcf70000c0a0e3d4ffffea01c0a0e3d2ffffea02c0a0e3d0ffffea03c0a0e3ceffffea04c0a0e3ccffffea05c0a0e3caffffea06c0a0e3c8ffffea07c0a0e3c6ffffea08c0a0e3c4ffffea09c0a0e3c2ffffea0ac0a0e3c0ffffea0bc0a0e3beffffea0cc0a0e3bcffffea0dc0a0e3baffffea0ec0a0e3b8ffffea0fc0a0e3b6ffffea6c6962706f7274616c6272696467652e736f0070625f64697370617463680000",
+  "v17: portal loader in code padding (dlopen libportalbridge.so)"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "64",
+  "98f9ec0098f9ec00",
+  "e4faec00e4faec00",
+  "v17: extend code segment over the portal loader"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b38",
+  "1eff2fe1",
+  "c13320ea",
+  "v17: portalInitialize -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b3c",
+  "1eff2fe1",
+  "c23320ea",
+  "v17: portalUpdate -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b40",
+  "1eff2fe1",
+  "c33320ea",
+  "v17: portalShutdown -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b44",
+  "0000a0e3",
+  "c43320ea",
+  "v17: portalGetDriver -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b4c",
+  "0000a0e3",
+  "c43320ea",
+  "v17: portalGetTagUpdater -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b54",
+  "1eff2fe1",
+  "c43320ea",
+  "v17: portalConnect -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b58",
+  "0000a0e3",
+  "c53320ea",
+  "v17: portalIsConnected -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b60",
+  "1eff2fe1",
+  "c53320ea",
+  "v17: portalDisconnect -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6c2b64",
+  "1eff2fe1",
+  "c63320ea",
+  "v17: portalSetVerbose -> portal bridge"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6f0f50",
+  "10402de9",
+  "cf7a1fea",
+  "v18: BedrockManager::listContentUnlocks -> local figure unlocks"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "6fe94c",
+  "10402de9",
+  "52441fea",
+  "v18: BedrockInterface::getRemoteVariableAsInt -> \"<Skylander>-Available\" = 1"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7b154c",
+  "0100000a",
+  "00f020e3",
+  "v18: getUserConnectionStatus_Internal: ask even with a null this"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7b1550",
+  "ae3bfdeb",
+  "53791ceb",
+  "v18: getUserConnectionStatus_Internal asks the bridge (5; 4 during the unlock sync)"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "809ad8",
+  "f0412de9",
+  "f5171bea",
+  "v19: GameCenter::findAchievementInternal -> bridge achievement objects"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "809e1c",
+  "f8402de9",
+  "26171bea",
+  "v19: GameCenter::submitAchievement -> bridge (saved, sent to the PC app)"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7ae268",
+  "2f6f01eb",
+  "0100a0e3",
+  "v19: GameCenter.get_Available (scripts) -> true"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "7ae22c",
+  "3a6f01eb",
+  "0100a0e3",
+  "v19: GameCenter.get_Authenticated (scripts) -> true"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "809dfc",
+  "08402de9",
+  "1eff2fe1",
+  "v19: GameCenter::showAchievements -> nothing (no Google Play)"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "809e0c",
+  "08402de9",
+  "1eff2fe1",
+  "v19: GameCenter::loadAchievements -> nothing (the bridge loads them)"
+ ],
+ [
+  "lib/armeabi-v7a/libBattleGrounds.so",
+  "809dd4",
+  "38402de90040a0e10150a0e18f0000eb0520a0e10010a0e10400a0e1",
+  "10402de90040a0e10030a0e3003080e52ea604eb0400a0e11080bde8",
+  "v19: achievement ids are their names (igStringRef = name)"
+ ]
+]

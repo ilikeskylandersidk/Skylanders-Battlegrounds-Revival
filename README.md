@@ -78,6 +78,47 @@ The Manager window has three tabs:
 - Figures in `figures\` itself are updated in place; the first time, a backup `NAME.bin.orig` is made.
 - No figure files are included in this project.
 
+## Playing on a phone
+
+The same revived game also runs on an Android phone, with the Manager (the virtual portal,
+achievements and cheats) running on the phone itself in [Termux](https://github.com/termux/termux-app).
+No PC is needed to play once it is set up, and no real portal is used on the phone.
+
+So far it has been tested in BlueStacks' ARM translation (portal, figures, achievements); on a real
+phone it is new.
+
+**You need:** an ARM Android phone (almost all are), Termux (from GitHub or F-Droid, not Google Play),
+optionally Termux:Widget (a home-screen button), and on the PC the setup above plus
+[Android platform-tools](https://developer.android.com/tools/releases/platform-tools) (`adb`) with
+USB debugging on in the phone's developer options.
+
+1. Build the phone version of the game (ARM, with the same fixes):
+   ```
+   py -I build.py --phone "Skylanders Battlegrounds 1.3.3.xapk"
+   ```
+2. Install it and its data with the phone plugged in (Android 11 and later won't let `adb push`
+   write straight into `Android/obb`, hence the copy):
+   ```
+   adb install BattlegroundsManager\game\Battlegrounds-phone.apk
+   adb push BattlegroundsManager\game\main.29.com.activision.skylanders.battlegrounds.obb /data/local/tmp/bg.obb
+   adb shell "mkdir -p /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && cp /data/local/tmp/bg.obb /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/main.29.com.activision.skylanders.bgrnds.revive.obb && rm /data/local/tmp/bg.obb"
+   ```
+3. Copy the `BattlegroundsManager` folder (without `game\`) to the phone, for example to Download,
+   then in Termux:
+   ```
+   pkg install python
+   termux-setup-storage
+   mkdir -p ~/battlegrounds && cp -r ~/storage/downloads/BattlegroundsManager ~/battlegrounds/
+   mkdir -p ~/.shortcuts && echo 'bash ~/battlegrounds/BattlegroundsManager/phone/manager.sh' > ~/.shortcuts/"Battlegrounds Manager"
+   ```
+4. To play, tap **Battlegrounds Manager** in the Termux:Widget (or run
+   `bash ~/battlegrounds/BattlegroundsManager/phone/manager.sh` in Termux). The Manager opens in the
+   browser and starts the game; switch between the two with the phone's recent-apps button. Put
+   figure dumps in `~/battlegrounds/BattlegroundsManager/figures/`. `phone/stop_manager.sh` closes it.
+
+On the phone the Cheats tab's buttons need root (`su`, Magisk asks once) to tap the codes; without
+root, switch cheats on and tap the code yourself on the roster screen.
+
 ## What the revival changes
 
 **Portal**
@@ -176,7 +217,8 @@ belongs to the character, not the figure.
   (`virtual_portal.py`), the real USB portal (`real_portal.py`), figure making (`skyfigure.py`),
   your settings, your figures and, after `build.py`, the game.
 - `build.py`, `patcher\`: builds the revived game from your XAPK. The game's bridge is in
-  `patcher\bridge\` (`make_patches.py` rebuilds it; needs Zig and pyelftools).
+  `patcher\bridge\` (`make_patches.py` rebuilds it for x86, `make_patches_arm.py` for phones;
+  needs Zig and pyelftools).
 - `packaging\`: builds `Battlegrounds Manager.exe` (PyInstaller).
 - `docs\`: technical notes (`REPORT.md`) and screenshots.
 

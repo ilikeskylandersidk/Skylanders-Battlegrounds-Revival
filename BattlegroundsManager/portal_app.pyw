@@ -26,6 +26,10 @@ What it does:
     (the game's bridge keeps an offset per achievement, see portalbridge.c).
 
 Figure files are never changed in the dumps folder: see virtual_portal.Figure.
+
+On an Android phone (in Termux, see "Playing on a phone" in README.md) the same app runs with
+--phone: the game is on the same phone and reaches the portal at 127.0.0.1:7777, the page opens
+in the phone's browser, and there is no real portal, BlueStacks or folder picker.
 """
 import json
 import os
@@ -43,13 +47,17 @@ else:
 sys.path.insert(0, HERE)          # -I leaves this folder out
 import virtual_portal as vp       # noqa: E402
 import skyfigure                  # noqa: E402
+PHONE = '--phone' in sys.argv or 'TERMUX_VERSION' in os.environ
 try:
     import real_portal as rp      # noqa: E402
-except OSError:                   # not Windows
+except (OSError, ValueError, ImportError):   # not Windows
+    rp = None
+if PHONE:
     rp = None
 
 PORT = 7777
 PACKAGE = 'com.activision.skylanders.bgrnds.revive'
+ACTIVITY = 'com.vvisions.Ignition.IgnitionDownloaderActivity'   # the game's start screen (phone)
 INSTANCE = 'Pie64'               # BlueStacks instance; "bluestacks_instance" in settings.json changes it
 BLUESTACKS = r'C:\Program Files\BlueStacks_nxt'
 PLAYER = os.path.join(BLUESTACKS, 'HD-Player.exe')
@@ -183,6 +191,18 @@ class Launcher:
         threading.Thread(target=self._run, args=(launch_game,), daemon=True).start()
 
     def _run(self, launch_game):
+        if PHONE:
+            if launch_game:
+                self.say('Starting the game...')
+                try:
+                    ok = subprocess.run(['am', 'start', '-n', '%s/%s' % (PACKAGE, ACTIVITY)], capture_output=True,
+                                        text=True, errors='replace', timeout=30).returncode == 0
+                except (OSError, subprocess.TimeoutExpired):
+                    ok = False
+                self.say('Game started' if ok else 'Could not start the game (is it installed?)')
+            else:
+                self.say('Ready')
+            return
         try:
             if not os.path.exists(PLAYER):
                 self.say('BlueStacks is not installed')
@@ -477,6 +497,8 @@ class Portal:
             raise ValueError('A cheat is still being entered.')
         self.cheat_busy = True
         try:
+            if PHONE:
+                return self.phone_taps(CHEAT_PREFIX + [n])
             for i in CHEAT_PREFIX + [n]:
                 x, y = ELEMENT_TAPS[i]
                 r = adb('shell', 'input', 'tap', str(x), str(y), timeout=15)
@@ -485,6 +507,27 @@ class Portal:
                 time.sleep(0.35)
         finally:
             self.cheat_busy = False
+
+    def phone_taps(self, buttons):
+        """The cheat taps on a phone: Android's input command needs root (Magisk asks Termux once).
+        The game fills the screen, so the 1600x900 positions are scaled to the screen's size."""
+        def su(cmd):
+            return subprocess.run(['su', '-c', cmd], capture_output=True, text=True, errors='replace', timeout=20)
+        try:
+            out = su('wm size').stdout
+        except (OSError, subprocess.TimeoutExpired):
+            raise ValueError('The cheat buttons need root (su) for Termux. Or tap the code yourself: '
+                             'see "Cheats" in README.md.')
+        size = [l.split(':')[1].strip() for l in out.splitlines() if ':' in l][-1:]
+        try:
+            w, h = sorted(int(v) for v in size[0].split('x'))[::-1]     # landscape: wide side first
+        except (IndexError, ValueError):
+            raise ValueError('Root (su) was refused, so the cheat could not be tapped in.')
+        for i in buttons:
+            x, y = ELEMENT_TAPS[i]
+            if su('input tap %d %d' % (x * w // 1600, y * h // 900)).returncode:
+                raise ValueError('Root (su) was refused, so the cheat could not be tapped in.')
+            time.sleep(0.35)
 
     # ----- real or virtual portal -----
     def wanted(self, found):
@@ -608,7 +651,7 @@ class Portal:
 
     def status(self):
         b = self.backend
-        return {'connected': b.connected, 'active': b.active and b.connected, 'launcher': self.launcher.status,
+        return {'phone': PHONE, 'connected': b.connected, 'active': b.active and b.connected, 'launcher': self.launcher.status,
                 'start_game': self.launch_game, 'mode': self.mode, 'using': b.using,
                 'real_found': self.real_found, 'real_supported': rp is not None,
                 'real_figures': self.real_figures(),
@@ -731,6 +774,8 @@ def serve_page(portal):
                     msg = portal.import_file(str(body['name']), base64.b64decode(body['data']))
                     return self.send(200, {'message': msg})
                 elif path == '/api/folders':
+                    if PHONE and (body.get('pick') or body.get('open')):
+                        raise ValueError('On the phone, put dump files in %s' % FIGURES)
                     if body.get('pick'):
                         d = pick_folder()
                         if d:
@@ -760,6 +805,14 @@ def serve_page(portal):
 
 def open_window(url):
     """Show the page in an Edge app window; return the process to wait on (None: no Edge)."""
+    if PHONE:       # the phone's browser; the page's address is also kept for the home-screen shortcut
+        with open(os.path.join(HERE, 'manager_url.txt'), 'w') as fh:
+            fh.write(url + '\n')
+        try:
+            subprocess.run(['termux-open-url', url], capture_output=True, timeout=30)
+        except (OSError, subprocess.TimeoutExpired):
+            print('Open this page in the browser:', url)
+        return None
     edge = next((e for e in EDGE if os.path.exists(e)), None)
     if not edge:
         import webbrowser
@@ -797,6 +850,9 @@ def main():
     try:
         sock = vp.listen(PORT)
     except OSError:
+        if PHONE:
+            print('The Battlegrounds Manager is already running (port %d is in use).' % PORT)
+            return
         import ctypes
         ctypes.windll.user32.MessageBoxW(None, 'The Battlegrounds Manager is already open '
                                          '(or something else is using port %d).' % PORT,

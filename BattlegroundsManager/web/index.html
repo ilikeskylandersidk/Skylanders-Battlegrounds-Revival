@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Battlegrounds Manager</title>
 <link rel="icon" type="image/png" sizes="256x256" href="/portal_icon.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -374,8 +375,8 @@ function modeInfo() {
 function drawPortal() {
   const real = usingReal(), p = real ? state.real_figures : state.on_portal;
   document.getElementById('portal').innerHTML = `<h3>Portal</h3>
-    <div class="mode">${MODES.map(([k, t]) => `<button data-mode="${k}" class="${state.mode === k ? 'sel' : ''}">${t}</button>`).join('')}</div>
-    <div class="realinfo">${modeInfo()}</div>
+    ${state.phone ? '' : `<div class="mode">${MODES.map(([k, t]) => `<button data-mode="${k}" class="${state.mode === k ? 'sel' : ''}">${t}</button>`).join('')}</div>
+    <div class="realinfo">${modeInfo()}</div>`}
     <h3>On the ${real ? 'real ' : ''}portal</h3>` +
     (real ? (p.length ? p.map(f => `<div class="slot">${f.gid !== null ? `<img src="icons/${f.gid}.png" alt="">` : ''}<span>${esc(f.name)}</span></div>`).join('')
                       : `<div class="none">Nothing the game has read yet. Put a toy on your portal.</div>`)
@@ -383,15 +384,17 @@ function drawPortal() {
                       : `<div class="none">The portal is empty. Click a figure to put it on.</div>`)) +
     `<div class="actions"><button id="startgame">Start game</button>${real ? '' : '<button id="clear">Clear portal</button>'}</div>
      <label><input type="checkbox" id="autostart" ${state.start_game ? 'checked' : ''}> Start the game when this opens</label>
-    <h3>Figure folders</h3>
+    ${state.phone ? `<h3>Figure dumps</h3>
+    <div class="none">Put dump files (.bin, .dump, .sky) in ${esc(folders.figures)}. No dump? Pick a figure: a new one is made.</div>` : `<h3>Figure folders</h3>
     <div class="folder"><span title="${esc(folders.figures)}">figures</span><button data-open="${esc(folders.figures)}">Open</button></div>
     ${folders.extra.map(d => `<div class="folder"><span title="${esc(d)}">${esc(d.split(/[\\/]/).pop() || d)}</span><button data-open="${esc(d)}">Open</button><button class="x" data-unlink="${esc(d)}" title="Stop using this folder">✕</button></div>`).join('')}
     <div class="actions"><button id="addfolder">Add a folder…</button></div>
-    <div class="none">Drop dump files (.bin, .dump, .sky) on this window, or into the figures folder. No dump? Pick a figure: a new one is made.</div>`;
+    <div class="none">Drop dump files (.bin, .dump, .sky) on this window, or into the figures folder. No dump? Pick a figure: a new one is made.</div>`}`;
   document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => api('/api/folders', {open: b.dataset.open}));
   document.querySelectorAll('[data-unlink]').forEach(b => b.onclick = async () => {
     await api('/api/folders', {remove: b.dataset.unlink}); await reloadFigures(); });
-  document.getElementById('addfolder').onclick = async () => {
+  const addf = document.getElementById('addfolder');
+  if (addf) addf.onclick = async () => {
     toast('Choose a folder in the window that opens');
     await api('/api/folders', {pick: true}); await reloadFigures(); };
   const clr = document.getElementById('clear');
