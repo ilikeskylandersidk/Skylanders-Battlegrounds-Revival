@@ -97,11 +97,12 @@ USB debugging on in the phone's developer options.
    py -I build.py --phone "Skylanders Battlegrounds 1.3.3.xapk"
    ```
 2. Install it and its data with the phone plugged in (Android 11 and later won't let `adb push`
-   write straight into `Android/obb`, hence the copy):
+   write straight into `Android/obb`, hence the copy; the copy then belongs to adb, so the last step
+   lets the game read it):
    ```
    adb install BattlegroundsManager\game\Battlegrounds-phone.apk
    adb push BattlegroundsManager\game\main.29.com.activision.skylanders.battlegrounds.obb /data/local/tmp/bg.obb
-   adb shell "mkdir -p /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && cp /data/local/tmp/bg.obb /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/main.29.com.activision.skylanders.bgrnds.revive.obb && rm /data/local/tmp/bg.obb"
+   adb shell "mkdir -p /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && cp /data/local/tmp/bg.obb /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/main.29.com.activision.skylanders.bgrnds.revive.obb && rm /data/local/tmp/bg.obb && chmod 775 /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && chmod 664 /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/*.obb"
    ```
 3. Copy the `BattlegroundsManager` folder (without `game\`) to the phone, for example to Download,
    then in Termux:
