@@ -120,6 +120,17 @@ USB debugging on in the phone's developer options.
 On the phone the Cheats tab's buttons need root (`su`, Magisk asks once) to tap the codes; without
 root, switch cheats on and tap the code yourself on the roster screen.
 
+**Reminders (optional).** The game's own notifications came from Activision's servers, which are
+gone. `phone/reminders.sh` posts two of its own instead: one after 2 days without playing, one after
+7 (only between 10:00 and 21:00; tapping it opens the game). Playing counts when you start from the
+widget or a reminder, or while the Manager runs. It needs the Termux:API app, from the same place as
+Termux (GitHub or F-Droid). Then in Termux:
+```
+pkg install termux-api
+bash ~/battlegrounds/BattlegroundsManager/phone/reminders.sh --install
+```
+`reminders.sh --remove` turns them off.
+
 ## What the revival changes
 
 **Portal**
