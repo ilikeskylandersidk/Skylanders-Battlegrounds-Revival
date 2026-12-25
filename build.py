@@ -18,7 +18,7 @@ When it is done, patcher\\work\\ can be deleted.
 
 --phone builds BattlegroundsManager\game\Battlegrounds-phone.apk instead: the game's ARM library with
 the same fixes (patcher\patches_arm.json, patcher\bridge\libportalbridge_arm.so) and no x86 library.
-See "Playing on a phone" in README.md.
+See "Playing on Android" in README.md.
 
 Needs: Python 3.10+ and a Java JDK (for keytool and jarsigner). Rebuilding the bridge itself
 (patcher\\bridge\\make_patches.py) also needs Zig and pyelftools; the build below does not.

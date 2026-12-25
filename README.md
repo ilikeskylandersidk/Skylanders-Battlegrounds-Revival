@@ -15,7 +15,8 @@
 </details>
 
 Skylanders Battlegrounds (2014, Android) running again, offline, in BlueStacks 5 on Windows, with a
-virtual Portal of Power on the PC (or your real USB portal).
+virtual Portal of Power on the PC (or your real USB portal). It also runs on an Android phone, with
+the virtual portal on the phone: see [Playing on Android](#playing-on-android).
 
 The revived game installs as its own app, `com.activision.skylanders.bgrnds.revive`, next to the
 original one if you have it. **No game files are included here**: you build the revived game from
@@ -78,58 +79,151 @@ The Manager window has three tabs:
 - Figures in `figures\` itself are updated in place; the first time, a backup `NAME.bin.orig` is made.
 - No figure files are included in this project.
 
-## Playing on a phone
+## Playing on Android
 
-The same revived game also runs on an Android phone, with the Manager (the virtual portal,
-achievements and cheats) running on the phone itself in [Termux](https://github.com/termux/termux-app).
-No PC is needed to play once it is set up, and no real portal is used on the phone.
+The same revived game also runs on an Android phone. The Manager (the virtual portal, achievements
+and cheats) runs on the phone itself in [Termux](https://github.com/termux/termux-app), so once it is
+set up you don't need a PC to play.
 
-So far it has been tested in BlueStacks' ARM translation (portal, figures, achievements); on a real
-phone it is new.
+**Tested:** Android 11. The game, the emulated (virtual) portal and achievements
+all work. A real USB portal plugged into the phone is not supported: use the virtual portal.
 
-**You need:** an ARM Android phone (almost all are), Termux (from GitHub or F-Droid, not Google Play),
-optionally Termux:Widget (a home-screen button), and on the PC the setup above plus
-[Android platform-tools](https://developer.android.com/tools/releases/platform-tools) (`adb`) with
-USB debugging on in the phone's developer options.
+### What you need
 
-1. Build the phone version of the game (ARM, with the same fixes):
-   ```
-   py -I build.py --phone "Skylanders Battlegrounds 1.3.3.xapk"
-   ```
-2. Install it and its data with the phone plugged in (Android 11 and later won't let `adb push`
-   write straight into `Android/obb`, hence the copy; the copy then belongs to adb, so the last step
-   lets the game read it):
-   ```
-   adb install BattlegroundsManager\game\Battlegrounds-phone.apk
-   adb push BattlegroundsManager\game\main.29.com.activision.skylanders.battlegrounds.obb /data/local/tmp/bg.obb
-   adb shell "mkdir -p /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && cp /data/local/tmp/bg.obb /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/main.29.com.activision.skylanders.bgrnds.revive.obb && rm /data/local/tmp/bg.obb && chmod 775 /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && chmod 664 /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/*.obb"
-   ```
-3. Copy the `BattlegroundsManager` folder (without `game\`) to the phone, for example to Download,
-   then in Termux:
-   ```
-   pkg install python
-   termux-setup-storage
-   mkdir -p ~/battlegrounds && cp -r ~/storage/downloads/BattlegroundsManager ~/battlegrounds/
-   mkdir -p ~/.shortcuts && echo 'bash ~/battlegrounds/BattlegroundsManager/phone/manager.sh' > ~/.shortcuts/"Battlegrounds Manager"
-   ```
-4. To play, tap **Battlegrounds Manager** in the Termux:Widget (or run
-   `bash ~/battlegrounds/BattlegroundsManager/phone/manager.sh` in Termux). The Manager opens in the
-   browser and starts the game; switch between the two with the phone's recent-apps button. Put
-   figure dumps in `~/battlegrounds/BattlegroundsManager/figures/`. `phone/stop_manager.sh` closes it.
+- **An Android phone that can run 32-bit ARM apps** (`armeabi-v7a`). Most phones can, including
+  most `arm64` phones. Some recent phones run 64-bit apps only, and the game can't
+  run on those.
+- **On the phone:**
+  - [Termux](https://github.com/termux/termux-app/releases)
+  - [Termux:Widget](https://github.com/termux/termux-widget/releases), for a home-screen button
+  - optionally [Termux:API](https://github.com/termux/termux-api/releases), for reminders
 
-On the phone the Cheats tab's buttons need root (`su`, Magisk asks once) to tap the codes; without
-root, switch cheats on and tap the code yourself on the roster screen.
+  Get all three from GitHub or [F-Droid](https://f-droid.org/packages/com.termux/), and all from the
+  same place: the Google Play versions are old and don't work with each other.
+- **On the PC:**
+  - the build tools from [What you need](#what-you-need) above
+  - [Android platform-tools](https://developer.android.com/tools/releases/platform-tools) (`adb`)
+  - a USB cable
+- **Root (Magisk) is not needed.** Only the Cheats tab's buttons use it (see step 7).
 
-**Reminders (optional).** The game's own notifications came from Activision's servers, which are
-gone. `phone/reminders.sh` posts two of its own instead: one after 2 days without playing, one after
-7 (only between 10:00 and 21:00; tapping it opens the game). Playing counts when you start from the
-widget or a reminder, or while the Manager runs. It needs the Termux:API app, from the same place as
-Termux (GitHub or F-Droid). Then in Termux:
+### 1. Build the phone version of the game
+
+In the project folder on the PC, build the ARM version from your own XAPK. It has the same fixes as
+the PC version.
+```
+py -I build.py --phone "Skylanders Battlegrounds 1.3.3.xapk"
+```
+This makes `BattlegroundsManager\game\Battlegrounds-phone.apk` and the game's data file (the OBB)
+next to it.
+
+### 2. Turn on USB debugging
+
+1. On the phone, open Settings > About phone and tap **Build number** 7 times.
+2. In Settings > System > Developer options, turn on **USB debugging**.
+3. Plug the phone in and allow the PC when the phone asks.
+4. `adb devices` on the PC should now list the phone.
+
+### 3. Install the game and its data
+
+On the PC, in the project folder, run:
+```
+adb install BattlegroundsManager\game\Battlegrounds-phone.apk
+adb push BattlegroundsManager\game\main.29.com.activision.skylanders.battlegrounds.obb /data/local/tmp/bg.obb
+adb shell "mkdir -p /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && cp /data/local/tmp/bg.obb /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/main.29.com.activision.skylanders.bgrnds.revive.obb && rm /data/local/tmp/bg.obb && chmod 775 /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive && chmod 664 /sdcard/Android/obb/com.activision.skylanders.bgrnds.revive/*.obb"
+```
+- **Why the copy:** Android 11 and later don't let `adb push` write straight into `Android/obb`, so
+  the data goes through `/data/local/tmp`.
+- **Why the `chmod`:** the copy belongs to adb, and the last two commands let the game read it.
+  Without them the game loads to the end and starts again from 0, over and over.
+- **Warnings are normal:** the phone may say the app was built for an older version of Android, or
+  Play Protect may ask about an unknown app. The game is signed with your own key, not by a store.
+  Choose to install anyway, or "More details" > "Install anyway".
+
+### 4. Install the Manager in Termux
+
+Copy the Manager to the phone's Download folder. On the PC, in the project folder, run (this leaves
+out `game\`, which is big and not needed there, and your PC `settings.json`):
+```
+adb shell mkdir -p /sdcard/Download/BattlegroundsManager
+adb push BattlegroundsManager\figures BattlegroundsManager\icons BattlegroundsManager\phone BattlegroundsManager\web BattlegroundsManager\achievements.json BattlegroundsManager\game_figures.json BattlegroundsManager\icon_textures.json BattlegroundsManager\portal_app.pyw BattlegroundsManager\real_portal.py BattlegroundsManager\skyfigure.py BattlegroundsManager\virtual_portal.py /sdcard/Download/BattlegroundsManager/
+```
+(You can also copy those files over USB with File Explorer.)
+
+Then open Termux on the phone and run:
+```
+pkg install python
+termux-setup-storage
+mkdir -p ~/battlegrounds && cp -r ~/storage/downloads/BattlegroundsManager ~/battlegrounds/
+```
+- Answer `y` if `pkg` asks.
+- Allow storage access when `termux-setup-storage` asks.
+
+### 5. Add the home-screen button
+
+In Termux, run:
+```
+mkdir -p ~/.shortcuts && echo 'bash ~/battlegrounds/BattlegroundsManager/phone/manager.sh' > ~/.shortcuts/Battlegrounds
+```
+Then long-press the home screen, open Widgets, and add **Termux:Widget** (the 1x1 "Termux shortcut"
+widget, or the list). Pick **Battlegrounds**.
+
+To give the button a picture, put a PNG of your own at `~/.shortcuts/icons/Battlegrounds.png`.
+None is included here. Then add the widget again.
+
+### 6. Play
+
+1. Tap **Battlegrounds** on the home screen. The Manager starts, opens in the phone's browser, and
+   starts the game.
+2. Switch between the game and the Manager with the phone's recent-apps button.
+3. Use the Manager page as on the PC: put figures on the portal, look at Achievements.
+4. The Manager is the portal, so keep it running while you play. Termux shows a notification while it
+   runs.
+5. Tapping the button again while the Manager runs opens its page again.
+
+**Figures:** pick any figure in the Portal tab and the Manager makes a new one. Or put your own dumps
+in `~/battlegrounds/BattlegroundsManager/figures/`.
+
+**Closing the Manager:** in Termux, run:
+```
+bash ~/battlegrounds/BattlegroundsManager/phone/stop_manager.sh
+```
+You can also use "Exit" in Termux's notification.
+
+**Without the button:** you can also start the Manager by running
+`bash ~/battlegrounds/BattlegroundsManager/phone/manager.sh` in Termux.
+
+### 7. Cheats on the phone
+
+The Cheats tab's buttons tap the code in for you, and on a phone that needs root (`su`). Magisk asks
+Termux once. Without root, switch the cheats on and tap the code yourself on the roster screen.
+
+### 8. Reminders (optional)
+
+The game's own notifications came from Activision's servers, which are gone. `phone/reminders.sh`
+posts two reminders of its own instead:
+
+- one after 2 days without playing, and one after 7
+- only between 10:00 and 21:00
+- tapping a reminder opens the game
+
+Playing counts when you start from the button or a reminder, or while the Manager runs.
+
+Reminders need the Termux:API app (see [What you need](#what-you-need-1)). Then in Termux, run:
 ```
 pkg install termux-api
 bash ~/battlegrounds/BattlegroundsManager/phone/reminders.sh --install
 ```
-`reminders.sh --remove` turns them off.
+To turn them off, run:
+```
+bash ~/battlegrounds/BattlegroundsManager/phone/reminders.sh --remove
+```
+
+### Updating
+
+- **A new game build:** run `adb install -r BattlegroundsManager\game\Battlegrounds-phone.apk`. The
+  `-r` keeps your progress. Build with the same key in `patcher\key\`.
+- **A new Manager:** copy the new `BattlegroundsManager` files over the ones in
+  `~/battlegrounds/BattlegroundsManager/`, but keep your `figures/` and `settings.json`.
 
 ## What the revival changes
 
@@ -227,7 +321,8 @@ belongs to the character, not the figure.
 - `Battlegrounds Manager.exe` / `.bat`: start the Manager.
 - `BattlegroundsManager\`: the Manager (`portal_app.pyw`, window in `web\`), the virtual portal
   (`virtual_portal.py`), the real USB portal (`real_portal.py`), figure making (`skyfigure.py`),
-  your settings, your figures and, after `build.py`, the game.
+  your settings, your figures and, after `build.py`, the game. `phone\` holds the Termux scripts
+  (`manager.sh`, `stop_manager.sh`, `reminders.sh`).
 - `build.py`, `patcher\`: builds the revived game from your XAPK. The game's bridge is in
   `patcher\bridge\` (`make_patches.py` rebuilds it for x86, `make_patches_arm.py` for phones;
   needs Zig and pyelftools).
