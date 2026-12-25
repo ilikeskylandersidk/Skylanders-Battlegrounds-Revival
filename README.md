@@ -85,7 +85,7 @@ The same revived game also runs on an Android phone. The Manager (the virtual po
 and cheats) runs on the phone itself in [Termux](https://github.com/termux/termux-app), so once it is
 set up you don't need a PC to play.
 
-**Tested:** Android 11. The game, the emulated (virtual) portal and achievements
+**Tested on Android 11.** The game, the emulated (virtual) portal and achievements
 all work. A real USB portal plugged into the phone is not supported: use the virtual portal.
 
 ### What you need
