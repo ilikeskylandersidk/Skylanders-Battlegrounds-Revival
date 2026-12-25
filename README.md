@@ -30,7 +30,7 @@ your own copy of Skylanders Battlegrounds 1.3.3 (Android XAPK), and you bring yo
 - To build the game once: [Python 3.10+](https://www.python.org/) and a Java JDK (for example
   [Microsoft Build of OpenJDK](https://learn.microsoft.com/java/openjdk/download)) for signing.
 
-## Setup
+## BlueStacks setup
 
 1. Download this project (Code > Download ZIP, or the Release) and unzip it.
 2. Build the game from your XAPK, in the project folder:
