@@ -16,7 +16,7 @@
 
 Skylanders Battlegrounds (2014, Android) running again, offline, in BlueStacks 5 on Windows, with a
 virtual Portal of Power on the PC (or your real USB portal). It also runs on an Android phone, with
-the virtual portal on the phone: see [Playing on Android](#playing-on-android).
+the virtual portal on the phone: see [Android setup](#android-setup).
 
 The revived game installs as its own app, `com.activision.skylanders.bgrnds.revive`, next to the
 original one if you have it. **No game files are included here**: you build the revived game from
@@ -79,7 +79,7 @@ The Manager window has three tabs:
 - Figures in `figures\` itself are updated in place; the first time, a backup `NAME.bin.orig` is made.
 - No figure files are included in this project.
 
-## Playing on Android
+## Android setup
 
 The same revived game also runs on an Android phone. The Manager (the virtual portal, achievements
 and cheats) runs on the phone itself in [Termux](https://github.com/termux/termux-app), so once it is

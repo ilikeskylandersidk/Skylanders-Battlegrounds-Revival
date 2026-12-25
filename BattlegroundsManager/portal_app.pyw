@@ -27,7 +27,7 @@ What it does:
 
 Figure files are never changed in the dumps folder: see virtual_portal.Figure.
 
-On an Android phone (in Termux, see "Playing on Android" in README.md) the same app runs with
+On an Android phone (in Termux, see "Android setup" in README.md) the same app runs with
 --phone: the game is on the same phone and reaches the portal at 127.0.0.1:7777, the page opens
 in the phone's browser, and there is no real portal, BlueStacks or folder picker.
 """
